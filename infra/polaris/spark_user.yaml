@@ -1,0 +1,41 @@
+principals:
+  root:
+    type: service
+    roles:
+      - service_admin
+
+  spark_user:
+    type: service
+    roles:
+      - spark_pr
+
+principal_roles:
+  - service_admin
+  - spark_pr
+
+catalogs:
+  - name: warehouse
+    type: internal
+    storage_type: s3
+
+    default_base_location: s3://warehouse/
+
+    allowed_locations:
+      - s3://warehouse/
+
+    # MinIO configuration
+    endpoint: http://minio:9000
+    endpoint_internal: http://minio:9000
+    region: us-east-1
+    path_style_access: true
+    sts_unavailable: false
+
+    roles:
+      spark_writer_cr:
+        assign_to:
+          - spark_pr
+        privileges:
+          catalog:
+            - CATALOG_MANAGE_CONTENT
+            - CATALOG_MANAGE_ACCESS
+            - TABLE_DROP

@@ -61,7 +61,6 @@ services:
     image: loind31/polaris:v1
     container_name: polaris
     hostname: polaris
-    restart: always
     environment:
       - POLARIS_PERSISTENCE_TYPE=relational-jdbc
       - QUARKUS_DATASOURCE_USERNAME=postgres
@@ -79,6 +78,7 @@ services:
       - ./infra/polaris/entrypoint.sh:/entrypoint.sh
       - ./infra/polaris/config:/workspace/config
       - ./infra/polaris/keys:/workspace/keys
+      - ./infra/polaris/spark_user.yaml:/workspace/spark_user.yaml
       - ./infra/polaris/trino_user.yaml:/workspace/trino_user.yaml
     command: ["/bin/bash", "-c", "/entrypoint.sh"]
     deploy:
@@ -142,6 +142,8 @@ services:
     command: >
       bash -c "$$SPARK_HOME/sbin/start-master.sh &&
       tail -f $$SPARK_HOME/logs/*"
+    volumes:
+      - ./infra/spark/spark-defaults.conf:/workspace/spark/conf/spark-defaults.conf
     ports:
       - "7077:7077"
       - "8079:8080"
@@ -158,6 +160,8 @@ services:
       tail -f $$SPARK_HOME/logs/*"
     depends_on:
       - spark-master
+    volumes:
+      - ./infra/spark/spark-defaults.conf:/workspace/spark/conf/spark-defaults.conf
     environment:
       SPARK_WORKER_CORES: 4
       SPARK_WORKER_MEMORY: 3g
@@ -174,6 +178,8 @@ services:
       tail -f $$SPARK_HOME/logs/*"
     depends_on:
       - spark-master
+    volumes:
+      - ./infra/spark/spark-defaults.conf:/workspace/spark/conf/spark-defaults.conf
     environment:
       SPARK_WORKER_CORES: 4
       SPARK_WORKER_MEMORY: 3g
@@ -210,8 +216,9 @@ services:
           --ServerApp.root_dir=/workspace/notebooks
     volumes:
       - ./notebooks:/workspace/notebooks
+      - ./infra/spark/spark-defaults.conf:/workspace/spark/conf/spark-defaults.conf
   airflow:
-    image: loind31/airflow:v1
+    image: loind31/airflow:v2
     container_name: airflow
     hostname: airflow
     ports:
@@ -228,8 +235,37 @@ services:
       - ./src/transform:/workspace/transform
       - ./src/serving:/workspace/serving
       - ./infra/airflow/entrypoint.sh:/workspace/airflow-entrypoint.sh
+  oracle:
+    image: container-registry.oracle.com/database/free:23.26.0.0
+    container_name: oracle
+    hostname: oracle
+
+    ports:
+      - "1521:1521"
+      - "5500:5500"
+
+    env_file:
+      - ./env/oracle.env
+
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+    deploy:
+      resources:
+        limits:
+          cpus: 2.0
+          memory: 3G
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "/opt/oracle/checkDBStatus.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 10m
 
 volumes:
   pgdata:
   minio1:
   minio2:
+  oracle_data:
