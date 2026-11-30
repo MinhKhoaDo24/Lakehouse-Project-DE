@@ -1,9 +1,10 @@
 
 version: 2
 
-models:
+sources:
   - name: my_first_dbt_model
-    description: "A starter dbt model"
+    database: iceberg
+    schema: gold
     columns:
       - name: id
         description: "The primary key for this table"
@@ -19,3 +20,7 @@ models:
         data_tests:
           - unique
           - not_null
+          - relationships:
+              arguments:
+                to: ref('my_first_dbt_model')
+                field: id

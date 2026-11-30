@@ -14,14 +14,14 @@ principal_roles:
   - spark_pr
 
 catalogs:
-  - name: warehouse
+  - name: lakehouse
     type: internal
     storage_type: s3
 
-    default_base_location: s3://warehouse/
+    default_base_location: s3://lakehouse/
 
     allowed_locations:
-      - s3://warehouse/
+      - s3://lakehouse/
 
     # MinIO configuration
     endpoint: http://minio:9000

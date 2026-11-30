@@ -1,5 +1,4 @@
 #! /bin/bash
-
 airflow db migrate
 
 if ! airflow users list | grep -q "loinguyenduy12a1@gmail.com"; then

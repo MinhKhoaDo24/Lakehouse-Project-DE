@@ -1,0 +1,13 @@
+test_data_quality:
+  target: dev
+  outputs:
+    dev:
+      type: trino
+      method: none
+      user: admin
+      host: 129.213.129.100
+      port: 8080
+      database: iceberg
+      schema: silver
+      http_scheme: http
+      threads: 1

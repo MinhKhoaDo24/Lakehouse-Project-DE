@@ -3,7 +3,7 @@ catalog:
   polaris:
     type: rest
     uri: http://polaris:8181/api/catalog
-    warehouse: warehouse
+    warehouse: lakehouse
 
     # OAuth2
     credential: spark_user:SparkUser-NewSecret-2026!

@@ -1,0 +1,146 @@
+
+version: 2
+
+sources:
+  - name: fact_lineitem
+    database: iceberg
+    schema: gold
+    columns:
+      - name: line_item_key
+        description: "Check primary key table fact_lineitem"
+        data_tests:
+          - unique
+          - not_null
+      - name: order_fact_key
+        description: "Check foreign key order_key table fact_lineitem"
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_orders')
+                field: order_key
+      - name: cust_fact_key
+        description: "Check foreign key customer_key table fact_lineitem"
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: cust_key
+      - name: supp_fact_key
+        description: "Check foreign key supplier_key table fact_lineitem"
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_supplier')
+                field: supp_key
+      - name: part_fact_key
+        description: "Check foreign key part_key table fact_lineitem"
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_part')
+                field: part_key
+      - name: order_date_key
+        description: "Check foreign key order_date_key table fact_lineitem"
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: ship_date_key
+        description: "Check foreign key ship_date_key table fact_lineitem"
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: commit_date_key
+        description: "Check foreign key commit_date_key table fact_lineitem"
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: receipt_date_key
+        description: "Check foreign key receipt_date_key table fact_lineitem"
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+  - name: dim_orders
+    database: iceberg
+    schema: gold
+    columns:
+      - name: order_key
+        description: "Check primary key table dim_orders"
+        data_tests:
+          - unique
+          - not_null
+      - name: order_status
+        description: "Check order_status column table dim_orders"
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set: ['F', 'O', 'P']
+      - name: order_priority
+        description: "Check order_priority column table dim_orders"
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set: ['1-URGENT', '2-HIGH', '3-MEDIUM', '4-NOT SPECIFIED', '5-LOW']
+  - name: dim_customer
+    database: iceberg
+    schema: gold
+    columns:
+      - name: cust_key
+        description: "Check primary key table dim_customer"
+        data_tests:
+          - unique
+          - not_null
+  - name: dim_supplier
+    database: iceberg
+    schema: gold
+    columns:    
+      - name: supp_key
+        description: "Check primary key table dim_supplier"
+        data_tests:
+          - unique
+          - not_null
+  - name: dim_part
+    database: iceberg
+    schema: gold
+    columns:
+      - name: part_key
+        description: "Check primary key table dim_part"
+        data_tests:
+          - unique
+          - not_null
+  - name: dim_date
+    database: iceberg
+    schema: gold
+    columns:
+      - name: date_key
+        description: "Check primary key table dim_date"
+        data_tests:
+          - unique
+          - not_null
+      - name: full_date
+        description: "Check date column table dim_date"
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: '1992-01-01'
+              max_value: '1998-12-31'
