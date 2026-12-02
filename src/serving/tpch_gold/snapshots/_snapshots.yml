@@ -1,0 +1,6 @@
+version: 2
+snapshots:
+- name: snap_customer
+- name: snap_supplier
+- name: snap_part
+  

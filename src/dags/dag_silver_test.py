@@ -1,63 +1,127 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 from airflow import DAG
 from airflow.providers.apache.spark.operators.spark_submit import SparkSubmitOperator
 
-APP_DIR = "/opt/airflow/dags/silver_jobs"   # TODO: thư mục chứa các file silver_*.py
+silver_customer_path = (
+    "/workspace/transform/silver_customer.py"
+)
+silver_nation_region_tbl_path = (
+    "/workspace/transform/silver_region_nation.py"
+)
+silver_orders_path = (
+    "/workspace/transform/silver_orders.py"
+)
+silver_lineitem_tbl_path = (
+    "/workspace/transform/silver_lineitem.py"
+)
+silver_part_path = (
+    "/workspace/transform/silver_part.py"
+)
+silver_partsupp_path = (
+    "/workspace/transform/silver_partsupp.py"
+)
+silver_supplier_path = (
+    "/workspace/transform/silver_supplier.py"
+)
 
-# >>> TODO: thay các giá trị <...> bằng đúng config bạn đang dùng ở bronze <<<
-SPARK_CONF = {
-    # phân bổ core: 1 application chỉ dùng tối đa 4 core
-    "spark.cores.max": "4",
-    "spark.executor.cores": "2",
-    "spark.executor.memory": "1280m",
-    "spark.dynamicAllocation.enabled": "false",
-    "spark.sql.shuffle.partitions": "16",
+spark_submit_config = {
+    "conn_id": "spark_default",
+    "properties_file": "/workspace/spark/conf/spark-defaults.conf",
+    "deploy_mode": "client",
+    "driver_memory": "2g",
+    "verbose": True,
+}
+spark_small = {
+    **spark_submit_config,
+    "executor_cores": 1,
+    "executor_memory": "1g",
+    "total_executor_cores": 1,
 }
 
-# TODO: đúng version Iceberg / Spark (hoặc bỏ nếu jar đã nằm sẵn trong Spark)
-PACKAGES = "org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:<version>,org.apache.iceberg:iceberg-aws-bundle:<version>"
+spark_medium = {
+    **spark_submit_config,
+    "executor_cores": 2,
+    "executor_memory": "1g",
+    "total_executor_cores": 2,
+}
 
-
-def silver_job(job_name: str, with_batch_date: bool = True) -> SparkSubmitOperator:
-    """
-    Build the SparkSubmitOperator of one Silver job.
-
-    Args:
-        job_name: File name (without .py) in APP_DIR, e.g. "silver_orders".
-        with_batch_date: Pass --batch-date to the job (False for REGION / NATION).
-
-    Returns:
-        The operator (client mode, 1 slot of spark_pool).
-    """
-    args = ["--batch-date", "{{ params.batch_date }}"] if with_batch_date else []
-    return SparkSubmitOperator(
-        task_id=job_name,
-        application=f"{APP_DIR}/{job_name}.py",
-        name=job_name,
-        conn_id="spark_default",
-        deploy_mode="client",
-        conf=SPARK_CONF,
-        packages=PACKAGES,
-        application_args=args,
-        pool="spark_pool",
-        retries=0,
-    )
-
+spark_large = {
+    **spark_submit_config,
+    "executor_cores": 2,
+    "executor_memory": "1g",
+    "total_executor_cores": 4,
+}
 
 with DAG(
-    dag_id="bronze_to_silver",
-    ###start_date=datetime(2026, 1, 1),
-    schedule=None,
+    dag_id="dag_bronze_to_silver",
+    ###start_date=datetime(2023, 1, 1),
+    ###schedule="@daily",
     catchup=False,
+    params={"batch_date": "1995-01-01"},
     max_active_runs=1,
-    params={"batch_date": "1995-01-03"},
-    tags=["medallion", "silver"],
-) as dag:
-    region_nation = silver_job("silver_region_nation", with_batch_date=False)
-    customer_supplier_part = silver_job("silver_customer_supplier_part")
-    partsupp = silver_job("silver_partsupp")
-    orders = silver_job("silver_orders")
-    lineitem = silver_job("silver_lineitem")
+    default_args={
+        "owner": "admin",
+        "retries": 1,
+        "retry_delay": timedelta(minutes=1),
+    }
+) as dag: 
 
-    # REGION -> NATION -> CUSTOMER/SUPPLIER/PART -> PARTSUPP -> ORDERS -> LINEITEM
-    region_nation >> customer_supplier_part >> partsupp >> orders >> lineitem
+    # Bảng Nation và Region
+    silver_nation_region = SparkSubmitOperator(
+        task_id="silver_nation_region",
+        application=silver_nation_region_tbl_path,
+        **spark_small,
+        )
+
+    # Bảng Customer
+    silver_customer = SparkSubmitOperator(
+        task_id="silver_customer",
+        application=silver_customer_path,
+        application_args=["--batch-date", "{{ params.batch_date }}"],
+        **spark_medium,
+        )
+
+    # Bảng Part
+    silver_part = SparkSubmitOperator(
+        task_id="silver_part",
+        application=silver_part_path,
+        application_args=["--batch-date", "{{ params.batch_date }}"],
+        **spark_medium,
+        )
+
+    # Bảng PartSupp
+    silver_partsupp = SparkSubmitOperator(
+        task_id="silver_partsupp",
+        application=silver_partsupp_path,
+        application_args=["--batch-date", "{{ params.batch_date }}"],
+        **spark_medium,
+        )
+
+    # Bảng Supplier
+    silver_supplier = SparkSubmitOperator(
+        task_id="silver_supplier",
+        application=silver_supplier_path,
+        application_args=["--batch-date", "{{ params.batch_date }}"],
+        **spark_medium,
+        )
+
+    silver_orders = SparkSubmitOperator(
+        task_id="silver_orders",
+        application=silver_orders_path,
+        application_args=["--batch-date", "{{ params.batch_date }}"],
+        **spark_medium,
+        )
+
+    silver_lineitem = SparkSubmitOperator(
+        task_id="silver_lineitem",
+        application=silver_lineitem_tbl_path, 
+        application_args=["--batch-date", "{{ params.batch_date }}"],
+        **spark_large,
+        )
+
+    silver_nation_region >> silver_customer
+    silver_customer >> silver_part
+    silver_part >>  silver_supplier
+    silver_supplier >> silver_partsupp
+    silver_partsupp >> silver_orders
+    silver_orders >> silver_lineitem

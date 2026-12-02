@@ -10,7 +10,7 @@ from pyiceberg.expressions import AlwaysTrue
 from pyiceberg.partitioning import PartitionSpec
 from pyiceberg.schema import Schema
 from pyiceberg.table import DataScan
-from pyiceberg.types import DecimalType, NestedField, StringType
+from pyiceberg.types import DecimalType, NestedField, StringType, LongType
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
@@ -71,32 +71,28 @@ ORACLE_REGION_TABLE = os.environ.get("ORACLE_REGION_TABLE")
 LOG = logging.getLogger("oracle_bronze")
 
 NATION_SCHEMA = Schema(
-    NestedField(1, "n_nationkey", DecimalType(38, 0), required=True),
+    NestedField(1, "n_nationkey", LongType(), required=True),
     NestedField(2, "n_name", StringType(), required=True),
-    NestedField(3, "n_regionkey", DecimalType(38, 0), required=True),
-    NestedField(4, "n_comment", StringType(), required=False),
+    NestedField(3, "n_regionkey", LongType(), required=True),
 )
 
 REGION_SCHEMA = Schema(
-    NestedField(1, "r_regionkey", DecimalType(38, 0), required=True),
+    NestedField(1, "r_regionkey", LongType(), required=True),
     NestedField(2, "r_name", StringType(), required=True),
-    NestedField(3, "r_comment", StringType(), required=False),
 )
 
 NATION_SQL = f"""
 SELECT
     N_NATIONKEY,
     N_NAME,
-    N_REGIONKEY,
-    N_COMMENT
+    N_REGIONKEY
 FROM {ORACLE_NATION_TABLE}
 """
 
 REGION_SQL = f"""
 SELECT
     R_REGIONKEY,
-    R_NAME,
-    R_COMMENT
+    R_NAME
 FROM {ORACLE_REGION_TABLE}
 """
 

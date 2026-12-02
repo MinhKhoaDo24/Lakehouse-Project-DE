@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: silver
+    database: iceberg
+    schema: silver
+
+    tables:
+      - name: customer
+      - name: supplier
+      - name: part
+      - name: partsupp
+      - name: orders
+      - name: lineitem
+      - name: nation
+      - name: region

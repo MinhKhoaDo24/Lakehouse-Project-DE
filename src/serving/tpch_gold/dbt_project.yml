@@ -1,0 +1,73 @@
+
+name: 'tpch_gold'
+version: '1.0.0'
+config-version: 2
+
+profile: 'tpch_gold'
+
+require-dbt-version: [">=1.12.0", "<1.13.0"]
+#require-dbt-version: [">=1.11.0", "<1.12.0"]
+
+# Project paths
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Project variables
+vars:
+  calendar_start: '1992-01-01'
+  calendar_end: '2000-12-31'
+
+# Model configurations
+models:
+  tpch_gold:
+
+    staging:
+      +materialized: ephemeral
+# Load everyday: dbt sẽ tạo lại bảng candidate chứa dữ liệu của đúng batch đang xử lý
+    intermediate:
+      +schema: work
+      +materialized: table
+      +on_table_exists: drop
+
+      +properties:
+        format: "'PARQUET'"
+        format_version: '2'
+        compression_codec: "'ZSTD'"
+
+    marts:
+      +materialized: incremental
+      +full_refresh: false
+      +on_schema_change: fail
+      +views_enabled: true
+
+      +properties:
+        format: "'PARQUET'"
+        format_version: '2'
+        compression_codec: "'ZSTD'"
+
+      dim_date:
+        +materialized: table
+        +on_table_exists: skip
+
+      
+
+# Snapshot configurations
+snapshots:
+  tpch_gold:
+    +schema: history
+
+    +properties:
+      format: "'PARQUET'"
+      format_version: '2'
+      compression_codec: "'ZSTD'"
+
+# Gold data test configurations
+data_tests:
+  tpch_gold:
+    +severity: error
+    +store_failures: false

@@ -16,10 +16,12 @@ from pyiceberg.table import DataScan, Table
 from pyiceberg.transforms import DayTransform
 from pyiceberg.types import (
     DateType,
-    DecimalType,
+    DoubleType,
     NestedField,
     PrimitiveType,
     StringType,
+    LongType
+    
 )
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
@@ -97,22 +99,20 @@ FLUSH_BYTES = 128 * 1024**2
 LOG = logging.getLogger("oracle_bronze")
 
 CUSTOMER_SOURCE = [
-    ("c_custkey", DecimalType(38, 0)),
+    ("c_custkey", LongType()),
     ("c_name", StringType()),
     ("c_address", StringType()),
-    ("c_nationkey", DecimalType(38, 0)),
+    ("c_nationkey", LongType()),
     ("c_phone", StringType()),
-    ("c_acctbal", DecimalType(15, 2)),
-    ("c_mktsegment", StringType()),
-    ("c_comment", StringType()),
+    ("c_acctbal", DoubleType()),
+    ("c_mktsegment", StringType())
 ]
 
 PARTSUPP_SOURCE = [
-    ("ps_partkey", DecimalType(38, 0)),
-    ("ps_suppkey", DecimalType(38, 0)),
-    ("ps_availqty", DecimalType(38, 0)),
-    ("ps_supplycost", DecimalType(15, 2)),
-    ("ps_comment", StringType()),
+    ("ps_partkey", LongType()),
+    ("ps_suppkey", LongType()),
+    ("ps_availqty", LongType()),
+    ("ps_supplycost", DoubleType())
 ]
 
 CUSTOMER_SCHEMA = make_schema(CUSTOMER_SOURCE)

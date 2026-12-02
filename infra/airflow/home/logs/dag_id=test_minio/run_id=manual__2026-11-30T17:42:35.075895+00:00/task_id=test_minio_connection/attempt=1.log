@@ -1,0 +1,8 @@
+{"timestamp":"2026-11-30T17:42:35.839239Z","level":"info","event":"Stats instance was created in PID 7 but accessed in PID 42. Re-initializing.","logger":"airflow.stats","filename":"stats.py","lineno":57}
+{"timestamp":"2026-11-30T17:42:35.869161Z","level":"warning","event":"section/key [openlineage/namespace] not found in config","logger":"airflow.configuration","filename":"configuration.py","lineno":1110}
+{"timestamp":"2026-11-30T17:42:35.884557Z","level":"warning","event":"To enable emitting Openlineage events, install apache-airflow-providers-openlineage.","logger":"cosmos.operators.local","filename":"local.py","lineno":153}
+{"timestamp":"2026-11-30T17:42:35.893499Z","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":179}
+{"timestamp":"2026-11-30T17:42:35.893942Z","level":"info","event":"Filling up the DagBag from /workspace/dags/test.py","logger":"airflow.models.dagbag.BundleDagBag","filename":"dagbag.py","lineno":593}
+{"timestamp":"2026-11-30T17:42:35.998103Z","level":"info","event":"AWS Connection (conn_id='aws_default', conn_type='aws') credentials retrieved from login and password.","logger":"airflow.providers.amazon.aws.utils.connection_wrapper.AwsConnectionWrapper","filename":"connection_wrapper.py","lineno":331}
+{"timestamp":"2026-11-30T17:42:36.245794Z","level":"info","event":"Objects: ['part/part.csv']","logger":"task.stdout"}
+{"timestamp":"2026-11-30T17:42:36.245993Z","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator","filename":"python.py","lineno":230}

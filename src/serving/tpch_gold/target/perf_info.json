@@ -1,0 +1,56 @@
+{
+    "path_count": 158,
+    "parsed_path_count": 158,
+    "static_analysis_path_count": 15,
+    "static_analysis_parsed_path_count": 4,
+    "is_partial_parse_enabled": true,
+    "is_static_analysis_enabled": true,
+    "read_files_elapsed": 0.02426732302410528,
+    "load_macros_elapsed": 0.7584230749635026,
+    "parse_project_elapsed": 1.5511892170179635,
+    "patch_sources_elapsed": 0.031275257002562284,
+    "process_manifest_elapsed": 0.04316001897677779,
+    "load_all_elapsed": 2.4842972779879346,
+    "projects": [
+        {
+            "project_name": "tpch_gold",
+            "elapsed": 1.5486555799725465,
+            "parsers": [
+                {
+                    "parser": "model",
+                    "elapsed": 0.40503653400810435,
+                    "parsed_path_count": 15
+                },
+                {
+                    "parser": "snapshot",
+                    "elapsed": 0.29422701202565804,
+                    "parsed_path_count": 3
+                },
+                {
+                    "parser": "test",
+                    "elapsed": 0.8482519710087217,
+                    "parsed_path_count": 4
+                }
+            ],
+            "parsed_path_count": 22
+        },
+        {
+            "project_name": "dbt_trino",
+            "elapsed": 0.0011092719505541027,
+            "parsers": [],
+            "parsed_path_count": 0
+        },
+        {
+            "project_name": "dbt",
+            "elapsed": 0.001211729017086327,
+            "parsers": [
+                {
+                    "parser": "doc",
+                    "elapsed": 0.00019492796855047345,
+                    "parsed_path_count": 1
+                }
+            ],
+            "parsed_path_count": 1
+        }
+    ]
+}

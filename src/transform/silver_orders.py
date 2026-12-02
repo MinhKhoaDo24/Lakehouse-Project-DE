@@ -197,28 +197,28 @@ def overwrite_partition(
 
 
 BRONZE_ORDERS_SCHEMA = {
-    "o_orderkey": "decimal(38,0)",
-    "o_custkey": "decimal(38,0)",
+    "o_orderkey": "bigint",
+    "o_custkey": "bigint",
     "o_orderstatus": "string",
-    "o_totalprice": "decimal(15,2)",
+    "o_totalprice": "double",
     "o_orderdate": "date",
     "o_orderpriority": "string",
     "o_clerk": "string",
-    "o_shippriority": "decimal(38,0)",
-    "o_comment": "string",
+    "o_shippriority": "bigint",
+    #"o_comment": "string",
     "order_date": "date",
 }
 
 
 SILVER_ORDERS_SCHEMA = {
-    "o_orderkey": "decimal(38,0)",
-    "o_custkey": "decimal(38,0)",
+    "o_orderkey": "bigint",
+    "o_custkey": "bigint",
     "o_orderstatus": "string",
-    "o_totalprice": "decimal(15,2)",
+    "o_totalprice": "double",
     "o_orderdate": "date",
     "o_orderpriority": "string",
     "o_clerk": "string",
-    "o_shippriority": "decimal(38,0)",
+    "o_shippriority": "bigint",
     "order_date": "date",
 }
 

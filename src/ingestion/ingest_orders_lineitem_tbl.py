@@ -17,7 +17,8 @@ from pyiceberg.types import (
     DecimalType, 
     NestedField, 
     StringType,
-    PrimitiveType
+    PrimitiveType, 
+    DoubleType, LongType
 )
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -79,25 +80,25 @@ FLUSH_BYTES = 128 * 1024**2
 LOG = logging.getLogger("oracle_bronze")
 
 ORDERS_SOURCE = (
-    ("o_orderkey", DecimalType(38, 0)),
-    ("o_custkey", DecimalType(38, 0)),
+    ("o_orderkey", LongType()),
+    ("o_custkey", LongType()),
     ("o_orderstatus", StringType()),
-    ("o_totalprice", DecimalType(15, 2)),
+    ("o_totalprice", DoubleType()),
     ("o_orderdate", DateType()),
     ("o_orderpriority", StringType()),
     ("o_clerk", StringType()),
-    ("o_shippriority", DecimalType(38, 0)),
-    ("o_comment", StringType()),
+    ("o_shippriority", LongType()),
+    #("o_comment", StringType()),
 )
 LINEITEM_SOURCE = (
-    ("l_orderkey", DecimalType(38, 0)),
-    ("l_partkey", DecimalType(38, 0)),
-    ("l_suppkey", DecimalType(38, 0)),
-    ("l_linenumber", DecimalType(38, 0)),
-    ("l_quantity", DecimalType(15, 2)),
-    ("l_extendedprice", DecimalType(15, 2)),
-    ("l_discount", DecimalType(15, 2)),
-    ("l_tax", DecimalType(15, 2)),
+    ("l_orderkey", LongType()),
+    ("l_partkey", LongType()),
+    ("l_suppkey", LongType()),
+    ("l_linenumber", LongType()),
+    ("l_quantity", DoubleType()),
+    ("l_extendedprice", DoubleType()),
+    ("l_discount", DoubleType()),
+    ("l_tax", DoubleType()),
     ("l_returnflag", StringType()),
     ("l_linestatus", StringType()),
     ("l_shipdate", DateType()),
@@ -105,7 +106,7 @@ LINEITEM_SOURCE = (
     ("l_receiptdate", DateType()),
     ("l_shipinstruct", StringType()),
     ("l_shipmode", StringType()),
-    ("l_comment", StringType()),
+    #("l_comment", StringType()),
 )
 
 ORDERS_SCHEMA = make_schema(ORDERS_SOURCE)
@@ -161,15 +162,18 @@ def ingest_table(
 ) -> None:
     target = schema.as_arrow()
     request_schema = pa.schema([
-        pa.field(col.upper(), target.field(col).type)
-        for col, _ in columns
+         pa.field(
+        col.upper(),
+        pa.timestamp("s") if isinstance(dtype, DateType) 
+        else target.field(col).type
+    )
+    for col, dtype in columns
     ])
     scope = EqualTo("order_date", batch_date)
 
     chunks = []
     rows = buffered_rows = buffered_bytes = 0
     first = True
-
     with table.transaction() as tx:
         def flush() -> None:
             nonlocal first, buffered_rows, buffered_bytes
@@ -199,11 +203,29 @@ def ingest_table(
             if n == 0:
                 continue
 
-            batch = raw.rename_columns([c.lower() for c in raw.column_names])
-            batch = batch.append_column(
-                "order_date", pa.repeat(pa.scalar(batch_date, type=pa.date32()), n)
-            )
-            batch = batch.cast(target, safe=True)
+            raw = raw.rename_columns([c.lower() for c in raw.column_names])
+
+            arrays = []
+            for field in target:
+                if field.name == "order_date":
+                    arrays.append(
+                        pa.repeat(
+                            pa.scalar(batch_date, type=pa.date32()),
+                            n
+                        )
+                    )
+                    continue
+
+                column = raw[field.name].combine_chunks()
+                column = column.cast(field.type, safe=True)
+                if len(column) != n:
+                    raise ValueError(
+                        f"{name}: column={field.name}, "
+                        f"expected={n}, actual={len(column)}"
+                    )
+                arrays.append(column)
+
+            batch = pa.Table.from_arrays(arrays, schema=target)
 
             chunks.append(batch)
             rows += n

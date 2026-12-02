@@ -13,6 +13,7 @@ from decimal import Decimal, InvalidOperation, localcontext
 from typing import Iterator
 from pyiceberg.expressions import EqualTo
 
+
 import pyarrow as pa
 from pyarrow import fs
 from pyiceberg.catalog import load_catalog

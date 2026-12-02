@@ -41,21 +41,16 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: project
+      POSTGRES_DB: postgres
     ports:
       - "5433:5432"
     deploy:
       resources:
         limits:
-          cpus: 0.5
-          memory: 512M
+          cpus: 1
+          memory: 2GB
     volumes:
       - pgdata:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d project"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
 
   polaris:
     image: loind31/polaris:v1
@@ -64,7 +59,6 @@ services:
     env_file:
       - ./env/polaris.env
     ports:
-      - 8182:8182
       - 8181:8181
     volumes:
       - ./infra/polaris/entrypoint.sh:/entrypoint.sh
@@ -95,7 +89,7 @@ services:
       resources:
         limits:
           cpus: 1.0
-          memory: 1G
+          memory: 2G
   trino-worker-1:
     image: loind31/trino:v0
     container_name: trino-worker-1
@@ -182,20 +176,15 @@ services:
     image: loind31/jupyter-spark:v1
     container_name: jupyter
     hostname: jupyter
-
     cpus: 2
     mem_limit: 3g
-
     ports:
-      - "8888:8888"
+      - 8888:8888
       - 4040:4040
-
     environment:
       JUPYTER_TOKEN: "spark123"
-
       PYSPARK_PYTHON: python3
       PYSPARK_DRIVER_PYTHON: python3
-
     command:
       - bash
       - -lc
@@ -216,8 +205,8 @@ services:
     hostname: airflow-master
     ports:
       - 8082:8080
-    cpus: 1
-    mem_limit: 1GB
+    cpus: 2
+    mem_limit: 2GB
     env_file:
       - ./env/airflow.env
     command: ["bash", "/entrypoint.sh"]
@@ -245,7 +234,7 @@ services:
       - ./src/transform:/workspace/transform
       - ./src/serving:/workspace/serving
       - ./infra/airflow/scripts/worker-entrypoint.sh:/entrypoint.sh
-
+      - ./infra/spark/spark-defaults.conf:/workspace/spark/conf/spark-defaults.conf
   airflow-celery-2:
     image: loind31/airflow:v2
     container_name: airflow-celery-2
@@ -263,6 +252,7 @@ services:
       - ./src/transform:/workspace/transform
       - ./src/serving:/workspace/serving
       - ./infra/airflow/scripts/worker-entrypoint.sh:/entrypoint.sh
+      - ./infra/spark/spark-defaults.conf:/workspace/spark/conf/spark-defaults.conf
 
   flower:
     image: loind31/airflow:v2
@@ -281,8 +271,6 @@ services:
     image: loind31/redis:v0
     container_name: redis
     hostname: redis
-    ports:
-      - 6379:6379
     volumes:
       - ./infra/airflow/scripts/redis-entrypoint.sh:/entrypoint.sh
     command: ["bash", "/entrypoint.sh"]

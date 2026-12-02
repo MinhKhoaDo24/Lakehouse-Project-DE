@@ -1,0 +1,2372 @@
+[0m05:37:06.372227 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a87163cade0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a8716089880>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a8715476120>]}
+
+
+============================== 05:37:06.379139 | f46a6450-10c6-4dbb-8a9b-3339b1b39b2a ==============================
+[0m05:37:06.379139 [info ] [MainThread]: Running with dbt=1.11.15
+[0m05:37:06.379703 [debug] [MainThread]: running dbt with arguments {'profiles_dir': '.', 'write_json': 'True', 'static_parser': 'True', 'warn_error': 'None', 'partial_parse': 'True', 'invocation_command': 'dbt debug --profiles-dir . --project-dir .', 'target_path': 'None', 'log_path': 'logs', 'printer_width': '80', 'log_cache_events': 'False', 'indirect_selection': 'eager', 'version_check': 'True', 'use_colors': 'True', 'fail_fast': 'False', 'log_format': 'default', 'debug': 'False', 'introspect': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'cache_selected_only': 'False', 'send_anonymous_usage_stats': 'True', 'no_print': 'None', 'quiet': 'False', 'use_experimental_parser': 'False', 'empty': 'None'}
+[0m05:37:06.388745 [info ] [MainThread]: dbt version: 1.11.15
+[0m05:37:06.389117 [info ] [MainThread]: python version: 3.12.13
+[0m05:37:06.389473 [info ] [MainThread]: python path: /workspace/dbt-venv/bin/python
+[0m05:37:06.389780 [info ] [MainThread]: os info: Linux-7.0.0-1017-oracle-x86_64-with-glibc2.41
+[0m05:37:06.469896 [info ] [MainThread]: Using profiles dir at .
+[0m05:37:06.470271 [info ] [MainThread]: Using profiles.yml file at ./profiles.yml
+[0m05:37:06.470584 [info ] [MainThread]: Using dbt_project.yml file at ./dbt_project.yml
+[0m05:37:06.470893 [info ] [MainThread]: adapter type: trino
+[0m05:37:06.471206 [info ] [MainThread]: adapter version: 1.11.0
+[0m05:37:06.478707 [info ] [MainThread]: Configuration:
+[0m05:37:06.479063 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m05:37:06.479414 [info ] [MainThread]:   dbt_project.yml file [[31mERROR invalid[0m]
+[0m05:37:06.479719 [info ] [MainThread]: Required dependencies:
+[0m05:37:06.480052 [debug] [MainThread]: Executing "git --help"
+[0m05:37:06.480934 [info ] [MainThread]:  - git [[31mERROR[0m]
+
+[0m05:37:06.481248 [info ] [MainThread]: Connection:
+[0m05:37:06.481582 [info ] [MainThread]:   host: trino-coordinator
+[0m05:37:06.481891 [info ] [MainThread]:   port: 8080
+[0m05:37:06.482207 [info ] [MainThread]:   user: dbt
+[0m05:37:06.482560 [info ] [MainThread]:   database: iceberg
+[0m05:37:06.482904 [info ] [MainThread]:   schema: gold
+[0m05:37:06.483210 [info ] [MainThread]:   cert: None
+[0m05:37:06.483542 [info ] [MainThread]:   prepared_statements_enabled: True
+[0m05:37:06.483925 [info ] [MainThread]:   starburst_url: None
+[0m05:37:06.484242 [info ] [MainThread]:   starburst_metadata_failure_strategy: continue_on_error
+[0m05:37:06.484543 [info ] [MainThread]:   starburst_max_column_batch_size: 100
+[0m05:37:06.485024 [info ] [MainThread]: Registered adapter: trino=1.11.0
+[0m05:37:06.546267 [debug] [MainThread]: Acquiring new trino connection 'debug'
+[0m05:37:06.574678 [debug] [MainThread]: Using trino connection "debug"
+[0m05:37:06.575044 [debug] [MainThread]: On debug: select 1 as id
+[0m05:37:06.575342 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m05:37:06.575599 [warn ] [MainThread]: [[33mWARNING[0m]: SSL certificate validation is disabled by default. It is legacy behavior which will be changed in future releases. It is strongly advised to enable `require_certificate_validation` flag or explicitly set `cert` configuration to `True` for security reasons. You may receive an error after that if your SSL setup is incorrect.
+You may opt into the new behavior sooner by setting `flags.require_certificate_validation` to `True` in `dbt_project.yml`.
+Visit https://docs.getdbt.com/reference/global-configs/behavior-changes for more information.
+[0m05:37:06.576073 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'BehaviorChangeEvent', 'label': 'f46a6450-10c6-4dbb-8a9b-3339b1b39b2a', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a8714c80860>]}
+[0m05:37:07.867268 [debug] [MainThread]: SQL status: SUCCESS in 1.292 seconds
+[0m05:37:07.868441 [debug] [MainThread]: On debug: Close
+[0m05:37:07.868936 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m05:37:07.869412 [info ] [MainThread]: [31m2 checks failed:[0m
+[0m05:37:07.869763 [info ] [MainThread]: Project loading failed for the following reason:
+Runtime Error
+  This version of dbt is not supported with the 'tpch_gold' package.
+    Installed version of dbt: =1.11.15
+    Required version of dbt for 'tpch_gold': ['>=1.12.0', '<1.13.0']
+  Check for a different version of the 'tpch_gold' package, or run dbt again with --no-version-check
+  
+
+Error encountered in ./dbt_project.yml
+
+
+[0m05:37:07.870106 [info ] [MainThread]: Error from git --help: Could not find command, ensure it is in the user's PATH: "git"
+
+[0m05:37:07.871071 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 1.5767144, "process_in_blocks": "0", "process_kernel_time": 0.158965, "process_mem_max_rss": "109468", "process_out_blocks": "80", "process_user_time": 1.579661}
+[0m05:37:07.871617 [debug] [MainThread]: Command `dbt debug` failed at 05:37:07.871512 after 1.58 seconds
+[0m05:37:07.871960 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m05:37:07.872302 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a87197f6e10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a8714f7a3f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a8715662240>]}
+[0m05:37:07.872665 [debug] [MainThread]: Flushing usage events
+[0m05:37:09.104524 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m05:39:10.119654 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x763bcbecec30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x763bcc1e0bf0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x763bcbecf050>]}
+
+
+============================== 05:39:10.122745 | 67841bf6-491c-4f0a-ba34-ed2ecd062bfd ==============================
+[0m05:39:10.122745 [info ] [MainThread]: Running with dbt=1.12.7
+[0m05:39:10.123349 [debug] [MainThread]: running dbt with arguments {'invocation_command': 'dbt debug --profiles-dir . --project-dir .', 'indirect_selection': 'eager', 'printer_width': '80', 'static_parser': 'True', 'partial_parse': 'True', 'use_colors': 'True', 'maximum_seed_size_mib': '1', 'use_experimental_parser': 'False', 'quiet': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'version_check': 'True', 'fail_fast': 'False', 'target_path': 'None', 'no_print': 'None', 'hints_enabled': 'True', 'log_path': 'logs', 'cache_selected_only': 'False', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'debug': 'False', 'send_anonymous_usage_stats': 'True', 'write_json': 'True', 'warn_error': 'None', 'log_format': 'default', 'profiles_dir': '.'}
+[0m05:39:10.132262 [info ] [MainThread]: dbt version: 1.12.7
+[0m05:39:10.132609 [info ] [MainThread]: python version: 3.12.13
+[0m05:39:10.132916 [info ] [MainThread]: python path: /workspace/dbt-venv/bin/python
+[0m05:39:10.133211 [info ] [MainThread]: os info: Linux-7.0.0-1017-oracle-x86_64-with-glibc2.41
+[0m05:39:10.214642 [info ] [MainThread]: Using profiles dir at .
+[0m05:39:10.215029 [info ] [MainThread]: Using profiles.yml file at ./profiles.yml
+[0m05:39:10.215394 [info ] [MainThread]: Using dbt_project.yml file at ./dbt_project.yml
+[0m05:39:10.215755 [info ] [MainThread]: adapter type: trino
+[0m05:39:10.216076 [info ] [MainThread]: adapter version: 1.12.0
+[0m05:39:10.356250 [info ] [MainThread]: Configuration:
+[0m05:39:10.356629 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m05:39:10.356971 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m05:39:10.357290 [info ] [MainThread]: Required dependencies:
+[0m05:39:10.357600 [debug] [MainThread]: Executing "git --help"
+[0m05:39:10.358378 [info ] [MainThread]:  - git [[31mERROR[0m]
+
+[0m05:39:10.358694 [info ] [MainThread]: Connection:
+[0m05:39:10.359019 [info ] [MainThread]:   host: trino-coordinator
+[0m05:39:10.359344 [info ] [MainThread]:   port: 8080
+[0m05:39:10.359641 [info ] [MainThread]:   user: dbt
+[0m05:39:10.359952 [info ] [MainThread]:   database: iceberg
+[0m05:39:10.360291 [info ] [MainThread]:   schema: gold
+[0m05:39:10.360580 [info ] [MainThread]:   cert: None
+[0m05:39:10.360879 [info ] [MainThread]:   prepared_statements_enabled: True
+[0m05:39:10.361231 [info ] [MainThread]:   starburst_url: None
+[0m05:39:10.361608 [info ] [MainThread]:   starburst_metadata_failure_strategy: continue_on_error
+[0m05:39:10.361952 [info ] [MainThread]:   starburst_max_column_batch_size: 100
+[0m05:39:10.362448 [info ] [MainThread]: Registered adapter: trino=1.12.0
+[0m05:39:10.429923 [debug] [MainThread]: Acquiring new trino connection 'debug'
+[0m05:39:10.460573 [debug] [MainThread]: Using trino connection "debug"
+[0m05:39:10.460940 [debug] [MainThread]: On debug: select 1 as id
+[0m05:39:10.461266 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m05:39:10.461528 [warn ] [MainThread]: [[33mWARNING[0m]: SSL certificate validation is disabled by default. It is legacy behavior which will be changed in future releases. It is strongly advised to enable `require_certificate_validation` flag or explicitly set `cert` configuration to `True` for security reasons. You may receive an error after that if your SSL setup is incorrect.
+You may opt into the new behavior sooner by setting `flags.require_certificate_validation` to `True` in `dbt_project.yml`.
+Visit https://docs.getdbt.com/reference/global-configs/behavior-changes for more information.
+[0m05:39:10.462058 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'BehaviorChangeEvent', 'label': '67841bf6-491c-4f0a-ba34-ed2ecd062bfd', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x763bcaf826c0>]}
+[0m05:39:10.552304 [debug] [MainThread]: SQL status: SUCCESS in 0.091 seconds
+[0m05:39:10.553387 [debug] [MainThread]: On debug: Close
+[0m05:39:10.553834 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m05:39:10.554209 [info ] [MainThread]: [31m1 check failed:[0m
+[0m05:39:10.554518 [info ] [MainThread]: Error from git --help: Could not find command, ensure it is in the user's PATH: "git"
+
+[0m05:39:10.555423 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 0.5430282, "process_in_blocks": "272", "process_kernel_time": 0.163025, "process_mem_max_rss": "119972", "process_out_blocks": "16", "process_user_time": 1.848284}
+[0m05:39:10.555955 [debug] [MainThread]: Command `dbt debug` failed at 05:39:10.555846 after 0.54 seconds
+[0m05:39:10.556302 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m05:39:10.556638 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x763bcc1e0bf0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x763bccb01d90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x763bcbecec30>]}
+[0m05:39:10.557006 [debug] [MainThread]: Flushing usage events
+[0m05:39:11.583523 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m05:40:55.556079 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x704a31e7ff50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x704a2f876750>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x704a2ef458e0>]}
+
+
+============================== 05:40:55.559128 | 80943c8b-9c4f-470b-94a4-80116ff5fb89 ==============================
+[0m05:40:55.559128 [info ] [MainThread]: Running with dbt=1.12.7
+[0m05:40:55.559695 [debug] [MainThread]: running dbt with arguments {'use_experimental_parser': 'False', 'hints_enabled': 'True', 'warn_error': 'None', 'target_path': 'None', 'quiet': 'False', 'static_parser': 'True', 'profiles_dir': '.', 'debug': 'False', 'partial_parse': 'True', 'log_format': 'default', 'introspect': 'True', 'empty': 'None', 'log_path': 'logs', 'indirect_selection': 'eager', 'printer_width': '80', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_cache_events': 'False', 'write_json': 'True', 'cache_selected_only': 'False', 'use_colors': 'True', 'fail_fast': 'False', 'invocation_command': 'dbt debug --connection --profiles-dir . --project-dir .', 'send_anonymous_usage_stats': 'True'}
+[0m05:40:55.568135 [info ] [MainThread]: dbt version: 1.12.7
+[0m05:40:55.568499 [info ] [MainThread]: python version: 3.12.13
+[0m05:40:55.568825 [info ] [MainThread]: python path: /workspace/dbt-venv/bin/python
+[0m05:40:55.569118 [info ] [MainThread]: os info: Linux-7.0.0-1017-oracle-x86_64-with-glibc2.41
+[0m05:40:55.650508 [info ] [MainThread]: Using profiles dir at .
+[0m05:40:55.650867 [info ] [MainThread]: Using profiles.yml file at ./profiles.yml
+[0m05:40:55.651161 [info ] [MainThread]: Using dbt_project.yml file at ./dbt_project.yml
+[0m05:40:55.651473 [info ] [MainThread]: adapter type: trino
+[0m05:40:55.651734 [info ] [MainThread]: adapter version: 1.12.0
+[0m05:40:55.793440 [info ] [MainThread]: Skipping steps before connection verification
+[0m05:40:55.793812 [info ] [MainThread]: Connection:
+[0m05:40:55.794148 [info ] [MainThread]:   host: trino-coordinator
+[0m05:40:55.794464 [info ] [MainThread]:   port: 8080
+[0m05:40:55.794754 [info ] [MainThread]:   user: dbt
+[0m05:40:55.795050 [info ] [MainThread]:   database: iceberg
+[0m05:40:55.795402 [info ] [MainThread]:   schema: gold
+[0m05:40:55.795722 [info ] [MainThread]:   cert: None
+[0m05:40:55.796000 [info ] [MainThread]:   prepared_statements_enabled: True
+[0m05:40:55.796268 [info ] [MainThread]:   starburst_url: None
+[0m05:40:55.796559 [info ] [MainThread]:   starburst_metadata_failure_strategy: continue_on_error
+[0m05:40:55.796865 [info ] [MainThread]:   starburst_max_column_batch_size: 100
+[0m05:40:55.797318 [info ] [MainThread]: Registered adapter: trino=1.12.0
+[0m05:40:55.862783 [debug] [MainThread]: Acquiring new trino connection 'debug'
+[0m05:40:55.888994 [debug] [MainThread]: Using trino connection "debug"
+[0m05:40:55.889384 [debug] [MainThread]: On debug: select 1 as id
+[0m05:40:55.889688 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m05:40:55.889961 [warn ] [MainThread]: [[33mWARNING[0m]: SSL certificate validation is disabled by default. It is legacy behavior which will be changed in future releases. It is strongly advised to enable `require_certificate_validation` flag or explicitly set `cert` configuration to `True` for security reasons. You may receive an error after that if your SSL setup is incorrect.
+You may opt into the new behavior sooner by setting `flags.require_certificate_validation` to `True` in `dbt_project.yml`.
+Visit https://docs.getdbt.com/reference/global-configs/behavior-changes for more information.
+[0m05:40:55.890451 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'BehaviorChangeEvent', 'label': '80943c8b-9c4f-470b-94a4-80116ff5fb89', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x704a2e7a0830>]}
+[0m05:40:55.931393 [debug] [MainThread]: SQL status: SUCCESS in 0.042 seconds
+[0m05:40:55.932512 [debug] [MainThread]: On debug: Close
+[0m05:40:55.932956 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m05:40:55.933341 [info ] [MainThread]: [32mAll checks passed![0m
+[0m05:40:55.934359 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": true, "command_wall_clock_time": 0.4834073, "process_in_blocks": "0", "process_kernel_time": 0.194121, "process_mem_max_rss": "120144", "process_out_blocks": "24", "process_user_time": 1.81814}
+[0m05:40:55.934857 [debug] [MainThread]: Command `dbt debug` succeeded at 05:40:55.934744 after 0.48 seconds
+[0m05:40:55.935165 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m05:40:55.935515 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x704a2ec9adb0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x704a2f876750>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x704a2f8a9b80>]}
+[0m05:40:55.935873 [debug] [MainThread]: Flushing usage events
+[0m05:40:56.869759 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m05:41:11.483279 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70ba73721760>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70ba754d6b40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70ba73000620>]}
+
+
+============================== 05:41:11.486315 | 2ef4d8cd-75ed-46eb-b6c9-7cee25dab40f ==============================
+[0m05:41:11.486315 [info ] [MainThread]: Running with dbt=1.12.7
+[0m05:41:11.486887 [debug] [MainThread]: running dbt with arguments {'introspect': 'True', 'debug': 'False', 'quiet': 'False', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'profiles_dir': '.', 'log_format': 'default', 'send_anonymous_usage_stats': 'True', 'no_print': 'None', 'invocation_command': 'dbt parse --profiles-dir . --project-dir .', 'use_colors': 'True', 'indirect_selection': 'eager', 'static_parser': 'True', 'empty': 'None', 'version_check': 'True', 'log_path': 'logs', 'log_cache_events': 'False', 'write_json': 'True', 'fail_fast': 'False', 'printer_width': '80', 'partial_parse': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'warn_error': 'None', 'hints_enabled': 'True', 'cache_selected_only': 'False', 'use_experimental_parser': 'False'}
+[0m05:41:11.729144 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '2ef4d8cd-75ed-46eb-b6c9-7cee25dab40f', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70ba724aab10>]}
+[0m05:41:11.817854 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '2ef4d8cd-75ed-46eb-b6c9-7cee25dab40f', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70ba7207bd40>]}
+[0m05:41:11.818623 [info ] [MainThread]: Registered adapter: trino=1.12.0
+[0m05:41:11.957578 [debug] [MainThread]: checksum: 80b85a698709e55cab6be4a3272c07a54a0bddbc3b1e389e613c7c00509f9b67, vars: {}, profile: tpch_gold, target: local, version: 1.12.7
+[0m05:41:11.958235 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m05:41:11.958617 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '2ef4d8cd-75ed-46eb-b6c9-7cee25dab40f', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70ba71f16c60>]}
+[0m05:41:13.096208 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Compilation Error in model stg_lineitem (models/staging/stg_lineitem.sql)
+  'lineitem' is undefined. This can happen when calling a macro that does not exist. Check for typos and/or install package dependencies with "dbt deps".
+[0m05:41:13.097203 [debug] [MainThread]: Resource report: {"command_name": "parse", "command_success": false, "command_wall_clock_time": 1.7181717, "process_in_blocks": "440", "process_kernel_time": 0.192007, "process_mem_max_rss": "125284", "process_out_blocks": "8", "process_user_time": 3.035111}
+[0m05:41:13.097705 [debug] [MainThread]: Command `dbt parse` failed at 05:41:13.097600 after 1.72 seconds
+[0m05:41:13.098070 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70ba725783b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70ba71a81610>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70ba71b57e30>]}
+[0m05:41:13.098447 [debug] [MainThread]: Flushing usage events
+[0m05:41:14.081723 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m07:06:22.467581 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ecc637f43e0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ecc65b136b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ecc667828d0>]}
+
+
+============================== 07:06:22.471251 | ead80d16-ad41-4531-894e-209945cb4ba1 ==============================
+[0m07:06:22.471251 [info ] [MainThread]: Running with dbt=1.12.7
+[0m07:06:22.471825 [debug] [MainThread]: running dbt with arguments {'debug': 'False', 'use_experimental_parser': 'False', 'use_colors': 'True', 'version_check': 'True', 'maximum_seed_size_mib': '1', 'warn_error': 'None', 'empty': 'None', 'log_path': 'logs', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'indirect_selection': 'eager', 'printer_width': '80', 'no_print': 'None', 'fail_fast': 'False', 'quiet': 'False', 'hints_enabled': 'True', 'log_format': 'default', 'cache_selected_only': 'False', 'introspect': 'True', 'static_parser': 'True', 'invocation_command': 'dbt debug --profiles-dir . --project-dir .', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'write_json': 'True', 'profiles_dir': '.', 'log_cache_events': 'False'}
+[0m07:06:22.480702 [info ] [MainThread]: dbt version: 1.12.7
+[0m07:06:22.481064 [info ] [MainThread]: python version: 3.12.13
+[0m07:06:22.481423 [info ] [MainThread]: python path: /workspace/dbt-venv/bin/python
+[0m07:06:22.481763 [info ] [MainThread]: os info: Linux-7.0.0-1017-oracle-x86_64-with-glibc2.41
+[0m07:06:22.563897 [info ] [MainThread]: Using profiles dir at .
+[0m07:06:22.564298 [info ] [MainThread]: Using profiles.yml file at ./profiles.yml
+[0m07:06:22.564629 [info ] [MainThread]: Using dbt_project.yml file at ./dbt_project.yml
+[0m07:06:22.564964 [info ] [MainThread]: adapter type: trino
+[0m07:06:22.565323 [info ] [MainThread]: adapter version: 1.12.0
+[0m07:06:22.707881 [info ] [MainThread]: Configuration:
+[0m07:06:22.708290 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m07:06:22.708645 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m07:06:22.708991 [info ] [MainThread]: Required dependencies:
+[0m07:06:22.709399 [debug] [MainThread]: Executing "git --help"
+[0m07:06:22.710231 [info ] [MainThread]:  - git [[31mERROR[0m]
+
+[0m07:06:22.710583 [info ] [MainThread]: Connection:
+[0m07:06:22.710933 [info ] [MainThread]:   host: trino-coordinator
+[0m07:06:22.711277 [info ] [MainThread]:   port: 8080
+[0m07:06:22.711596 [info ] [MainThread]:   user: dbt
+[0m07:06:22.711932 [info ] [MainThread]:   database: iceberg
+[0m07:06:22.712262 [info ] [MainThread]:   schema: gold
+[0m07:06:22.712583 [info ] [MainThread]:   cert: None
+[0m07:06:22.712842 [info ] [MainThread]:   prepared_statements_enabled: True
+[0m07:06:22.713097 [info ] [MainThread]:   starburst_url: None
+[0m07:06:22.713424 [info ] [MainThread]:   starburst_metadata_failure_strategy: continue_on_error
+[0m07:06:22.713694 [info ] [MainThread]:   starburst_max_column_batch_size: 100
+[0m07:06:22.714070 [info ] [MainThread]: Registered adapter: trino=1.12.0
+[0m07:06:22.777878 [debug] [MainThread]: Acquiring new trino connection 'debug'
+[0m07:06:22.804169 [debug] [MainThread]: Using trino connection "debug"
+[0m07:06:22.804543 [debug] [MainThread]: On debug: select 1 as id
+[0m07:06:22.804833 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m07:06:22.805082 [warn ] [MainThread]: [[33mWARNING[0m]: SSL certificate validation is disabled by default. It is legacy behavior which will be changed in future releases. It is strongly advised to enable `require_certificate_validation` flag or explicitly set `cert` configuration to `True` for security reasons. You may receive an error after that if your SSL setup is incorrect.
+You may opt into the new behavior sooner by setting `flags.require_certificate_validation` to `True` in `dbt_project.yml`.
+Visit https://docs.getdbt.com/reference/global-configs/behavior-changes for more information.
+[0m07:06:22.805591 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'BehaviorChangeEvent', 'label': 'ead80d16-ad41-4531-894e-209945cb4ba1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ecc62e04530>]}
+[0m07:06:23.146814 [debug] [MainThread]: SQL status: SUCCESS in 0.342 seconds
+[0m07:06:23.147921 [debug] [MainThread]: On debug: Close
+[0m07:06:23.148395 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m07:06:23.148744 [info ] [MainThread]: [31m1 check failed:[0m
+[0m07:06:23.149033 [info ] [MainThread]: Error from git --help: Could not find command, ensure it is in the user's PATH: "git"
+
+[0m07:06:23.149944 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 0.7888162, "process_in_blocks": "1472", "process_kernel_time": 0.176048, "process_mem_max_rss": "120232", "process_out_blocks": "16", "process_user_time": 1.837506}
+[0m07:06:23.150441 [debug] [MainThread]: Command `dbt debug` failed at 07:06:23.150338 after 0.79 seconds
+[0m07:06:23.150752 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m07:06:23.151060 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ecc637f43e0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ecc631ac470>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ecc634c3770>]}
+[0m07:06:23.151455 [debug] [MainThread]: Flushing usage events
+[0m07:06:24.418276 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m07:07:10.419210 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7cd8f5cd7ef0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7cd8f64e2030>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7cd8f59dde20>]}
+
+
+============================== 07:07:10.422248 | b7d17996-dc04-401d-b6ab-80cf47785db4 ==============================
+[0m07:07:10.422248 [info ] [MainThread]: Running with dbt=1.12.7
+[0m07:07:10.422769 [debug] [MainThread]: running dbt with arguments {'fail_fast': 'False', 'send_anonymous_usage_stats': 'True', 'debug': 'False', 'write_json': 'True', 'partial_parse': 'True', 'no_print': 'None', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'empty': 'None', 'use_experimental_parser': 'False', 'profiles_dir': '.', 'maximum_seed_size_mib': '1', 'log_format': 'default', 'static_parser': 'True', 'warn_error': 'None', 'introspect': 'True', 'invocation_command': 'dbt debug --connection --profiles-dir . --project-dir .', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'log_path': 'logs', 'printer_width': '80', 'quiet': 'False', 'cache_selected_only': 'False', 'use_colors': 'True', 'version_check': 'True', 'hints_enabled': 'True'}
+[0m07:07:10.431407 [info ] [MainThread]: dbt version: 1.12.7
+[0m07:07:10.431751 [info ] [MainThread]: python version: 3.12.13
+[0m07:07:10.432052 [info ] [MainThread]: python path: /workspace/dbt-venv/bin/python
+[0m07:07:10.432366 [info ] [MainThread]: os info: Linux-7.0.0-1017-oracle-x86_64-with-glibc2.41
+[0m07:07:10.512917 [info ] [MainThread]: Using profiles dir at .
+[0m07:07:10.513309 [info ] [MainThread]: Using profiles.yml file at ./profiles.yml
+[0m07:07:10.513623 [info ] [MainThread]: Using dbt_project.yml file at ./dbt_project.yml
+[0m07:07:10.513947 [info ] [MainThread]: adapter type: trino
+[0m07:07:10.514256 [info ] [MainThread]: adapter version: 1.12.0
+[0m07:07:10.654490 [info ] [MainThread]: Skipping steps before connection verification
+[0m07:07:10.654857 [info ] [MainThread]: Connection:
+[0m07:07:10.655254 [info ] [MainThread]:   host: trino-coordinator
+[0m07:07:10.655563 [info ] [MainThread]:   port: 8080
+[0m07:07:10.655859 [info ] [MainThread]:   user: dbt
+[0m07:07:10.656160 [info ] [MainThread]:   database: iceberg
+[0m07:07:10.656503 [info ] [MainThread]:   schema: gold
+[0m07:07:10.656808 [info ] [MainThread]:   cert: None
+[0m07:07:10.657131 [info ] [MainThread]:   prepared_statements_enabled: True
+[0m07:07:10.657473 [info ] [MainThread]:   starburst_url: None
+[0m07:07:10.657796 [info ] [MainThread]:   starburst_metadata_failure_strategy: continue_on_error
+[0m07:07:10.658097 [info ] [MainThread]:   starburst_max_column_batch_size: 100
+[0m07:07:10.658616 [info ] [MainThread]: Registered adapter: trino=1.12.0
+[0m07:07:10.723477 [debug] [MainThread]: Acquiring new trino connection 'debug'
+[0m07:07:10.749574 [debug] [MainThread]: Using trino connection "debug"
+[0m07:07:10.749896 [debug] [MainThread]: On debug: select 1 as id
+[0m07:07:10.750155 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m07:07:10.750406 [warn ] [MainThread]: [[33mWARNING[0m]: SSL certificate validation is disabled by default. It is legacy behavior which will be changed in future releases. It is strongly advised to enable `require_certificate_validation` flag or explicitly set `cert` configuration to `True` for security reasons. You may receive an error after that if your SSL setup is incorrect.
+You may opt into the new behavior sooner by setting `flags.require_certificate_validation` to `True` in `dbt_project.yml`.
+Visit https://docs.getdbt.com/reference/global-configs/behavior-changes for more information.
+[0m07:07:10.750844 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'BehaviorChangeEvent', 'label': 'b7d17996-dc04-401d-b6ab-80cf47785db4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7cd8f44c4a70>]}
+[0m07:07:10.782133 [debug] [MainThread]: SQL status: SUCCESS in 0.032 seconds
+[0m07:07:10.783793 [debug] [MainThread]: On debug: Close
+[0m07:07:10.784423 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m07:07:10.784914 [info ] [MainThread]: [32mAll checks passed![0m
+[0m07:07:10.785961 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": true, "command_wall_clock_time": 0.4709299, "process_in_blocks": "0", "process_kernel_time": 0.191948, "process_mem_max_rss": "120260", "process_out_blocks": "16", "process_user_time": 1.791624}
+[0m07:07:10.786462 [debug] [MainThread]: Command `dbt debug` succeeded at 07:07:10.786358 after 0.47 seconds
+[0m07:07:10.786747 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m07:07:10.787031 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7cd8f61e9c70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7cd8f57fab10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7cd8f55bcdd0>]}
+[0m07:07:10.787378 [debug] [MainThread]: Flushing usage events
+[0m07:07:11.716477 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m09:38:11.513361 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x736f127b21e0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x736f111e08f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x736f0fec8b60>]}
+
+
+============================== 09:38:11.517202 | 86cb21ed-fa0d-431a-8475-b6e5d6af5087 ==============================
+[0m09:38:11.517202 [info ] [MainThread]: Running with dbt=1.11.15
+[0m09:38:11.517787 [debug] [MainThread]: running dbt with arguments {'empty': 'False', 'use_colors': 'True', 'log_path': '/workspace/serving/tpch_gold/logs', 'printer_width': '80', 'cache_selected_only': 'False', 'quiet': 'False', 'version_check': 'True', 'partial_parse': 'True', 'fail_fast': 'False', 'warn_error': 'None', 'log_cache_events': 'False', 'invocation_command': 'dbt run --select dim_date --profiles-dir .', 'static_parser': 'True', 'send_anonymous_usage_stats': 'True', 'introspect': 'True', 'indirect_selection': 'eager', 'profiles_dir': '.', 'write_json': 'True', 'log_format': 'default', 'debug': 'False', 'use_experimental_parser': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'no_print': 'None', 'target_path': 'None'}
+[0m09:38:11.623510 [error] [MainThread]: Encountered an error:
+Runtime Error
+  This version of dbt is not supported with the 'tpch_gold' package.
+    Installed version of dbt: =1.11.15
+    Required version of dbt for 'tpch_gold': ['>=1.12.0', '<1.13.0']
+  Check for a different version of the 'tpch_gold' package, or run dbt again with --no-version-check
+  
+
+Error encountered in /workspace/serving/tpch_gold/dbt_project.yml
+[0m09:38:11.624576 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": false, "command_wall_clock_time": 0.19793372, "process_in_blocks": "464", "process_kernel_time": 0.143106, "process_mem_max_rss": "104072", "process_out_blocks": "280", "process_user_time": 1.594186}
+[0m09:38:11.625072 [debug] [MainThread]: Command `dbt run` failed at 09:38:11.624971 after 0.20 seconds
+[0m09:38:11.625443 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x736f10ce0b30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x736f0ff9e360>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x736f0fea7080>]}
+[0m09:38:11.625847 [debug] [MainThread]: Flushing usage events
+[0m09:38:12.572733 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m13:33:24.983742 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73612890d4f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x736126a338c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73612746f230>]}
+
+
+============================== 13:33:24.987028 | 97d13e9f-0bf9-4711-b591-de768933f2d0 ==============================
+[0m13:33:24.987028 [info ] [MainThread]: Running with dbt=1.11.15
+[0m13:33:24.987638 [debug] [MainThread]: running dbt with arguments {'profiles_dir': '.', 'indirect_selection': 'eager', 'write_json': 'True', 'invocation_command': 'dbt run --select dim_date --profiles-dir .', 'use_colors': 'True', 'log_cache_events': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'fail_fast': 'False', 'cache_selected_only': 'False', 'empty': 'False', 'use_experimental_parser': 'False', 'introspect': 'True', 'send_anonymous_usage_stats': 'True', 'printer_width': '80', 'warn_error': 'None', 'static_parser': 'True', 'version_check': 'True', 'partial_parse': 'True', 'log_format': 'default', 'log_path': '/workspace/serving/tpch_gold/logs', 'quiet': 'False', 'target_path': 'None', 'debug': 'False', 'no_print': 'None'}
+[0m13:33:25.077115 [error] [MainThread]: Encountered an error:
+Runtime Error
+  This version of dbt is not supported with the 'tpch_gold' package.
+    Installed version of dbt: =1.11.15
+    Required version of dbt for 'tpch_gold': ['>=1.12.0', '<1.13.0']
+  Check for a different version of the 'tpch_gold' package, or run dbt again with --no-version-check
+  
+
+Error encountered in /workspace/serving/tpch_gold/dbt_project.yml
+[0m13:33:25.078057 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": false, "command_wall_clock_time": 0.1714404, "process_in_blocks": "0", "process_kernel_time": 0.103041, "process_mem_max_rss": "104220", "process_out_blocks": "16", "process_user_time": 1.508612}
+[0m13:33:25.078552 [debug] [MainThread]: Command `dbt run` failed at 13:33:25.078443 after 0.17 seconds
+[0m13:33:25.078859 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7361271af2c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7361267ee8d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x736127e5aba0>]}
+[0m13:33:25.079181 [debug] [MainThread]: Flushing usage events
+[0m13:33:26.264156 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m00:39:32.551631 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a4b9dbbf9e0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a4b9d979af0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a4b9d97b320>]}
+
+
+============================== 00:39:32.554725 | 2c3179e9-2b1f-416a-8d88-c1d56204fe73 ==============================
+[0m00:39:32.554725 [info ] [MainThread]: Running with dbt=1.11.15
+[0m00:39:32.555294 [debug] [MainThread]: running dbt with arguments {'quiet': 'False', 'target_path': 'None', 'static_parser': 'True', 'indirect_selection': 'eager', 'empty': 'None', 'log_format': 'default', 'fail_fast': 'False', 'send_anonymous_usage_stats': 'True', 'log_path': '/workspace/serving/tpch_gold/logs', 'warn_error': 'None', 'invocation_command': 'dbt debug', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'version_check': 'True', 'log_cache_events': 'False', 'cache_selected_only': 'False', 'introspect': 'True', 'debug': 'False', 'use_colors': 'True', 'write_json': 'True', 'profiles_dir': '/workspace/serving/tpch_gold', 'no_print': 'None', 'use_experimental_parser': 'False', 'partial_parse': 'True', 'printer_width': '80'}
+[0m00:39:32.564382 [info ] [MainThread]: dbt version: 1.11.15
+[0m00:39:32.564747 [info ] [MainThread]: python version: 3.12.13
+[0m00:39:32.565087 [info ] [MainThread]: python path: /workspace/dbt-venv/bin/python
+[0m00:39:32.565426 [info ] [MainThread]: os info: Linux-7.0.0-1017-oracle-x86_64-with-glibc2.41
+[0m00:39:32.645876 [info ] [MainThread]: Using profiles dir at /workspace/serving/tpch_gold
+[0m00:39:32.646254 [info ] [MainThread]: Using profiles.yml file at /workspace/serving/tpch_gold/profiles.yml
+[0m00:39:32.646567 [info ] [MainThread]: Using dbt_project.yml file at /workspace/serving/tpch_gold/dbt_project.yml
+[0m00:39:32.646865 [info ] [MainThread]: adapter type: trino
+[0m00:39:32.647148 [info ] [MainThread]: adapter version: 1.11.0
+[0m00:39:32.655018 [info ] [MainThread]: Configuration:
+[0m00:39:32.655381 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m00:39:32.655701 [info ] [MainThread]:   dbt_project.yml file [[31mERROR invalid[0m]
+[0m00:39:32.656010 [info ] [MainThread]: Required dependencies:
+[0m00:39:32.656339 [debug] [MainThread]: Executing "git --help"
+[0m00:39:32.657070 [info ] [MainThread]:  - git [[31mERROR[0m]
+
+[0m00:39:32.657444 [info ] [MainThread]: Connection:
+[0m00:39:32.657772 [info ] [MainThread]:   host: trino-coordinator
+[0m00:39:32.658090 [info ] [MainThread]:   port: 8080
+[0m00:39:32.658409 [info ] [MainThread]:   user: dbt
+[0m00:39:32.658666 [info ] [MainThread]:   database: iceberg
+[0m00:39:32.658938 [info ] [MainThread]:   schema: gold
+[0m00:39:32.659207 [info ] [MainThread]:   cert: None
+[0m00:39:32.659483 [info ] [MainThread]:   prepared_statements_enabled: True
+[0m00:39:32.659734 [info ] [MainThread]:   starburst_url: None
+[0m00:39:32.659989 [info ] [MainThread]:   starburst_metadata_failure_strategy: continue_on_error
+[0m00:39:32.660251 [info ] [MainThread]:   starburst_max_column_batch_size: 100
+[0m00:39:32.660612 [info ] [MainThread]: Registered adapter: trino=1.11.0
+[0m00:39:32.722243 [debug] [MainThread]: Acquiring new trino connection 'debug'
+[0m00:39:32.750635 [debug] [MainThread]: Using trino connection "debug"
+[0m00:39:32.750953 [debug] [MainThread]: On debug: select 1 as id
+[0m00:39:32.751207 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m00:39:32.751422 [warn ] [MainThread]: [[33mWARNING[0m]: SSL certificate validation is disabled by default. It is legacy behavior which will be changed in future releases. It is strongly advised to enable `require_certificate_validation` flag or explicitly set `cert` configuration to `True` for security reasons. You may receive an error after that if your SSL setup is incorrect.
+You may opt into the new behavior sooner by setting `flags.require_certificate_validation` to `True` in `dbt_project.yml`.
+Visit https://docs.getdbt.com/reference/global-configs/behavior-changes for more information.
+[0m00:39:32.751789 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'BehaviorChangeEvent', 'label': '2c3179e9-2b1f-416a-8d88-c1d56204fe73', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a4b9d174800>]}
+[0m00:39:32.772401 [debug] [MainThread]: SQL status: SUCCESS in 0.021 seconds
+[0m00:39:32.773423 [debug] [MainThread]: On debug: Close
+[0m00:39:32.773834 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m00:39:32.774227 [info ] [MainThread]: [31m2 checks failed:[0m
+[0m00:39:32.774569 [info ] [MainThread]: Project loading failed for the following reason:
+Runtime Error
+  This version of dbt is not supported with the 'tpch_gold' package.
+    Installed version of dbt: =1.11.15
+    Required version of dbt for 'tpch_gold': ['>=1.12.0', '<1.13.0']
+  Check for a different version of the 'tpch_gold' package, or run dbt again with --no-version-check
+  
+
+Error encountered in /workspace/serving/tpch_gold/dbt_project.yml
+
+
+[0m00:39:32.774884 [info ] [MainThread]: Error from git --help: Could not find command, ensure it is in the user's PATH: "git"
+
+[0m00:39:32.775721 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 0.3010384, "process_in_blocks": "0", "process_kernel_time": 0.175987, "process_mem_max_rss": "109444", "process_out_blocks": "16", "process_user_time": 1.564886}
+[0m00:39:32.776177 [debug] [MainThread]: Command `dbt debug` failed at 00:39:32.776081 after 0.30 seconds
+[0m00:39:32.776510 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m00:39:32.776799 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a4b9db96f00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a4b9d8791f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a4b9e1dc830>]}
+[0m00:39:32.777128 [debug] [MainThread]: Flushing usage events
+[0m00:39:34.070897 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m00:42:45.513311 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x741144a3ac90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x741142539670>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7411425382f0>]}
+
+
+============================== 00:42:45.516515 | e0c28a61-987b-4827-858b-c85b59d0fdd7 ==============================
+[0m00:42:45.516515 [info ] [MainThread]: Running with dbt=1.12.7
+[0m00:42:45.517134 [debug] [MainThread]: running dbt with arguments {'empty': 'None', 'hints_enabled': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'fail_fast': 'False', 'debug': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'write_json': 'True', 'send_anonymous_usage_stats': 'True', 'profiles_dir': '/workspace/serving/tpch_gold', 'no_print': 'None', 'partial_parse': 'True', 'quiet': 'False', 'indirect_selection': 'eager', 'printer_width': '80', 'warn_error': 'None', 'introspect': 'True', 'cache_selected_only': 'False', 'log_path': '/workspace/serving/tpch_gold/logs', 'log_format': 'default', 'static_parser': 'True', 'target_path': 'None', 'maximum_seed_size_mib': '1', 'log_cache_events': 'False', 'version_check': 'True', 'invocation_command': 'dbt debug'}
+[0m00:42:45.526042 [info ] [MainThread]: dbt version: 1.12.7
+[0m00:42:45.526435 [info ] [MainThread]: python version: 3.12.13
+[0m00:42:45.526758 [info ] [MainThread]: python path: /workspace/dbt-venv/bin/python
+[0m00:42:45.527075 [info ] [MainThread]: os info: Linux-7.0.0-1017-oracle-x86_64-with-glibc2.41
+[0m00:42:45.608843 [info ] [MainThread]: Using profiles dir at /workspace/serving/tpch_gold
+[0m00:42:45.609246 [info ] [MainThread]: Using profiles.yml file at /workspace/serving/tpch_gold/profiles.yml
+[0m00:42:45.609596 [info ] [MainThread]: Using dbt_project.yml file at /workspace/serving/tpch_gold/dbt_project.yml
+[0m00:42:45.609922 [info ] [MainThread]: adapter type: trino
+[0m00:42:45.610216 [info ] [MainThread]: adapter version: 1.12.0
+[0m00:42:45.755076 [info ] [MainThread]: Configuration:
+[0m00:42:45.755479 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m00:42:45.755779 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m00:42:45.756092 [info ] [MainThread]: Required dependencies:
+[0m00:42:45.756460 [debug] [MainThread]: Executing "git --help"
+[0m00:42:45.757346 [info ] [MainThread]:  - git [[31mERROR[0m]
+
+[0m00:42:45.757685 [info ] [MainThread]: Connection:
+[0m00:42:45.758026 [info ] [MainThread]:   host: trino-coordinator
+[0m00:42:45.758372 [info ] [MainThread]:   port: 8080
+[0m00:42:45.758681 [info ] [MainThread]:   user: dbt
+[0m00:42:45.758971 [info ] [MainThread]:   database: iceberg
+[0m00:42:45.759321 [info ] [MainThread]:   schema: gold
+[0m00:42:45.759638 [info ] [MainThread]:   cert: None
+[0m00:42:45.759939 [info ] [MainThread]:   prepared_statements_enabled: True
+[0m00:42:45.760279 [info ] [MainThread]:   starburst_url: None
+[0m00:42:45.760604 [info ] [MainThread]:   starburst_metadata_failure_strategy: continue_on_error
+[0m00:42:45.760907 [info ] [MainThread]:   starburst_max_column_batch_size: 100
+[0m00:42:45.761425 [info ] [MainThread]: Registered adapter: trino=1.12.0
+[0m00:42:45.823907 [debug] [MainThread]: Acquiring new trino connection 'debug'
+[0m00:42:45.850468 [debug] [MainThread]: Using trino connection "debug"
+[0m00:42:45.850814 [debug] [MainThread]: On debug: select 1 as id
+[0m00:42:45.851111 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m00:42:45.851390 [warn ] [MainThread]: [[33mWARNING[0m]: SSL certificate validation is disabled by default. It is legacy behavior which will be changed in future releases. It is strongly advised to enable `require_certificate_validation` flag or explicitly set `cert` configuration to `True` for security reasons. You may receive an error after that if your SSL setup is incorrect.
+You may opt into the new behavior sooner by setting `flags.require_certificate_validation` to `True` in `dbt_project.yml`.
+Visit https://docs.getdbt.com/reference/global-configs/behavior-changes for more information.
+[0m00:42:45.851853 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'BehaviorChangeEvent', 'label': 'e0c28a61-987b-4827-858b-c85b59d0fdd7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x741141a12ff0>]}
+[0m00:42:45.874292 [debug] [MainThread]: SQL status: SUCCESS in 0.023 seconds
+[0m00:42:45.875329 [debug] [MainThread]: On debug: Close
+[0m00:42:45.875764 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m00:42:45.876122 [info ] [MainThread]: [31m1 check failed:[0m
+[0m00:42:45.876500 [info ] [MainThread]: Error from git --help: Could not find command, ensure it is in the user's PATH: "git"
+
+[0m00:42:45.877473 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 0.47054604, "process_in_blocks": "0", "process_kernel_time": 0.186791, "process_mem_max_rss": "120164", "process_out_blocks": "24", "process_user_time": 1.844937}
+[0m00:42:45.877942 [debug] [MainThread]: Command `dbt debug` failed at 00:42:45.877842 after 0.47 seconds
+[0m00:42:45.878287 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m00:42:45.878601 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x741146642de0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7411419b1e80>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x741141869d30>]}
+[0m00:42:45.878952 [debug] [MainThread]: Flushing usage events
+[0m00:42:47.190891 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m00:42:57.616103 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73088a8a2630>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73088da13950>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73088b431be0>]}
+
+
+============================== 00:42:57.619061 | 7f94ce3b-374c-40a5-83cc-976844677960 ==============================
+[0m00:42:57.619061 [info ] [MainThread]: Running with dbt=1.12.7
+[0m00:42:57.619645 [debug] [MainThread]: running dbt with arguments {'use_colors': 'True', 'introspect': 'True', 'partial_parse': 'True', 'static_parser': 'True', 'profiles_dir': '/workspace/serving/tpch_gold', 'version_check': 'True', 'log_format': 'default', 'invocation_command': 'dbt debug --connection', 'cache_selected_only': 'False', 'no_print': 'None', 'write_json': 'True', 'indirect_selection': 'eager', 'target_path': 'None', 'empty': 'None', 'quiet': 'False', 'debug': 'False', 'use_experimental_parser': 'False', 'hints_enabled': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'fail_fast': 'False', 'log_path': '/workspace/serving/tpch_gold/logs', 'warn_error': 'None', 'printer_width': '80', 'send_anonymous_usage_stats': 'True', 'maximum_seed_size_mib': '1', 'log_cache_events': 'False'}
+[0m00:42:57.627826 [info ] [MainThread]: dbt version: 1.12.7
+[0m00:42:57.628208 [info ] [MainThread]: python version: 3.12.13
+[0m00:42:57.628563 [info ] [MainThread]: python path: /workspace/dbt-venv/bin/python
+[0m00:42:57.628885 [info ] [MainThread]: os info: Linux-7.0.0-1017-oracle-x86_64-with-glibc2.41
+[0m00:42:57.714119 [info ] [MainThread]: Using profiles dir at /workspace/serving/tpch_gold
+[0m00:42:57.714504 [info ] [MainThread]: Using profiles.yml file at /workspace/serving/tpch_gold/profiles.yml
+[0m00:42:57.714861 [info ] [MainThread]: Using dbt_project.yml file at /workspace/serving/tpch_gold/dbt_project.yml
+[0m00:42:57.715170 [info ] [MainThread]: adapter type: trino
+[0m00:42:57.715491 [info ] [MainThread]: adapter version: 1.12.0
+[0m00:42:57.856149 [info ] [MainThread]: Skipping steps before connection verification
+[0m00:42:57.856520 [info ] [MainThread]: Connection:
+[0m00:42:57.856910 [info ] [MainThread]:   host: trino-coordinator
+[0m00:42:57.857235 [info ] [MainThread]:   port: 8080
+[0m00:42:57.857557 [info ] [MainThread]:   user: dbt
+[0m00:42:57.857874 [info ] [MainThread]:   database: iceberg
+[0m00:42:57.858207 [info ] [MainThread]:   schema: gold
+[0m00:42:57.858526 [info ] [MainThread]:   cert: None
+[0m00:42:57.858847 [info ] [MainThread]:   prepared_statements_enabled: True
+[0m00:42:57.859163 [info ] [MainThread]:   starburst_url: None
+[0m00:42:57.859487 [info ] [MainThread]:   starburst_metadata_failure_strategy: continue_on_error
+[0m00:42:57.859817 [info ] [MainThread]:   starburst_max_column_batch_size: 100
+[0m00:42:57.860279 [info ] [MainThread]: Registered adapter: trino=1.12.0
+[0m00:42:57.924655 [debug] [MainThread]: Acquiring new trino connection 'debug'
+[0m00:42:57.950898 [debug] [MainThread]: Using trino connection "debug"
+[0m00:42:57.951230 [debug] [MainThread]: On debug: select 1 as id
+[0m00:42:57.951520 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m00:42:57.951740 [warn ] [MainThread]: [[33mWARNING[0m]: SSL certificate validation is disabled by default. It is legacy behavior which will be changed in future releases. It is strongly advised to enable `require_certificate_validation` flag or explicitly set `cert` configuration to `True` for security reasons. You may receive an error after that if your SSL setup is incorrect.
+You may opt into the new behavior sooner by setting `flags.require_certificate_validation` to `True` in `dbt_project.yml`.
+Visit https://docs.getdbt.com/reference/global-configs/behavior-changes for more information.
+[0m00:42:57.952208 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'BehaviorChangeEvent', 'label': '7f94ce3b-374c-40a5-83cc-976844677960', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73088a33c650>]}
+[0m00:42:57.970845 [debug] [MainThread]: SQL status: SUCCESS in 0.019 seconds
+[0m00:42:57.972425 [debug] [MainThread]: On debug: Close
+[0m00:42:57.973012 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m00:42:57.973529 [info ] [MainThread]: [32mAll checks passed![0m
+[0m00:42:57.974757 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": true, "command_wall_clock_time": 0.46304187, "process_in_blocks": "0", "process_kernel_time": 0.181846, "process_mem_max_rss": "120080", "process_out_blocks": "8", "process_user_time": 1.82945}
+[0m00:42:57.975498 [debug] [MainThread]: Command `dbt debug` succeeded at 00:42:57.975339 after 0.46 seconds
+[0m00:42:57.975978 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m00:42:57.976487 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73088f516de0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73088a927140>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73088a876ba0>]}
+[0m00:42:57.977037 [debug] [MainThread]: Flushing usage events
+[0m00:42:58.916129 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m00:43:07.160337 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70fd7fec2f60>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70fd80c78dd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70fd7fec3110>]}
+
+
+============================== 00:43:07.163256 | 290d1b38-b151-455e-9f7e-1f6a27e088e7 ==============================
+[0m00:43:07.163256 [info ] [MainThread]: Running with dbt=1.12.7
+[0m00:43:07.163754 [debug] [MainThread]: running dbt with arguments {'partial_parse': 'True', 'printer_width': '80', 'static_parser': 'True', 'log_path': '/workspace/serving/tpch_gold/logs', 'indirect_selection': 'eager', 'use_colors': 'True', 'introspect': 'True', 'invocation_command': 'dbt parse', 'profiles_dir': '/workspace/serving/tpch_gold', 'debug': 'False', 'fail_fast': 'False', 'maximum_seed_size_mib': '1', 'log_cache_events': 'False', 'empty': 'None', 'no_print': 'None', 'use_experimental_parser': 'False', 'write_json': 'True', 'target_path': 'None', 'quiet': 'False', 'version_check': 'True', 'log_format': 'default', 'warn_error': 'None', 'hints_enabled': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'send_anonymous_usage_stats': 'True', 'cache_selected_only': 'False'}
+[0m00:43:07.402875 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '290d1b38-b151-455e-9f7e-1f6a27e088e7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70fd7f88a450>]}
+[0m00:43:07.491508 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '290d1b38-b151-455e-9f7e-1f6a27e088e7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70fd82beba10>]}
+[0m00:43:07.492134 [info ] [MainThread]: Registered adapter: trino=1.12.0
+[0m00:43:07.564420 [debug] [MainThread]: checksum: 80b85a698709e55cab6be4a3272c07a54a0bddbc3b1e389e613c7c00509f9b67, vars: {}, profile: tpch_gold, target: local, version: 1.12.7
+[0m00:43:07.564966 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m00:43:07.565320 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '290d1b38-b151-455e-9f7e-1f6a27e088e7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70fd7f8d3cb0>]}
+[0m00:43:10.041685 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '290d1b38-b151-455e-9f7e-1f6a27e088e7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70fd7ed313a0>]}
+[0m00:43:10.045488 [info ] [MainThread]: Performance info: /workspace/serving/tpch_gold/target/perf_info.json
+[0m00:43:10.179563 [debug] [MainThread]: Wrote artifact WritableManifest to /workspace/serving/tpch_gold/target/manifest.json
+[0m00:43:10.182721 [debug] [MainThread]: Wrote artifact SemanticManifest to /workspace/serving/tpch_gold/target/semantic_manifest.json
+[0m00:43:10.196563 [debug] [MainThread]: Wrote artifact OsiDocument to /workspace/serving/tpch_gold/target/osi_document.json
+[0m00:43:10.197438 [debug] [MainThread]: Resource report: {"command_name": "parse", "command_success": true, "command_wall_clock_time": 3.1408286, "process_in_blocks": "128", "process_kernel_time": 0.200864, "process_mem_max_rss": "138944", "process_out_blocks": "3192", "process_user_time": 4.470745}
+[0m00:43:10.197912 [debug] [MainThread]: Command `dbt parse` succeeded at 00:43:10.197814 after 3.14 seconds
+[0m00:43:10.198277 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70fd81220140>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70fd80995a60>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x70fd7eb9d8b0>]}
+[0m00:43:10.198614 [debug] [MainThread]: Flushing usage events
+[0m00:43:11.159717 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m00:43:56.691115 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5ea00b2cc0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5e9fb0f5c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5e9fcde540>]}
+
+
+============================== 00:43:56.694245 | 1f3693c6-62bd-4f76-a0a4-99aef6fc4205 ==============================
+[0m00:43:56.694245 [info ] [MainThread]: Running with dbt=1.12.7
+[0m00:43:56.694812 [debug] [MainThread]: running dbt with arguments {'quiet': 'False', 'empty': 'False', 'maximum_seed_size_mib': '1', 'debug': 'False', 'log_path': '/workspace/serving/tpch_gold/logs', 'log_cache_events': 'False', 'indirect_selection': 'eager', 'no_print': 'None', 'warn_error': 'None', 'static_parser': 'True', 'use_experimental_parser': 'False', 'log_format': 'default', 'invocation_command': 'dbt build --select +dim_customer +dim_supplier +dim_part +dim_orders +dim_date --vars {"batch_date": "1995-01-01"}', 'hints_enabled': 'True', 'write_json': 'True', 'cache_selected_only': 'False', 'profiles_dir': '/workspace/serving/tpch_gold', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'partial_parse': 'True', 'printer_width': '80', 'target_path': 'None', 'introspect': 'True', 'fail_fast': 'False', 'version_check': 'True', 'send_anonymous_usage_stats': 'True', 'use_colors': 'True'}
+[0m00:43:56.925574 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '1f3693c6-62bd-4f76-a0a4-99aef6fc4205', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5e9faa8530>]}
+[0m00:43:57.014314 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '1f3693c6-62bd-4f76-a0a4-99aef6fc4205', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5ea0958170>]}
+[0m00:43:57.014945 [info ] [MainThread]: Registered adapter: trino=1.12.0
+[0m00:43:57.085873 [debug] [MainThread]: checksum: b50c138f08fc84c9e833bd9e6b61a076f02dff8578c8e23e622503b02111eedb, vars: {'batch_date': '1995-01-01'}, profile: tpch_gold, target: local, version: 1.12.7
+[0m00:43:57.219529 [info ] [MainThread]: Unable to do partial parsing because config vars, config profile, or config target have changed
+[0m00:43:57.219909 [debug] [MainThread]: previous checksum: b50c138f08fc84c9e833bd9e6b61a076f02dff8578c8e23e622503b02111eedb, current checksum: 80b85a698709e55cab6be4a3272c07a54a0bddbc3b1e389e613c7c00509f9b67
+[0m00:43:57.220210 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '1f3693c6-62bd-4f76-a0a4-99aef6fc4205', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5e9e99b830>]}
+[0m00:43:59.627650 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '1f3693c6-62bd-4f76-a0a4-99aef6fc4205', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5e9e652d20>]}
+[0m00:43:59.753236 [debug] [MainThread]: Wrote artifact WritableManifest to /workspace/serving/tpch_gold/target/manifest.json
+[0m00:43:59.756326 [debug] [MainThread]: Wrote artifact SemanticManifest to /workspace/serving/tpch_gold/target/semantic_manifest.json
+[0m00:43:59.771678 [debug] [MainThread]: Wrote artifact OsiDocument to /workspace/serving/tpch_gold/target/osi_document.json
+[0m00:43:59.800364 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '1f3693c6-62bd-4f76-a0a4-99aef6fc4205', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5e9de18e00>]}
+[0m00:43:59.800829 [info ] [MainThread]: Found 15 models, 3 snapshots, 76 data tests, 8 sources, 510 macros
+[0m00:43:59.810892 [info ] [MainThread]: 
+[0m00:43:59.811285 [info ] [MainThread]: Concurrency: 2 threads (target='local')
+[0m00:43:59.811588 [info ] [MainThread]: 
+[0m00:43:59.812162 [debug] [MainThread]: Acquiring new trino connection 'master'
+[0m00:43:59.817131 [debug] [ThreadPool]: Acquiring new trino connection 'list_iceberg'
+[0m00:43:59.823054 [debug] [ThreadPool]: Acquiring new trino connection 'list_iceberg'
+[0m00:43:59.856740 [debug] [ThreadPool]: Using trino connection "list_iceberg"
+[0m00:43:59.857391 [debug] [ThreadPool]: Using trino connection "list_iceberg"
+[0m00:43:59.857733 [debug] [ThreadPool]: On list_iceberg: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "connection_name": "list_iceberg"} */
+
+    select schema_name
+    from "iceberg".INFORMATION_SCHEMA.schemata
+[0m00:43:59.858089 [debug] [ThreadPool]: On list_iceberg: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "connection_name": "list_iceberg"} */
+
+    select schema_name
+    from "iceberg".INFORMATION_SCHEMA.schemata
+[0m00:43:59.858421 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m00:43:59.858716 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m00:43:59.858985 [warn ] [ThreadPool]: [[33mWARNING[0m]: SSL certificate validation is disabled by default. It is legacy behavior which will be changed in future releases. It is strongly advised to enable `require_certificate_validation` flag or explicitly set `cert` configuration to `True` for security reasons. You may receive an error after that if your SSL setup is incorrect.
+You may opt into the new behavior sooner by setting `flags.require_certificate_validation` to `True` in `dbt_project.yml`.
+Visit https://docs.getdbt.com/reference/global-configs/behavior-changes for more information.
+[0m00:43:59.859266 [warn ] [ThreadPool]: [[33mWARNING[0m]: SSL certificate validation is disabled by default. It is legacy behavior which will be changed in future releases. It is strongly advised to enable `require_certificate_validation` flag or explicitly set `cert` configuration to `True` for security reasons. You may receive an error after that if your SSL setup is incorrect.
+You may opt into the new behavior sooner by setting `flags.require_certificate_validation` to `True` in `dbt_project.yml`.
+Visit https://docs.getdbt.com/reference/global-configs/behavior-changes for more information.
+[0m00:43:59.859978 [debug] [ThreadPool]: Sending event: {'category': 'dbt', 'action': 'BehaviorChangeEvent', 'label': '1f3693c6-62bd-4f76-a0a4-99aef6fc4205', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5e9de1b8c0>]}
+[0m00:43:59.860390 [debug] [ThreadPool]: Sending event: {'category': 'dbt', 'action': 'BehaviorChangeEvent', 'label': '1f3693c6-62bd-4f76-a0a4-99aef6fc4205', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5e9e575790>]}
+[0m00:43:59.952103 [debug] [ThreadPool]: SQL status: SUCCESS in 0.093 seconds
+[0m00:43:59.953593 [debug] [ThreadPool]: On list_iceberg: Close
+[0m00:43:59.954357 [debug] [ThreadPool]: SQL status: SUCCESS in 0.096 seconds
+[0m00:43:59.955853 [debug] [ThreadPool]: On list_iceberg: Close
+[0m00:43:59.957799 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_iceberg, now list_iceberg_gold_work)
+[0m00:43:59.963451 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_iceberg, now list_iceberg_gold)
+[0m00:43:59.972290 [debug] [ThreadPool]: Using trino connection "list_iceberg_gold_work"
+[0m00:43:59.976929 [debug] [ThreadPool]: Using trino connection "list_iceberg_gold"
+[0m00:43:59.977314 [debug] [ThreadPool]: On list_iceberg_gold_work: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "connection_name": "list_iceberg_gold_work"} */
+select
+      t.table_catalog as database,
+      t.table_name as name,
+      t.table_schema as schema,
+      case when mv.name is not null then 'materialized_view'
+           when t.table_type = 'BASE TABLE' then 'table'
+           when t.table_type = 'VIEW' then 'view'
+           else t.table_type
+      end as table_type
+    from "iceberg".INFORMATION_SCHEMA.tables t
+    left join (
+            select * from system.metadata.materialized_views
+            where catalog_name = 'iceberg'
+              and schema_name = 'gold_work') mv
+          on mv.catalog_name = t.table_catalog and mv.schema_name = t.table_schema and mv.name = t.table_name
+    where t.table_schema = 'gold_work'
+[0m00:43:59.977703 [debug] [ThreadPool]: On list_iceberg_gold: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "connection_name": "list_iceberg_gold"} */
+select
+      t.table_catalog as database,
+      t.table_name as name,
+      t.table_schema as schema,
+      case when mv.name is not null then 'materialized_view'
+           when t.table_type = 'BASE TABLE' then 'table'
+           when t.table_type = 'VIEW' then 'view'
+           else t.table_type
+      end as table_type
+    from "iceberg".INFORMATION_SCHEMA.tables t
+    left join (
+            select * from system.metadata.materialized_views
+            where catalog_name = 'iceberg'
+              and schema_name = 'gold') mv
+          on mv.catalog_name = t.table_catalog and mv.schema_name = t.table_schema and mv.name = t.table_name
+    where t.table_schema = 'gold'
+[0m00:43:59.978044 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m00:43:59.978377 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m00:44:00.366028 [debug] [ThreadPool]: SQL status: SUCCESS in 0.388 seconds
+[0m00:44:00.368413 [debug] [ThreadPool]: On list_iceberg_gold_work: ROLLBACK
+[0m00:44:00.369872 [debug] [ThreadPool]: On list_iceberg_gold_work: Close
+[0m00:44:00.370862 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_iceberg_gold_work, now list_iceberg_gold_history)
+[0m00:44:00.375801 [debug] [ThreadPool]: Using trino connection "list_iceberg_gold_history"
+[0m00:44:00.376746 [debug] [ThreadPool]: On list_iceberg_gold_history: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "connection_name": "list_iceberg_gold_history"} */
+select
+      t.table_catalog as database,
+      t.table_name as name,
+      t.table_schema as schema,
+      case when mv.name is not null then 'materialized_view'
+           when t.table_type = 'BASE TABLE' then 'table'
+           when t.table_type = 'VIEW' then 'view'
+           else t.table_type
+      end as table_type
+    from "iceberg".INFORMATION_SCHEMA.tables t
+    left join (
+            select * from system.metadata.materialized_views
+            where catalog_name = 'iceberg'
+              and schema_name = 'gold_history') mv
+          on mv.catalog_name = t.table_catalog and mv.schema_name = t.table_schema and mv.name = t.table_name
+    where t.table_schema = 'gold_history'
+[0m00:44:00.377511 [debug] [ThreadPool]: SQL status: SUCCESS in 0.399 seconds
+[0m00:44:00.377995 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m00:44:00.379995 [debug] [ThreadPool]: On list_iceberg_gold: ROLLBACK
+[0m00:44:00.381700 [debug] [ThreadPool]: On list_iceberg_gold: Close
+[0m00:44:00.572374 [debug] [ThreadPool]: SQL status: SUCCESS in 0.194 seconds
+[0m00:44:00.574515 [debug] [ThreadPool]: On list_iceberg_gold_history: ROLLBACK
+[0m00:44:00.575015 [debug] [ThreadPool]: On list_iceberg_gold_history: Close
+[0m00:44:00.576134 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '1f3693c6-62bd-4f76-a0a4-99aef6fc4205', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5e9de349e0>]}
+[0m00:44:00.576885 [debug] [MainThread]: On master: COMMIT
+[0m00:44:00.583933 [debug] [Thread-1 (]: Began running node model.tpch_gold.dim_date
+[0m00:44:00.584406 [debug] [Thread-2 (]: Began running node model.tpch_gold.stg_customer
+[0m00:44:00.584960 [info ] [Thread-1 (]: 1 of 63 START sql table model gold.dim_date .................................... [RUN]
+[0m00:44:00.585574 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_iceberg_gold, now model.tpch_gold.stg_customer)
+[0m00:44:00.586040 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_iceberg_gold_history, now model.tpch_gold.dim_date)
+[0m00:44:00.586449 [debug] [Thread-2 (]: Began compiling node model.tpch_gold.stg_customer
+[0m00:44:00.586816 [debug] [Thread-1 (]: Began compiling node model.tpch_gold.dim_date
+[0m00:44:00.589398 [debug] [Thread-2 (]: Writing injected SQL for node "model.tpch_gold.stg_customer"
+[0m00:44:00.591433 [debug] [Thread-1 (]: Writing injected SQL for node "model.tpch_gold.dim_date"
+[0m00:44:00.592483 [debug] [Thread-2 (]: Finished running node model.tpch_gold.stg_customer
+[0m00:44:00.592862 [debug] [Thread-2 (]: Began running node model.tpch_gold.stg_nation
+[0m00:44:00.593355 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.tpch_gold.stg_customer, now model.tpch_gold.stg_nation)
+[0m00:44:00.593737 [debug] [Thread-1 (]: Began executing node model.tpch_gold.dim_date
+[0m00:44:00.594140 [debug] [Thread-2 (]: Began compiling node model.tpch_gold.stg_nation
+[0m00:44:00.606041 [debug] [Thread-2 (]: Writing injected SQL for node "model.tpch_gold.stg_nation"
+[0m00:44:00.633070 [debug] [Thread-2 (]: Finished running node model.tpch_gold.stg_nation
+[0m00:44:00.638591 [debug] [Thread-2 (]: Began running node model.tpch_gold.stg_orders
+[0m00:44:00.644278 [debug] [Thread-1 (]: Writing runtime sql for node "model.tpch_gold.dim_date"
+[0m00:44:00.644706 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.tpch_gold.stg_nation, now model.tpch_gold.stg_orders)
+[0m00:44:00.645263 [debug] [Thread-2 (]: Began compiling node model.tpch_gold.stg_orders
+[0m00:44:00.647120 [debug] [Thread-2 (]: Writing injected SQL for node "model.tpch_gold.stg_orders"
+[0m00:44:00.647915 [debug] [Thread-2 (]: Finished running node model.tpch_gold.stg_orders
+[0m00:44:00.648339 [debug] [Thread-2 (]: Began running node model.tpch_gold.stg_part
+[0m00:44:00.654014 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.tpch_gold.stg_orders, now model.tpch_gold.stg_part)
+[0m00:44:00.655350 [debug] [Thread-1 (]: Using trino connection "model.tpch_gold.dim_date"
+[0m00:44:00.655719 [debug] [Thread-2 (]: Began compiling node model.tpch_gold.stg_part
+[0m00:44:00.656150 [debug] [Thread-1 (]: On model.tpch_gold.dim_date: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "model.tpch_gold.dim_date"} */
+
+  
+    
+
+    create table if not exists "iceberg"."gold"."dim_date"
+      
+      WITH (format = 'PARQUET',
+  format_version = 2,
+  compression_codec = 'ZSTD')
+    as (
+      with calendar as (
+    select full_date
+    from unnest(sequence(
+        date '1992-01-01',
+        date '2000-12-31',
+        interval '1' day
+    )) as t(full_date)
+)
+select
+    cast(year(full_date) * 10000 + month(full_date) * 100 + day(full_date) as integer) as date_key,
+    full_date,
+    cast(date_format(cast(full_date as timestamp), '%W') as varchar) as day_name,
+    cast(day(full_date) as integer) as day_of_month,
+    cast(month(full_date) as integer) as month,
+    cast(date_format(cast(full_date as timestamp), '%M') as varchar) as month_name,
+    cast(quarter(full_date) as integer) as quarter,
+    cast(year(full_date) as integer) as year,
+    cast(day_of_week(full_date) as integer) as day_of_week,
+    cast(week_of_year(full_date) as integer) as week_of_year,
+    cast(year_of_week(full_date) as integer) as year_of_week,
+    cast(day_of_year(full_date) as integer) as day_of_year
+from calendar
+    )
+[0m00:44:00.658065 [debug] [Thread-2 (]: Writing injected SQL for node "model.tpch_gold.stg_part"
+[0m00:44:00.658491 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m00:44:00.660180 [debug] [Thread-2 (]: Finished running node model.tpch_gold.stg_part
+[0m00:44:00.660602 [debug] [Thread-2 (]: Began running node model.tpch_gold.stg_region
+[0m00:44:00.661143 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.tpch_gold.stg_part, now model.tpch_gold.stg_region)
+[0m00:44:00.661529 [debug] [Thread-2 (]: Began compiling node model.tpch_gold.stg_region
+[0m00:44:00.663737 [debug] [Thread-2 (]: Writing injected SQL for node "model.tpch_gold.stg_region"
+[0m00:44:00.664796 [debug] [Thread-2 (]: Finished running node model.tpch_gold.stg_region
+[0m00:44:00.665320 [debug] [Thread-2 (]: Began running node model.tpch_gold.stg_supplier
+[0m00:44:00.666175 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.tpch_gold.stg_region, now model.tpch_gold.stg_supplier)
+[0m00:44:00.666684 [debug] [Thread-2 (]: Began compiling node model.tpch_gold.stg_supplier
+[0m00:44:00.669165 [debug] [Thread-2 (]: Writing injected SQL for node "model.tpch_gold.stg_supplier"
+[0m00:44:00.670910 [debug] [Thread-2 (]: Finished running node model.tpch_gold.stg_supplier
+[0m00:44:00.671297 [debug] [Thread-2 (]: Began running node model.tpch_gold.dim_orders
+[0m00:44:00.671790 [info ] [Thread-2 (]: 2 of 63 START sql incremental model gold.dim_orders ............................ [RUN]
+[0m00:44:00.672367 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.tpch_gold.stg_supplier, now model.tpch_gold.dim_orders)
+[0m00:44:00.672747 [debug] [Thread-2 (]: Began compiling node model.tpch_gold.dim_orders
+[0m00:44:00.676582 [debug] [Thread-2 (]: Writing injected SQL for node "model.tpch_gold.dim_orders"
+[0m00:44:00.677057 [debug] [Thread-2 (]: Began executing node model.tpch_gold.dim_orders
+[0m00:44:00.720169 [debug] [Thread-2 (]: Writing runtime sql for node "model.tpch_gold.dim_orders"
+[0m00:44:00.722993 [debug] [Thread-2 (]: Using trino connection "model.tpch_gold.dim_orders"
+[0m00:44:00.723373 [debug] [Thread-2 (]: On model.tpch_gold.dim_orders: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "model.tpch_gold.dim_orders"} */
+
+  
+    
+
+    create table "iceberg"."gold"."dim_orders"
+      
+      WITH (format = 'PARQUET',
+  format_version = 2,
+  compression_codec = 'ZSTD')
+    as (
+      
+
+with __dbt__cte__stg_orders as (
+with source_batch as (
+    select
+        o_orderkey as order_key,
+        o_custkey as cust_key,
+        o_orderstatus as order_status,
+        o_totalprice as order_totalprice,
+        o_orderdate as source_order_date,
+        o_orderpriority as order_priority,
+        o_clerk as clerk,
+        o_shippriority as ship_priority,
+        order_date
+    from "iceberg"."silver"."orders"
+    where order_date = date '1995-01-01'
+)
+select * from source_batch
+) select
+    lower(to_hex(sha256(to_utf8(cast(order_key as varchar)))))
+        as order_fact_key,
+    order_key,
+    order_status,
+    order_priority,
+    ship_priority
+
+from __dbt__cte__stg_orders
+    )
+[0m00:44:00.723692 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:44:01.406388 [debug] [Thread-1 (]: SQL status: CREATE TABLE (3_288 rows) in 0.748 seconds
+[0m00:44:01.432431 [debug] [Thread-1 (]: On model.tpch_gold.dim_date: ROLLBACK
+[0m00:44:01.432830 [debug] [Thread-1 (]: On model.tpch_gold.dim_date: Close
+[0m00:44:01.434560 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '1f3693c6-62bd-4f76-a0a4-99aef6fc4205', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5e9dd57cb0>]}
+[0m00:44:01.435227 [info ] [Thread-1 (]: 1 of 63 OK created sql table model gold.dim_date ............................... [[32mCREATE TABLE (3_288 rows)[0m in 0.85s]
+[0m00:44:01.435851 [debug] [Thread-1 (]: Finished running node model.tpch_gold.dim_date
+[0m00:44:01.436268 [debug] [Thread-1 (]: Began running node snapshot.tpch_gold.snap_part
+[0m00:44:01.436892 [info ] [Thread-1 (]: 3 of 63 START snapshot gold_history.snap_part .................................. [RUN]
+[0m00:44:01.437614 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.tpch_gold.dim_date, now snapshot.tpch_gold.snap_part)
+[0m00:44:01.438003 [debug] [Thread-1 (]: Began compiling node snapshot.tpch_gold.snap_part
+[0m00:44:01.443620 [debug] [Thread-1 (]: Writing injected SQL for node "snapshot.tpch_gold.snap_part"
+[0m00:44:01.444201 [debug] [Thread-1 (]: Began executing node snapshot.tpch_gold.snap_part
+[0m00:44:01.515509 [debug] [Thread-1 (]: Using trino connection "snapshot.tpch_gold.snap_part"
+[0m00:44:01.515942 [debug] [Thread-1 (]: On snapshot.tpch_gold.snap_part: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "snapshot.tpch_gold.snap_part"} */
+select * from (
+        
+    
+
+    select *,
+        lower(to_hex(md5(to_utf8(concat(coalesce(cast(part_key as varchar), ''), '|',coalesce(cast(batch_updated_at as varchar), '')))))) as dbt_scd_id,
+        batch_updated_at as dbt_updated_at,
+        batch_updated_at as dbt_valid_from,
+        
+  
+  coalesce(nullif(batch_updated_at, batch_updated_at), null)
+  as dbt_valid_to
+from (
+        
+
+with __dbt__cte__stg_part as (
+with source_batch as (
+    select
+        p_partkey as part_key,
+        p_name as part_name,
+        p_mfgr as manufacturer,
+        p_brand as brand,
+        p_type as type,
+        p_size as size,
+        p_container as container,
+        p_retailprice as retail_price,
+        ingest_date
+    from "iceberg"."silver"."part"
+    where ingest_date = date '1995-01-01'
+)
+select * from source_batch
+) select
+    e.part_key,
+    e.part_name, e.manufacturer, e.brand, e.type, e.size, e.container, e.retail_price,
+    cast(e.ingest_date as timestamp(6)) as batch_updated_at
+from __dbt__cte__stg_part e
+    ) sbq
+
+
+
+    ) as __dbt_sbq
+    where false
+    limit 0
+[0m00:44:01.516304 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m00:44:01.597443 [debug] [Thread-1 (]: SQL status: SUCCESS in 0.081 seconds
+[0m00:44:01.607121 [debug] [Thread-1 (]: Using trino connection "snapshot.tpch_gold.snap_part"
+[0m00:44:01.607700 [debug] [Thread-1 (]: On snapshot.tpch_gold.snap_part: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "snapshot.tpch_gold.snap_part"} */
+select * from (
+        select 
+    current_timestamp
+ as dbt_snapshot_time
+    ) as __dbt_sbq
+    where false
+    limit 0
+[0m00:44:01.662719 [debug] [Thread-1 (]: SQL status: SUCCESS in 0.054 seconds
+[0m00:44:01.663753 [debug] [Thread-1 (]: Writing runtime sql for node "snapshot.tpch_gold.snap_part"
+[0m00:44:01.670292 [debug] [Thread-1 (]: Using trino connection "snapshot.tpch_gold.snap_part"
+[0m00:44:01.670727 [debug] [Thread-1 (]: On snapshot.tpch_gold.snap_part: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "snapshot.tpch_gold.snap_part"} */
+
+      
+  
+    
+
+    create table "iceberg"."gold_history"."snap_part"
+      
+      WITH (format = 'PARQUET',
+  format_version = 2,
+  compression_codec = 'ZSTD')
+    as (
+      
+    
+
+    select *,
+        lower(to_hex(md5(to_utf8(concat(coalesce(cast(part_key as varchar), ''), '|',coalesce(cast(batch_updated_at as varchar), '')))))) as dbt_scd_id,
+        batch_updated_at as dbt_updated_at,
+        batch_updated_at as dbt_valid_from,
+        
+  
+  coalesce(nullif(batch_updated_at, batch_updated_at), null)
+  as dbt_valid_to
+from (
+        
+
+with __dbt__cte__stg_part as (
+with source_batch as (
+    select
+        p_partkey as part_key,
+        p_name as part_name,
+        p_mfgr as manufacturer,
+        p_brand as brand,
+        p_type as type,
+        p_size as size,
+        p_container as container,
+        p_retailprice as retail_price,
+        ingest_date
+    from "iceberg"."silver"."part"
+    where ingest_date = date '1995-01-01'
+)
+select * from source_batch
+) select
+    e.part_key,
+    e.part_name, e.manufacturer, e.brand, e.type, e.size, e.container, e.retail_price,
+    cast(e.ingest_date as timestamp(6)) as batch_updated_at
+from __dbt__cte__stg_part e
+    ) sbq
+
+
+
+    )
+[0m00:44:01.756031 [debug] [Thread-2 (]: SQL status: CREATE TABLE (2_471 rows) in 1.032 seconds
+[0m00:44:01.763696 [debug] [Thread-2 (]: Applying DROP to: "iceberg"."gold"."dim_orders__dbt_tmp"
+[0m00:44:01.766247 [debug] [Thread-2 (]: Using trino connection "model.tpch_gold.dim_orders"
+[0m00:44:01.766659 [debug] [Thread-2 (]: On model.tpch_gold.dim_orders: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "model.tpch_gold.dim_orders"} */
+
+    drop view if exists "iceberg"."gold"."dim_orders__dbt_tmp"
+[0m00:44:01.777704 [debug] [Thread-2 (]: SQL status: DROP VIEW in 0.011 seconds
+[0m00:44:01.779918 [debug] [Thread-2 (]: On model.tpch_gold.dim_orders: ROLLBACK
+[0m00:44:01.780282 [debug] [Thread-2 (]: On model.tpch_gold.dim_orders: Close
+[0m00:44:01.780910 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '1f3693c6-62bd-4f76-a0a4-99aef6fc4205', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5e9c51fd40>]}
+[0m00:44:01.781556 [info ] [Thread-2 (]: 2 of 63 OK created sql incremental model gold.dim_orders ....................... [[32mCREATE TABLE (2_471 rows)[0m in 1.11s]
+[0m00:44:01.782148 [debug] [Thread-2 (]: Finished running node model.tpch_gold.dim_orders
+[0m00:44:01.782557 [debug] [Thread-2 (]: Began running node snapshot.tpch_gold.snap_customer
+[0m00:44:01.783103 [info ] [Thread-2 (]: 4 of 63 START snapshot gold_history.snap_customer .............................. [RUN]
+[0m00:44:01.783760 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.tpch_gold.dim_orders, now snapshot.tpch_gold.snap_customer)
+[0m00:44:01.784144 [debug] [Thread-2 (]: Began compiling node snapshot.tpch_gold.snap_customer
+[0m00:44:01.790109 [debug] [Thread-2 (]: Writing injected SQL for node "snapshot.tpch_gold.snap_customer"
+[0m00:44:01.790667 [debug] [Thread-2 (]: Began executing node snapshot.tpch_gold.snap_customer
+[0m00:44:01.798607 [debug] [Thread-2 (]: Using trino connection "snapshot.tpch_gold.snap_customer"
+[0m00:44:01.799022 [debug] [Thread-2 (]: On snapshot.tpch_gold.snap_customer: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "snapshot.tpch_gold.snap_customer"} */
+select * from (
+        
+    
+
+    select *,
+        lower(to_hex(md5(to_utf8(concat(coalesce(cast(cust_key as varchar), ''), '|',coalesce(cast(batch_updated_at as varchar), '')))))) as dbt_scd_id,
+        batch_updated_at as dbt_updated_at,
+        batch_updated_at as dbt_valid_from,
+        
+  
+  coalesce(nullif(batch_updated_at, batch_updated_at), null)
+  as dbt_valid_to
+from (
+        
+
+with __dbt__cte__stg_customer as (
+with source_batch as (
+    select
+        c_custkey as cust_key,
+        c_name as cust_name,
+        c_address as address,
+        c_nationkey as nation_key,
+        c_phone as phone,
+        c_acctbal as act_balance,
+        c_mktsegment as mkt_segment,
+        ingest_date
+    from "iceberg"."silver"."customer"
+    where ingest_date = date '1995-01-01'
+)
+select * from source_batch
+),  __dbt__cte__stg_nation as (
+with source_batch as (
+    select
+        n_nationkey as nation_key,
+        n_name as nation_name,
+        n_regionkey as region_key
+    from "iceberg"."silver"."nation"
+)
+select * from source_batch
+),  __dbt__cte__stg_region as (
+with source_batch as (
+    select
+        r_regionkey as region_key,
+        r_name as region_name
+    from "iceberg"."silver"."region"
+)
+select * from source_batch
+) select
+    e.cust_key,
+    e.cust_name, e.address, e.phone, e.act_balance, e.mkt_segment, n.nation_name, r.region_name,
+    cast(e.ingest_date as timestamp(6)) as batch_updated_at
+from __dbt__cte__stg_customer e
+left join __dbt__cte__stg_nation n on e.nation_key = n.nation_key
+left join __dbt__cte__stg_region r on n.region_key = r.region_key
+    ) sbq
+
+
+
+    ) as __dbt_sbq
+    where false
+    limit 0
+[0m00:44:01.799404 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:44:02.073644 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.274 seconds
+[0m00:44:02.075619 [debug] [Thread-2 (]: Using trino connection "snapshot.tpch_gold.snap_customer"
+[0m00:44:02.076014 [debug] [Thread-2 (]: On snapshot.tpch_gold.snap_customer: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "snapshot.tpch_gold.snap_customer"} */
+select * from (
+        select 
+    current_timestamp
+ as dbt_snapshot_time
+    ) as __dbt_sbq
+    where false
+    limit 0
+[0m00:44:02.158828 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.082 seconds
+[0m00:44:02.159910 [debug] [Thread-2 (]: Writing runtime sql for node "snapshot.tpch_gold.snap_customer"
+[0m00:44:02.170084 [debug] [Thread-2 (]: Using trino connection "snapshot.tpch_gold.snap_customer"
+[0m00:44:02.170804 [debug] [Thread-2 (]: On snapshot.tpch_gold.snap_customer: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "snapshot.tpch_gold.snap_customer"} */
+
+      
+  
+    
+
+    create table "iceberg"."gold_history"."snap_customer"
+      
+      WITH (format = 'PARQUET',
+  format_version = 2,
+  compression_codec = 'ZSTD')
+    as (
+      
+    
+
+    select *,
+        lower(to_hex(md5(to_utf8(concat(coalesce(cast(cust_key as varchar), ''), '|',coalesce(cast(batch_updated_at as varchar), '')))))) as dbt_scd_id,
+        batch_updated_at as dbt_updated_at,
+        batch_updated_at as dbt_valid_from,
+        
+  
+  coalesce(nullif(batch_updated_at, batch_updated_at), null)
+  as dbt_valid_to
+from (
+        
+
+with __dbt__cte__stg_customer as (
+with source_batch as (
+    select
+        c_custkey as cust_key,
+        c_name as cust_name,
+        c_address as address,
+        c_nationkey as nation_key,
+        c_phone as phone,
+        c_acctbal as act_balance,
+        c_mktsegment as mkt_segment,
+        ingest_date
+    from "iceberg"."silver"."customer"
+    where ingest_date = date '1995-01-01'
+)
+select * from source_batch
+),  __dbt__cte__stg_nation as (
+with source_batch as (
+    select
+        n_nationkey as nation_key,
+        n_name as nation_name,
+        n_regionkey as region_key
+    from "iceberg"."silver"."nation"
+)
+select * from source_batch
+),  __dbt__cte__stg_region as (
+with source_batch as (
+    select
+        r_regionkey as region_key,
+        r_name as region_name
+    from "iceberg"."silver"."region"
+)
+select * from source_batch
+) select
+    e.cust_key,
+    e.cust_name, e.address, e.phone, e.act_balance, e.mkt_segment, n.nation_name, r.region_name,
+    cast(e.ingest_date as timestamp(6)) as batch_updated_at
+from __dbt__cte__stg_customer e
+left join __dbt__cte__stg_nation n on e.nation_key = n.nation_key
+left join __dbt__cte__stg_region r on n.region_key = r.region_key
+    ) sbq
+
+
+
+    )
+[0m00:44:07.130400 [debug] [Thread-2 (]: SQL status: CREATE TABLE (600_000 rows) in 4.959 seconds
+[0m00:44:07.136173 [debug] [Thread-2 (]: On snapshot.tpch_gold.snap_customer: COMMIT
+[0m00:44:07.137252 [debug] [Thread-2 (]: On snapshot.tpch_gold.snap_customer: Close
+[0m00:44:07.137945 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '1f3693c6-62bd-4f76-a0a4-99aef6fc4205', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5e9da69a60>]}
+[0m00:44:07.138735 [info ] [Thread-2 (]: 4 of 63 OK snapshotted gold_history.snap_customer .............................. [[32mCREATE TABLE (600_000 rows)[0m in 5.35s]
+[0m00:44:07.139314 [debug] [Thread-2 (]: Finished running node snapshot.tpch_gold.snap_customer
+[0m00:44:07.139697 [debug] [Thread-2 (]: Began running node snapshot.tpch_gold.snap_supplier
+[0m00:44:07.140258 [info ] [Thread-2 (]: 5 of 63 START snapshot gold_history.snap_supplier .............................. [RUN]
+[0m00:44:07.140957 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly snapshot.tpch_gold.snap_customer, now snapshot.tpch_gold.snap_supplier)
+[0m00:44:07.141354 [debug] [Thread-2 (]: Began compiling node snapshot.tpch_gold.snap_supplier
+[0m00:44:07.147012 [debug] [Thread-2 (]: Writing injected SQL for node "snapshot.tpch_gold.snap_supplier"
+[0m00:44:07.147601 [debug] [Thread-2 (]: Began executing node snapshot.tpch_gold.snap_supplier
+[0m00:44:07.157307 [debug] [Thread-2 (]: Using trino connection "snapshot.tpch_gold.snap_supplier"
+[0m00:44:07.157993 [debug] [Thread-2 (]: On snapshot.tpch_gold.snap_supplier: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "snapshot.tpch_gold.snap_supplier"} */
+select * from (
+        
+    
+
+    select *,
+        lower(to_hex(md5(to_utf8(concat(coalesce(cast(supp_key as varchar), ''), '|',coalesce(cast(batch_updated_at as varchar), '')))))) as dbt_scd_id,
+        batch_updated_at as dbt_updated_at,
+        batch_updated_at as dbt_valid_from,
+        
+  
+  coalesce(nullif(batch_updated_at, batch_updated_at), null)
+  as dbt_valid_to
+from (
+        
+
+with __dbt__cte__stg_supplier as (
+with source_batch as (
+    select
+        s_suppkey as supp_key,
+        s_name as supp_name,
+        s_nationkey as nation_key,
+        s_phone as phone,
+        s_acctbal as act_balance,
+        ingest_date
+    from "iceberg"."silver"."supplier"
+    where ingest_date = date '1995-01-01'
+)
+select * from source_batch
+),  __dbt__cte__stg_nation as (
+with source_batch as (
+    select
+        n_nationkey as nation_key,
+        n_name as nation_name,
+        n_regionkey as region_key
+    from "iceberg"."silver"."nation"
+)
+select * from source_batch
+),  __dbt__cte__stg_region as (
+with source_batch as (
+    select
+        r_regionkey as region_key,
+        r_name as region_name
+    from "iceberg"."silver"."region"
+)
+select * from source_batch
+) select
+    e.supp_key,
+    e.supp_name, e.phone, e.act_balance, n.nation_name, r.region_name,
+    cast(e.ingest_date as timestamp(6)) as batch_updated_at
+from __dbt__cte__stg_supplier e
+left join __dbt__cte__stg_nation n on e.nation_key = n.nation_key
+left join __dbt__cte__stg_region r on n.region_key = r.region_key
+    ) sbq
+
+
+
+    ) as __dbt_sbq
+    where false
+    limit 0
+[0m00:44:07.158654 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:44:07.371649 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.213 seconds
+[0m00:44:07.373455 [debug] [Thread-2 (]: Using trino connection "snapshot.tpch_gold.snap_supplier"
+[0m00:44:07.373876 [debug] [Thread-2 (]: On snapshot.tpch_gold.snap_supplier: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "snapshot.tpch_gold.snap_supplier"} */
+select * from (
+        select 
+    current_timestamp
+ as dbt_snapshot_time
+    ) as __dbt_sbq
+    where false
+    limit 0
+[0m00:44:07.390282 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.016 seconds
+[0m00:44:07.390982 [debug] [Thread-2 (]: Writing runtime sql for node "snapshot.tpch_gold.snap_supplier"
+[0m00:44:07.397004 [debug] [Thread-2 (]: Using trino connection "snapshot.tpch_gold.snap_supplier"
+[0m00:44:07.397452 [debug] [Thread-2 (]: On snapshot.tpch_gold.snap_supplier: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "snapshot.tpch_gold.snap_supplier"} */
+
+      
+  
+    
+
+    create table "iceberg"."gold_history"."snap_supplier"
+      
+      WITH (format = 'PARQUET',
+  format_version = 2,
+  compression_codec = 'ZSTD')
+    as (
+      
+    
+
+    select *,
+        lower(to_hex(md5(to_utf8(concat(coalesce(cast(supp_key as varchar), ''), '|',coalesce(cast(batch_updated_at as varchar), '')))))) as dbt_scd_id,
+        batch_updated_at as dbt_updated_at,
+        batch_updated_at as dbt_valid_from,
+        
+  
+  coalesce(nullif(batch_updated_at, batch_updated_at), null)
+  as dbt_valid_to
+from (
+        
+
+with __dbt__cte__stg_supplier as (
+with source_batch as (
+    select
+        s_suppkey as supp_key,
+        s_name as supp_name,
+        s_nationkey as nation_key,
+        s_phone as phone,
+        s_acctbal as act_balance,
+        ingest_date
+    from "iceberg"."silver"."supplier"
+    where ingest_date = date '1995-01-01'
+)
+select * from source_batch
+),  __dbt__cte__stg_nation as (
+with source_batch as (
+    select
+        n_nationkey as nation_key,
+        n_name as nation_name,
+        n_regionkey as region_key
+    from "iceberg"."silver"."nation"
+)
+select * from source_batch
+),  __dbt__cte__stg_region as (
+with source_batch as (
+    select
+        r_regionkey as region_key,
+        r_name as region_name
+    from "iceberg"."silver"."region"
+)
+select * from source_batch
+) select
+    e.supp_key,
+    e.supp_name, e.phone, e.act_balance, n.nation_name, r.region_name,
+    cast(e.ingest_date as timestamp(6)) as batch_updated_at
+from __dbt__cte__stg_supplier e
+left join __dbt__cte__stg_nation n on e.nation_key = n.nation_key
+left join __dbt__cte__stg_region r on n.region_key = r.region_key
+    ) sbq
+
+
+
+    )
+[0m00:44:07.600859 [debug] [Thread-1 (]: SQL status: CREATE TABLE (800_000 rows) in 5.930 seconds
+[0m00:44:07.603301 [debug] [Thread-1 (]: On snapshot.tpch_gold.snap_part: COMMIT
+[0m00:44:07.604384 [debug] [Thread-1 (]: On snapshot.tpch_gold.snap_part: Close
+[0m00:44:07.605299 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '1f3693c6-62bd-4f76-a0a4-99aef6fc4205', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5e9eabc320>]}
+[0m00:44:07.606377 [info ] [Thread-1 (]: 3 of 63 OK snapshotted gold_history.snap_part .................................. [[32mCREATE TABLE (800_000 rows)[0m in 6.17s]
+[0m00:44:07.607231 [debug] [Thread-1 (]: Finished running node snapshot.tpch_gold.snap_part
+[0m00:44:07.607700 [debug] [Thread-1 (]: Began running node test.tpch_gold.not_null_dim_date_date_key.881d0a31b6
+[0m00:44:07.608165 [info ] [Thread-1 (]: 6 of 63 START test not_null_dim_date_date_key .................................. [RUN]
+[0m00:44:07.608866 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly snapshot.tpch_gold.snap_part, now test.tpch_gold.not_null_dim_date_date_key.881d0a31b6)
+[0m00:44:07.609266 [debug] [Thread-1 (]: Began compiling node test.tpch_gold.not_null_dim_date_date_key.881d0a31b6
+[0m00:44:07.625618 [debug] [Thread-1 (]: Writing injected SQL for node "test.tpch_gold.not_null_dim_date_date_key.881d0a31b6"
+[0m00:44:07.627923 [debug] [Thread-1 (]: Began executing node test.tpch_gold.not_null_dim_date_date_key.881d0a31b6
+[0m00:44:07.645372 [debug] [Thread-1 (]: Writing runtime sql for node "test.tpch_gold.not_null_dim_date_date_key.881d0a31b6"
+[0m00:44:07.646931 [debug] [Thread-1 (]: Using trino connection "test.tpch_gold.not_null_dim_date_date_key.881d0a31b6"
+[0m00:44:07.647295 [debug] [Thread-1 (]: On test.tpch_gold.not_null_dim_date_date_key.881d0a31b6: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.not_null_dim_date_date_key.881d0a31b6"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select date_key
+from "iceberg"."gold"."dim_date"
+where date_key is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:44:07.647599 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m00:44:07.950727 [debug] [Thread-1 (]: SQL status: SUCCESS in 0.303 seconds
+[0m00:44:07.956283 [debug] [Thread-1 (]: On test.tpch_gold.not_null_dim_date_date_key.881d0a31b6: ROLLBACK
+[0m00:44:07.956881 [debug] [Thread-1 (]: On test.tpch_gold.not_null_dim_date_date_key.881d0a31b6: Close
+[0m00:44:07.957907 [info ] [Thread-1 (]: 6 of 63 PASS not_null_dim_date_date_key ........................................ [[32mPASS[0m in 0.35s]
+[0m00:44:07.958808 [debug] [Thread-1 (]: Finished running node test.tpch_gold.not_null_dim_date_date_key.881d0a31b6
+[0m00:44:07.959414 [debug] [Thread-1 (]: Began running node test.tpch_gold.not_null_dim_date_day_name.3a968349a4
+[0m00:44:07.960074 [info ] [Thread-1 (]: 7 of 63 START test not_null_dim_date_day_name .................................. [RUN]
+[0m00:44:07.960808 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.tpch_gold.not_null_dim_date_date_key.881d0a31b6, now test.tpch_gold.not_null_dim_date_day_name.3a968349a4)
+[0m00:44:07.961362 [debug] [Thread-1 (]: Began compiling node test.tpch_gold.not_null_dim_date_day_name.3a968349a4
+[0m00:44:07.974659 [debug] [Thread-1 (]: Writing injected SQL for node "test.tpch_gold.not_null_dim_date_day_name.3a968349a4"
+[0m00:44:07.976742 [debug] [Thread-1 (]: Began executing node test.tpch_gold.not_null_dim_date_day_name.3a968349a4
+[0m00:44:07.979558 [debug] [Thread-1 (]: Writing runtime sql for node "test.tpch_gold.not_null_dim_date_day_name.3a968349a4"
+[0m00:44:07.981486 [debug] [Thread-1 (]: Using trino connection "test.tpch_gold.not_null_dim_date_day_name.3a968349a4"
+[0m00:44:07.982055 [debug] [Thread-1 (]: On test.tpch_gold.not_null_dim_date_day_name.3a968349a4: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.not_null_dim_date_day_name.3a968349a4"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select day_name
+from "iceberg"."gold"."dim_date"
+where day_name is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:44:07.982600 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m00:44:08.253384 [debug] [Thread-1 (]: SQL status: SUCCESS in 0.271 seconds
+[0m00:44:08.255021 [debug] [Thread-1 (]: On test.tpch_gold.not_null_dim_date_day_name.3a968349a4: ROLLBACK
+[0m00:44:08.255397 [debug] [Thread-1 (]: On test.tpch_gold.not_null_dim_date_day_name.3a968349a4: Close
+[0m00:44:08.256038 [info ] [Thread-1 (]: 7 of 63 PASS not_null_dim_date_day_name ........................................ [[32mPASS[0m in 0.30s]
+[0m00:44:08.256671 [debug] [Thread-1 (]: Finished running node test.tpch_gold.not_null_dim_date_day_name.3a968349a4
+[0m00:44:08.257050 [debug] [Thread-1 (]: Began running node test.tpch_gold.not_null_dim_date_day_of_month.8ae109937d
+[0m00:44:08.257484 [info ] [Thread-1 (]: 8 of 63 START test not_null_dim_date_day_of_month .............................. [RUN]
+[0m00:44:08.257951 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.tpch_gold.not_null_dim_date_day_name.3a968349a4, now test.tpch_gold.not_null_dim_date_day_of_month.8ae109937d)
+[0m00:44:08.258290 [debug] [Thread-1 (]: Began compiling node test.tpch_gold.not_null_dim_date_day_of_month.8ae109937d
+[0m00:44:08.265286 [debug] [Thread-1 (]: Writing injected SQL for node "test.tpch_gold.not_null_dim_date_day_of_month.8ae109937d"
+[0m00:44:08.265816 [debug] [Thread-1 (]: Began executing node test.tpch_gold.not_null_dim_date_day_of_month.8ae109937d
+[0m00:44:08.267492 [debug] [Thread-1 (]: Writing runtime sql for node "test.tpch_gold.not_null_dim_date_day_of_month.8ae109937d"
+[0m00:44:08.268946 [debug] [Thread-1 (]: Using trino connection "test.tpch_gold.not_null_dim_date_day_of_month.8ae109937d"
+[0m00:44:08.269299 [debug] [Thread-1 (]: On test.tpch_gold.not_null_dim_date_day_of_month.8ae109937d: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.not_null_dim_date_day_of_month.8ae109937d"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select day_of_month
+from "iceberg"."gold"."dim_date"
+where day_of_month is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:44:08.269603 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m00:44:08.454105 [debug] [Thread-1 (]: SQL status: SUCCESS in 0.184 seconds
+[0m00:44:08.455758 [debug] [Thread-1 (]: On test.tpch_gold.not_null_dim_date_day_of_month.8ae109937d: ROLLBACK
+[0m00:44:08.456137 [debug] [Thread-1 (]: On test.tpch_gold.not_null_dim_date_day_of_month.8ae109937d: Close
+[0m00:44:08.456830 [info ] [Thread-1 (]: 8 of 63 PASS not_null_dim_date_day_of_month .................................... [[32mPASS[0m in 0.20s]
+[0m00:44:08.457447 [debug] [Thread-1 (]: Finished running node test.tpch_gold.not_null_dim_date_day_of_month.8ae109937d
+[0m00:44:08.457819 [debug] [Thread-1 (]: Began running node test.tpch_gold.not_null_dim_date_day_of_week.45321d6610
+[0m00:44:08.458270 [info ] [Thread-1 (]: 9 of 63 START test not_null_dim_date_day_of_week ............................... [RUN]
+[0m00:44:08.458781 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.tpch_gold.not_null_dim_date_day_of_month.8ae109937d, now test.tpch_gold.not_null_dim_date_day_of_week.45321d6610)
+[0m00:44:08.459101 [debug] [Thread-1 (]: Began compiling node test.tpch_gold.not_null_dim_date_day_of_week.45321d6610
+[0m00:44:08.466563 [debug] [Thread-1 (]: Writing injected SQL for node "test.tpch_gold.not_null_dim_date_day_of_week.45321d6610"
+[0m00:44:08.467069 [debug] [Thread-1 (]: Began executing node test.tpch_gold.not_null_dim_date_day_of_week.45321d6610
+[0m00:44:08.468748 [debug] [Thread-1 (]: Writing runtime sql for node "test.tpch_gold.not_null_dim_date_day_of_week.45321d6610"
+[0m00:44:08.470266 [debug] [Thread-1 (]: Using trino connection "test.tpch_gold.not_null_dim_date_day_of_week.45321d6610"
+[0m00:44:08.470613 [debug] [Thread-1 (]: On test.tpch_gold.not_null_dim_date_day_of_week.45321d6610: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.not_null_dim_date_day_of_week.45321d6610"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select day_of_week
+from "iceberg"."gold"."dim_date"
+where day_of_week is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:44:08.470923 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m00:45:11.830027 [debug] [Thread-2 (]: Trino adapter: Trino query id: 20261202_004407_00019_wg7wu
+[0m00:45:11.830626 [debug] [Thread-2 (]: Trino adapter: Trino error: TrinoQueryError(type=INTERNAL_ERROR, name=PAGE_TRANSPORT_TIMEOUT, message="Encountered too many errors talking to a worker node. The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (http://172.18.0.3:8080/v1/task/20261202_004407_00019_wg7wu.1.0.0/results/0/0 - 23 failures, failure duration 63.54s, total failed request time 63.85s)", query_id=20261202_004407_00019_wg7wu)
+[0m00:45:11.831098 [debug] [Thread-2 (]: On snapshot.tpch_gold.snap_supplier: ROLLBACK
+[0m00:45:11.831453 [debug] [Thread-2 (]: On snapshot.tpch_gold.snap_supplier: Close
+[0m00:45:11.837144 [debug] [Thread-2 (]: Database Error in snapshot snap_supplier (snapshots/snap_supplier.sql)
+  TrinoQueryError(type=INTERNAL_ERROR, name=PAGE_TRANSPORT_TIMEOUT, message="Encountered too many errors talking to a worker node. The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (http://172.18.0.3:8080/v1/task/20261202_004407_00019_wg7wu.1.0.0/results/0/0 - 23 failures, failure duration 63.54s, total failed request time 63.85s)", query_id=20261202_004407_00019_wg7wu)
+  compiled code at target/run/tpch_gold/snapshots/snap_supplier.sql/snap_supplier.sql
+[0m00:45:11.837675 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '1f3693c6-62bd-4f76-a0a4-99aef6fc4205', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5e9c60e630>]}
+[0m00:45:11.838698 [error] [Thread-2 (]: 5 of 63 ERROR snapshotting gold_history.snap_supplier .......................... [[31mERROR[0m in 64.70s]
+[0m00:45:11.839636 [debug] [Thread-2 (]: Finished running node snapshot.tpch_gold.snap_supplier
+[0m00:45:11.840031 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_date_day_of_year.3bba0003b4
+[0m00:45:11.840610 [debug] [Thread-5 (]: Marking all children of 'snapshot.tpch_gold.snap_supplier' to be skipped because of status 'error'.  Reason: Database Error in snapshot snap_supplier (snapshots/snap_supplier.sql)
+  TrinoQueryError(type=INTERNAL_ERROR, name=PAGE_TRANSPORT_TIMEOUT, message="Encountered too many errors talking to a worker node. The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (http://172.18.0.3:8080/v1/task/20261202_004407_00019_wg7wu.1.0.0/results/0/0 - 23 failures, failure duration 63.54s, total failed request time 63.85s)", query_id=20261202_004407_00019_wg7wu)
+  compiled code at target/run/tpch_gold/snapshots/snap_supplier.sql/snap_supplier.sql.
+[0m00:45:11.841036 [info ] [Thread-2 (]: 10 of 63 START test not_null_dim_date_day_of_year .............................. [RUN]
+[0m00:45:11.842242 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly snapshot.tpch_gold.snap_supplier, now test.tpch_gold.not_null_dim_date_day_of_year.3bba0003b4)
+[0m00:45:11.842576 [debug] [Thread-2 (]: Began compiling node test.tpch_gold.not_null_dim_date_day_of_year.3bba0003b4
+[0m00:45:11.851203 [debug] [Thread-2 (]: Writing injected SQL for node "test.tpch_gold.not_null_dim_date_day_of_year.3bba0003b4"
+[0m00:45:11.851708 [debug] [Thread-2 (]: Began executing node test.tpch_gold.not_null_dim_date_day_of_year.3bba0003b4
+[0m00:45:11.853369 [debug] [Thread-2 (]: Writing runtime sql for node "test.tpch_gold.not_null_dim_date_day_of_year.3bba0003b4"
+[0m00:45:11.854845 [debug] [Thread-2 (]: Using trino connection "test.tpch_gold.not_null_dim_date_day_of_year.3bba0003b4"
+[0m00:45:11.855240 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_day_of_year.3bba0003b4: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.not_null_dim_date_day_of_year.3bba0003b4"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select day_of_year
+from "iceberg"."gold"."dim_date"
+where day_of_year is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:45:11.855562 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:45:11.969699 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.114 seconds
+[0m00:45:11.971403 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_day_of_year.3bba0003b4: ROLLBACK
+[0m00:45:11.971786 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_day_of_year.3bba0003b4: Close
+[0m00:45:11.972464 [info ] [Thread-2 (]: 10 of 63 PASS not_null_dim_date_day_of_year .................................... [[32mPASS[0m in 0.13s]
+[0m00:45:11.973013 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_date_day_of_year.3bba0003b4
+[0m00:45:11.973399 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_date_full_date.598d7b137c
+[0m00:45:11.973800 [info ] [Thread-2 (]: 11 of 63 START test not_null_dim_date_full_date ................................ [RUN]
+[0m00:45:11.974224 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tpch_gold.not_null_dim_date_day_of_year.3bba0003b4, now test.tpch_gold.not_null_dim_date_full_date.598d7b137c)
+[0m00:45:11.974566 [debug] [Thread-2 (]: Began compiling node test.tpch_gold.not_null_dim_date_full_date.598d7b137c
+[0m00:45:11.981740 [debug] [Thread-2 (]: Writing injected SQL for node "test.tpch_gold.not_null_dim_date_full_date.598d7b137c"
+[0m00:45:11.982291 [debug] [Thread-2 (]: Began executing node test.tpch_gold.not_null_dim_date_full_date.598d7b137c
+[0m00:45:11.983950 [debug] [Thread-2 (]: Writing runtime sql for node "test.tpch_gold.not_null_dim_date_full_date.598d7b137c"
+[0m00:45:11.985434 [debug] [Thread-2 (]: Using trino connection "test.tpch_gold.not_null_dim_date_full_date.598d7b137c"
+[0m00:45:11.985804 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_full_date.598d7b137c: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.not_null_dim_date_full_date.598d7b137c"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select full_date
+from "iceberg"."gold"."dim_date"
+where full_date is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:45:11.986113 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:45:12.090611 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.104 seconds
+[0m00:45:12.092411 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_full_date.598d7b137c: ROLLBACK
+[0m00:45:12.092840 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_full_date.598d7b137c: Close
+[0m00:45:12.093883 [info ] [Thread-2 (]: 11 of 63 PASS not_null_dim_date_full_date ...................................... [[32mPASS[0m in 0.12s]
+[0m00:45:12.094685 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_date_full_date.598d7b137c
+[0m00:45:12.095096 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_date_month.180a460136
+[0m00:45:12.095664 [info ] [Thread-2 (]: 12 of 63 START test not_null_dim_date_month .................................... [RUN]
+[0m00:45:12.096327 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tpch_gold.not_null_dim_date_full_date.598d7b137c, now test.tpch_gold.not_null_dim_date_month.180a460136)
+[0m00:45:12.096813 [debug] [Thread-2 (]: Began compiling node test.tpch_gold.not_null_dim_date_month.180a460136
+[0m00:45:12.104844 [debug] [Thread-2 (]: Writing injected SQL for node "test.tpch_gold.not_null_dim_date_month.180a460136"
+[0m00:45:12.105363 [debug] [Thread-2 (]: Began executing node test.tpch_gold.not_null_dim_date_month.180a460136
+[0m00:45:12.107104 [debug] [Thread-2 (]: Writing runtime sql for node "test.tpch_gold.not_null_dim_date_month.180a460136"
+[0m00:45:12.108713 [debug] [Thread-2 (]: Using trino connection "test.tpch_gold.not_null_dim_date_month.180a460136"
+[0m00:45:12.109131 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_month.180a460136: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.not_null_dim_date_month.180a460136"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select month
+from "iceberg"."gold"."dim_date"
+where month is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:45:12.109471 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:45:12.268800 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.159 seconds
+[0m00:45:12.270689 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_month.180a460136: ROLLBACK
+[0m00:45:12.271070 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_month.180a460136: Close
+[0m00:45:12.271746 [info ] [Thread-2 (]: 12 of 63 PASS not_null_dim_date_month .......................................... [[32mPASS[0m in 0.18s]
+[0m00:45:12.272402 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_date_month.180a460136
+[0m00:45:12.272783 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_date_month_name.f33095fb66
+[0m00:45:12.273204 [info ] [Thread-2 (]: 13 of 63 START test not_null_dim_date_month_name ............................... [RUN]
+[0m00:45:12.273660 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tpch_gold.not_null_dim_date_month.180a460136, now test.tpch_gold.not_null_dim_date_month_name.f33095fb66)
+[0m00:45:12.273990 [debug] [Thread-2 (]: Began compiling node test.tpch_gold.not_null_dim_date_month_name.f33095fb66
+[0m00:45:12.281003 [debug] [Thread-2 (]: Writing injected SQL for node "test.tpch_gold.not_null_dim_date_month_name.f33095fb66"
+[0m00:45:12.281510 [debug] [Thread-2 (]: Began executing node test.tpch_gold.not_null_dim_date_month_name.f33095fb66
+[0m00:45:12.283124 [debug] [Thread-2 (]: Writing runtime sql for node "test.tpch_gold.not_null_dim_date_month_name.f33095fb66"
+[0m00:45:12.284571 [debug] [Thread-2 (]: Using trino connection "test.tpch_gold.not_null_dim_date_month_name.f33095fb66"
+[0m00:45:12.284921 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_month_name.f33095fb66: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.not_null_dim_date_month_name.f33095fb66"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select month_name
+from "iceberg"."gold"."dim_date"
+where month_name is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:45:12.285235 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:45:12.452980 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.168 seconds
+[0m00:45:12.454637 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_month_name.f33095fb66: ROLLBACK
+[0m00:45:12.455013 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_month_name.f33095fb66: Close
+[0m00:45:12.455722 [info ] [Thread-2 (]: 13 of 63 PASS not_null_dim_date_month_name ..................................... [[32mPASS[0m in 0.18s]
+[0m00:45:12.456360 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_date_month_name.f33095fb66
+[0m00:45:12.456733 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_date_quarter.4d9e627f51
+[0m00:45:12.457153 [info ] [Thread-2 (]: 14 of 63 START test not_null_dim_date_quarter .................................. [RUN]
+[0m00:45:12.457615 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tpch_gold.not_null_dim_date_month_name.f33095fb66, now test.tpch_gold.not_null_dim_date_quarter.4d9e627f51)
+[0m00:45:12.457943 [debug] [Thread-2 (]: Began compiling node test.tpch_gold.not_null_dim_date_quarter.4d9e627f51
+[0m00:45:12.464955 [debug] [Thread-2 (]: Writing injected SQL for node "test.tpch_gold.not_null_dim_date_quarter.4d9e627f51"
+[0m00:45:12.465472 [debug] [Thread-2 (]: Began executing node test.tpch_gold.not_null_dim_date_quarter.4d9e627f51
+[0m00:45:12.467096 [debug] [Thread-2 (]: Writing runtime sql for node "test.tpch_gold.not_null_dim_date_quarter.4d9e627f51"
+[0m00:45:12.468561 [debug] [Thread-2 (]: Using trino connection "test.tpch_gold.not_null_dim_date_quarter.4d9e627f51"
+[0m00:45:12.468934 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_quarter.4d9e627f51: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.not_null_dim_date_quarter.4d9e627f51"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select quarter
+from "iceberg"."gold"."dim_date"
+where quarter is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:45:12.469267 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:45:12.571431 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.102 seconds
+[0m00:45:12.573120 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_quarter.4d9e627f51: ROLLBACK
+[0m00:45:12.573559 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_quarter.4d9e627f51: Close
+[0m00:45:12.574330 [info ] [Thread-2 (]: 14 of 63 PASS not_null_dim_date_quarter ........................................ [[32mPASS[0m in 0.12s]
+[0m00:45:12.574989 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_date_quarter.4d9e627f51
+[0m00:45:12.575378 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_date_week_of_year.eb48aa310d
+[0m00:45:12.575791 [info ] [Thread-2 (]: 15 of 63 START test not_null_dim_date_week_of_year ............................. [RUN]
+[0m00:45:12.576296 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tpch_gold.not_null_dim_date_quarter.4d9e627f51, now test.tpch_gold.not_null_dim_date_week_of_year.eb48aa310d)
+[0m00:45:12.576656 [debug] [Thread-2 (]: Began compiling node test.tpch_gold.not_null_dim_date_week_of_year.eb48aa310d
+[0m00:45:12.584104 [debug] [Thread-2 (]: Writing injected SQL for node "test.tpch_gold.not_null_dim_date_week_of_year.eb48aa310d"
+[0m00:45:12.584650 [debug] [Thread-2 (]: Began executing node test.tpch_gold.not_null_dim_date_week_of_year.eb48aa310d
+[0m00:45:12.586306 [debug] [Thread-2 (]: Writing runtime sql for node "test.tpch_gold.not_null_dim_date_week_of_year.eb48aa310d"
+[0m00:45:12.587788 [debug] [Thread-2 (]: Using trino connection "test.tpch_gold.not_null_dim_date_week_of_year.eb48aa310d"
+[0m00:45:12.588168 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_week_of_year.eb48aa310d: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.not_null_dim_date_week_of_year.eb48aa310d"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select week_of_year
+from "iceberg"."gold"."dim_date"
+where week_of_year is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:45:12.588538 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:45:12.681571 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.093 seconds
+[0m00:45:12.684202 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_week_of_year.eb48aa310d: ROLLBACK
+[0m00:45:12.684649 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_week_of_year.eb48aa310d: Close
+[0m00:45:12.685326 [info ] [Thread-2 (]: 15 of 63 PASS not_null_dim_date_week_of_year ................................... [[32mPASS[0m in 0.11s]
+[0m00:45:12.685919 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_date_week_of_year.eb48aa310d
+[0m00:45:12.686302 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_date_year.aac8e263ab
+[0m00:45:12.686692 [info ] [Thread-2 (]: 16 of 63 START test not_null_dim_date_year ..................................... [RUN]
+[0m00:45:12.687148 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tpch_gold.not_null_dim_date_week_of_year.eb48aa310d, now test.tpch_gold.not_null_dim_date_year.aac8e263ab)
+[0m00:45:12.687501 [debug] [Thread-2 (]: Began compiling node test.tpch_gold.not_null_dim_date_year.aac8e263ab
+[0m00:45:12.694548 [debug] [Thread-2 (]: Writing injected SQL for node "test.tpch_gold.not_null_dim_date_year.aac8e263ab"
+[0m00:45:12.695049 [debug] [Thread-2 (]: Began executing node test.tpch_gold.not_null_dim_date_year.aac8e263ab
+[0m00:45:12.696673 [debug] [Thread-2 (]: Writing runtime sql for node "test.tpch_gold.not_null_dim_date_year.aac8e263ab"
+[0m00:45:12.698098 [debug] [Thread-2 (]: Using trino connection "test.tpch_gold.not_null_dim_date_year.aac8e263ab"
+[0m00:45:12.698441 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_year.aac8e263ab: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.not_null_dim_date_year.aac8e263ab"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select year
+from "iceberg"."gold"."dim_date"
+where year is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:45:12.698740 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:45:12.864764 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.166 seconds
+[0m00:45:12.866480 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_year.aac8e263ab: ROLLBACK
+[0m00:45:12.866896 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_year.aac8e263ab: Close
+[0m00:45:12.867584 [info ] [Thread-2 (]: 16 of 63 PASS not_null_dim_date_year ........................................... [[32mPASS[0m in 0.18s]
+[0m00:45:12.868267 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_date_year.aac8e263ab
+[0m00:45:12.868677 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_date_year_of_week.81e7929176
+[0m00:45:12.869114 [info ] [Thread-2 (]: 17 of 63 START test not_null_dim_date_year_of_week ............................. [RUN]
+[0m00:45:12.869607 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tpch_gold.not_null_dim_date_year.aac8e263ab, now test.tpch_gold.not_null_dim_date_year_of_week.81e7929176)
+[0m00:45:12.869952 [debug] [Thread-2 (]: Began compiling node test.tpch_gold.not_null_dim_date_year_of_week.81e7929176
+[0m00:45:12.877083 [debug] [Thread-2 (]: Writing injected SQL for node "test.tpch_gold.not_null_dim_date_year_of_week.81e7929176"
+[0m00:45:12.877611 [debug] [Thread-2 (]: Began executing node test.tpch_gold.not_null_dim_date_year_of_week.81e7929176
+[0m00:45:12.879302 [debug] [Thread-2 (]: Writing runtime sql for node "test.tpch_gold.not_null_dim_date_year_of_week.81e7929176"
+[0m00:45:12.880810 [debug] [Thread-2 (]: Using trino connection "test.tpch_gold.not_null_dim_date_year_of_week.81e7929176"
+[0m00:45:12.881199 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_year_of_week.81e7929176: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.not_null_dim_date_year_of_week.81e7929176"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select year_of_week
+from "iceberg"."gold"."dim_date"
+where year_of_week is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:45:12.881563 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:45:12.984482 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.103 seconds
+[0m00:45:12.986239 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_year_of_week.81e7929176: ROLLBACK
+[0m00:45:12.986665 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_date_year_of_week.81e7929176: Close
+[0m00:45:12.987402 [info ] [Thread-2 (]: 17 of 63 PASS not_null_dim_date_year_of_week ................................... [[32mPASS[0m in 0.12s]
+[0m00:45:12.987987 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_date_year_of_week.81e7929176
+[0m00:45:12.988379 [debug] [Thread-2 (]: Began running node test.tpch_gold.unique_dim_date_date_key.0869fd48f9
+[0m00:45:12.988799 [info ] [Thread-2 (]: 18 of 63 START test unique_dim_date_date_key ................................... [RUN]
+[0m00:45:12.989259 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tpch_gold.not_null_dim_date_year_of_week.81e7929176, now test.tpch_gold.unique_dim_date_date_key.0869fd48f9)
+[0m00:45:12.989602 [debug] [Thread-2 (]: Began compiling node test.tpch_gold.unique_dim_date_date_key.0869fd48f9
+[0m00:45:12.999293 [debug] [Thread-2 (]: Writing injected SQL for node "test.tpch_gold.unique_dim_date_date_key.0869fd48f9"
+[0m00:45:12.999800 [debug] [Thread-2 (]: Began executing node test.tpch_gold.unique_dim_date_date_key.0869fd48f9
+[0m00:45:13.001448 [debug] [Thread-2 (]: Writing runtime sql for node "test.tpch_gold.unique_dim_date_date_key.0869fd48f9"
+[0m00:45:13.003138 [debug] [Thread-2 (]: Using trino connection "test.tpch_gold.unique_dim_date_date_key.0869fd48f9"
+[0m00:45:13.003491 [debug] [Thread-2 (]: On test.tpch_gold.unique_dim_date_date_key.0869fd48f9: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.unique_dim_date_date_key.0869fd48f9"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    date_key as unique_field,
+    count(*) as n_records
+
+from "iceberg"."gold"."dim_date"
+where date_key is not null
+group by date_key
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:45:13.003800 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:45:13.218383 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.214 seconds
+[0m00:45:13.221005 [debug] [Thread-2 (]: On test.tpch_gold.unique_dim_date_date_key.0869fd48f9: ROLLBACK
+[0m00:45:13.221603 [debug] [Thread-2 (]: On test.tpch_gold.unique_dim_date_date_key.0869fd48f9: Close
+[0m00:45:13.222609 [info ] [Thread-2 (]: 18 of 63 PASS unique_dim_date_date_key ......................................... [[32mPASS[0m in 0.23s]
+[0m00:45:13.223541 [debug] [Thread-2 (]: Finished running node test.tpch_gold.unique_dim_date_date_key.0869fd48f9
+[0m00:45:13.224148 [debug] [Thread-2 (]: Began running node test.tpch_gold.unique_dim_date_full_date.fd8739c008
+[0m00:45:13.224818 [info ] [Thread-2 (]: 19 of 63 START test unique_dim_date_full_date .................................. [RUN]
+[0m00:45:13.225536 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tpch_gold.unique_dim_date_date_key.0869fd48f9, now test.tpch_gold.unique_dim_date_full_date.fd8739c008)
+[0m00:45:13.226072 [debug] [Thread-2 (]: Began compiling node test.tpch_gold.unique_dim_date_full_date.fd8739c008
+[0m00:45:13.234512 [debug] [Thread-2 (]: Writing injected SQL for node "test.tpch_gold.unique_dim_date_full_date.fd8739c008"
+[0m00:45:13.235030 [debug] [Thread-2 (]: Began executing node test.tpch_gold.unique_dim_date_full_date.fd8739c008
+[0m00:45:13.236975 [debug] [Thread-2 (]: Writing runtime sql for node "test.tpch_gold.unique_dim_date_full_date.fd8739c008"
+[0m00:45:13.238749 [debug] [Thread-2 (]: Using trino connection "test.tpch_gold.unique_dim_date_full_date.fd8739c008"
+[0m00:45:13.239110 [debug] [Thread-2 (]: On test.tpch_gold.unique_dim_date_full_date.fd8739c008: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.unique_dim_date_full_date.fd8739c008"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    full_date as unique_field,
+    count(*) as n_records
+
+from "iceberg"."gold"."dim_date"
+where full_date is not null
+group by full_date
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:45:13.239447 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:45:13.397152 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.158 seconds
+[0m00:45:13.399816 [debug] [Thread-2 (]: On test.tpch_gold.unique_dim_date_full_date.fd8739c008: ROLLBACK
+[0m00:45:13.400417 [debug] [Thread-2 (]: On test.tpch_gold.unique_dim_date_full_date.fd8739c008: Close
+[0m00:45:13.401448 [info ] [Thread-2 (]: 19 of 63 PASS unique_dim_date_full_date ........................................ [[32mPASS[0m in 0.18s]
+[0m00:45:13.402366 [debug] [Thread-2 (]: Finished running node test.tpch_gold.unique_dim_date_full_date.fd8739c008
+[0m00:45:13.402958 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_orders_order_fact_key.05d49e0b0f
+[0m00:45:13.403604 [info ] [Thread-2 (]: 20 of 63 START test not_null_dim_orders_order_fact_key ......................... [RUN]
+[0m00:45:13.404336 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tpch_gold.unique_dim_date_full_date.fd8739c008, now test.tpch_gold.not_null_dim_orders_order_fact_key.05d49e0b0f)
+[0m00:45:13.404889 [debug] [Thread-2 (]: Began compiling node test.tpch_gold.not_null_dim_orders_order_fact_key.05d49e0b0f
+[0m00:45:13.412859 [debug] [Thread-2 (]: Writing injected SQL for node "test.tpch_gold.not_null_dim_orders_order_fact_key.05d49e0b0f"
+[0m00:45:13.413373 [debug] [Thread-2 (]: Began executing node test.tpch_gold.not_null_dim_orders_order_fact_key.05d49e0b0f
+[0m00:45:13.414998 [debug] [Thread-2 (]: Writing runtime sql for node "test.tpch_gold.not_null_dim_orders_order_fact_key.05d49e0b0f"
+[0m00:45:13.416436 [debug] [Thread-2 (]: Using trino connection "test.tpch_gold.not_null_dim_orders_order_fact_key.05d49e0b0f"
+[0m00:45:13.416779 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_orders_order_fact_key.05d49e0b0f: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.not_null_dim_orders_order_fact_key.05d49e0b0f"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select order_fact_key
+from "iceberg"."gold"."dim_orders"
+where order_fact_key is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:45:13.417071 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:45:13.491808 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.075 seconds
+[0m00:45:13.493467 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_orders_order_fact_key.05d49e0b0f: ROLLBACK
+[0m00:45:13.493841 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_orders_order_fact_key.05d49e0b0f: Close
+[0m00:45:13.494489 [info ] [Thread-2 (]: 20 of 63 PASS not_null_dim_orders_order_fact_key ............................... [[32mPASS[0m in 0.09s]
+[0m00:45:13.495107 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_orders_order_fact_key.05d49e0b0f
+[0m00:45:13.495519 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_orders_order_key.472ca9a57d
+[0m00:45:13.495925 [info ] [Thread-2 (]: 21 of 63 START test not_null_dim_orders_order_key .............................. [RUN]
+[0m00:45:13.496400 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tpch_gold.not_null_dim_orders_order_fact_key.05d49e0b0f, now test.tpch_gold.not_null_dim_orders_order_key.472ca9a57d)
+[0m00:45:13.496729 [debug] [Thread-2 (]: Began compiling node test.tpch_gold.not_null_dim_orders_order_key.472ca9a57d
+[0m00:45:13.503637 [debug] [Thread-2 (]: Writing injected SQL for node "test.tpch_gold.not_null_dim_orders_order_key.472ca9a57d"
+[0m00:45:13.504141 [debug] [Thread-2 (]: Began executing node test.tpch_gold.not_null_dim_orders_order_key.472ca9a57d
+[0m00:45:13.505791 [debug] [Thread-2 (]: Writing runtime sql for node "test.tpch_gold.not_null_dim_orders_order_key.472ca9a57d"
+[0m00:45:13.507231 [debug] [Thread-2 (]: Using trino connection "test.tpch_gold.not_null_dim_orders_order_key.472ca9a57d"
+[0m00:45:13.507567 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_orders_order_key.472ca9a57d: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.not_null_dim_orders_order_key.472ca9a57d"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select order_key
+from "iceberg"."gold"."dim_orders"
+where order_key is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:45:13.507892 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:45:13.610427 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.102 seconds
+[0m00:45:13.612075 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_orders_order_key.472ca9a57d: ROLLBACK
+[0m00:45:13.612472 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_orders_order_key.472ca9a57d: Close
+[0m00:45:13.613150 [info ] [Thread-2 (]: 21 of 63 PASS not_null_dim_orders_order_key .................................... [[32mPASS[0m in 0.12s]
+[0m00:45:13.613824 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_orders_order_key.472ca9a57d
+[0m00:45:13.614225 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_orders_order_priority.88cf886e66
+[0m00:45:13.614619 [info ] [Thread-2 (]: 22 of 63 START test not_null_dim_orders_order_priority ......................... [RUN]
+[0m00:45:13.615118 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tpch_gold.not_null_dim_orders_order_key.472ca9a57d, now test.tpch_gold.not_null_dim_orders_order_priority.88cf886e66)
+[0m00:45:13.615482 [debug] [Thread-2 (]: Began compiling node test.tpch_gold.not_null_dim_orders_order_priority.88cf886e66
+[0m00:45:13.622881 [debug] [Thread-2 (]: Writing injected SQL for node "test.tpch_gold.not_null_dim_orders_order_priority.88cf886e66"
+[0m00:45:13.623381 [debug] [Thread-2 (]: Began executing node test.tpch_gold.not_null_dim_orders_order_priority.88cf886e66
+[0m00:45:13.624989 [debug] [Thread-2 (]: Writing runtime sql for node "test.tpch_gold.not_null_dim_orders_order_priority.88cf886e66"
+[0m00:45:13.626430 [debug] [Thread-2 (]: Using trino connection "test.tpch_gold.not_null_dim_orders_order_priority.88cf886e66"
+[0m00:45:13.626848 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_orders_order_priority.88cf886e66: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.not_null_dim_orders_order_priority.88cf886e66"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select order_priority
+from "iceberg"."gold"."dim_orders"
+where order_priority is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:45:13.627164 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:45:13.766563 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.139 seconds
+[0m00:45:13.768334 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_orders_order_priority.88cf886e66: ROLLBACK
+[0m00:45:13.768737 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_orders_order_priority.88cf886e66: Close
+[0m00:45:13.769427 [info ] [Thread-2 (]: 22 of 63 PASS not_null_dim_orders_order_priority ............................... [[32mPASS[0m in 0.15s]
+[0m00:45:13.770007 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_orders_order_priority.88cf886e66
+[0m00:45:13.770387 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_orders_order_status.13998461d2
+[0m00:45:13.770804 [info ] [Thread-2 (]: 23 of 63 START test not_null_dim_orders_order_status ........................... [RUN]
+[0m00:45:13.771251 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tpch_gold.not_null_dim_orders_order_priority.88cf886e66, now test.tpch_gold.not_null_dim_orders_order_status.13998461d2)
+[0m00:45:13.771580 [debug] [Thread-2 (]: Began compiling node test.tpch_gold.not_null_dim_orders_order_status.13998461d2
+[0m00:45:13.778695 [debug] [Thread-2 (]: Writing injected SQL for node "test.tpch_gold.not_null_dim_orders_order_status.13998461d2"
+[0m00:45:13.779211 [debug] [Thread-2 (]: Began executing node test.tpch_gold.not_null_dim_orders_order_status.13998461d2
+[0m00:45:13.780833 [debug] [Thread-2 (]: Writing runtime sql for node "test.tpch_gold.not_null_dim_orders_order_status.13998461d2"
+[0m00:45:13.782366 [debug] [Thread-2 (]: Using trino connection "test.tpch_gold.not_null_dim_orders_order_status.13998461d2"
+[0m00:45:13.782717 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_orders_order_status.13998461d2: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.not_null_dim_orders_order_status.13998461d2"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select order_status
+from "iceberg"."gold"."dim_orders"
+where order_status is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:45:13.783041 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:45:13.890076 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.107 seconds
+[0m00:45:13.891825 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_orders_order_status.13998461d2: ROLLBACK
+[0m00:45:13.892203 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_orders_order_status.13998461d2: Close
+[0m00:45:13.892956 [info ] [Thread-2 (]: 23 of 63 PASS not_null_dim_orders_order_status ................................. [[32mPASS[0m in 0.12s]
+[0m00:45:13.893650 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_orders_order_status.13998461d2
+[0m00:45:13.894023 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_orders_ship_priority.d3132fd58d
+[0m00:45:13.894461 [info ] [Thread-2 (]: 24 of 63 START test not_null_dim_orders_ship_priority .......................... [RUN]
+[0m00:45:13.894917 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tpch_gold.not_null_dim_orders_order_status.13998461d2, now test.tpch_gold.not_null_dim_orders_ship_priority.d3132fd58d)
+[0m00:45:13.895282 [debug] [Thread-2 (]: Began compiling node test.tpch_gold.not_null_dim_orders_ship_priority.d3132fd58d
+[0m00:45:13.902641 [debug] [Thread-2 (]: Writing injected SQL for node "test.tpch_gold.not_null_dim_orders_ship_priority.d3132fd58d"
+[0m00:45:13.903146 [debug] [Thread-2 (]: Began executing node test.tpch_gold.not_null_dim_orders_ship_priority.d3132fd58d
+[0m00:45:13.904781 [debug] [Thread-2 (]: Writing runtime sql for node "test.tpch_gold.not_null_dim_orders_ship_priority.d3132fd58d"
+[0m00:45:13.906218 [debug] [Thread-2 (]: Using trino connection "test.tpch_gold.not_null_dim_orders_ship_priority.d3132fd58d"
+[0m00:45:13.906573 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_orders_ship_priority.d3132fd58d: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.not_null_dim_orders_ship_priority.d3132fd58d"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select ship_priority
+from "iceberg"."gold"."dim_orders"
+where ship_priority is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:45:13.906891 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:45:14.049037 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.142 seconds
+[0m00:45:14.050738 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_orders_ship_priority.d3132fd58d: ROLLBACK
+[0m00:45:14.051109 [debug] [Thread-2 (]: On test.tpch_gold.not_null_dim_orders_ship_priority.d3132fd58d: Close
+[0m00:45:14.051824 [info ] [Thread-2 (]: 24 of 63 PASS not_null_dim_orders_ship_priority ................................ [[32mPASS[0m in 0.16s]
+[0m00:45:14.052439 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_orders_ship_priority.d3132fd58d
+[0m00:45:14.052820 [debug] [Thread-2 (]: Began running node test.tpch_gold.unique_dim_orders_order_fact_key.134c710927
+[0m00:45:14.053243 [info ] [Thread-2 (]: 25 of 63 START test unique_dim_orders_order_fact_key ........................... [RUN]
+[0m00:45:14.053682 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tpch_gold.not_null_dim_orders_ship_priority.d3132fd58d, now test.tpch_gold.unique_dim_orders_order_fact_key.134c710927)
+[0m00:45:14.054011 [debug] [Thread-2 (]: Began compiling node test.tpch_gold.unique_dim_orders_order_fact_key.134c710927
+[0m00:45:14.061083 [debug] [Thread-2 (]: Writing injected SQL for node "test.tpch_gold.unique_dim_orders_order_fact_key.134c710927"
+[0m00:45:14.061616 [debug] [Thread-2 (]: Began executing node test.tpch_gold.unique_dim_orders_order_fact_key.134c710927
+[0m00:45:14.063254 [debug] [Thread-2 (]: Writing runtime sql for node "test.tpch_gold.unique_dim_orders_order_fact_key.134c710927"
+[0m00:45:14.064935 [debug] [Thread-2 (]: Using trino connection "test.tpch_gold.unique_dim_orders_order_fact_key.134c710927"
+[0m00:45:14.065298 [debug] [Thread-2 (]: On test.tpch_gold.unique_dim_orders_order_fact_key.134c710927: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.unique_dim_orders_order_fact_key.134c710927"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    order_fact_key as unique_field,
+    count(*) as n_records
+
+from "iceberg"."gold"."dim_orders"
+where order_fact_key is not null
+group by order_fact_key
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:45:14.065602 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:45:14.250660 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.185 seconds
+[0m00:45:14.252305 [debug] [Thread-2 (]: On test.tpch_gold.unique_dim_orders_order_fact_key.134c710927: ROLLBACK
+[0m00:45:14.252670 [debug] [Thread-2 (]: On test.tpch_gold.unique_dim_orders_order_fact_key.134c710927: Close
+[0m00:45:14.253332 [info ] [Thread-2 (]: 25 of 63 PASS unique_dim_orders_order_fact_key ................................. [[32mPASS[0m in 0.20s]
+[0m00:45:14.253989 [debug] [Thread-2 (]: Finished running node test.tpch_gold.unique_dim_orders_order_fact_key.134c710927
+[0m00:45:14.254391 [debug] [Thread-2 (]: Began running node test.tpch_gold.unique_dim_orders_order_key.27ac18177b
+[0m00:45:14.254812 [info ] [Thread-2 (]: 26 of 63 START test unique_dim_orders_order_key ................................ [RUN]
+[0m00:45:14.255320 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tpch_gold.unique_dim_orders_order_fact_key.134c710927, now test.tpch_gold.unique_dim_orders_order_key.27ac18177b)
+[0m00:45:14.255676 [debug] [Thread-2 (]: Began compiling node test.tpch_gold.unique_dim_orders_order_key.27ac18177b
+[0m00:45:14.262937 [debug] [Thread-2 (]: Writing injected SQL for node "test.tpch_gold.unique_dim_orders_order_key.27ac18177b"
+[0m00:45:14.263504 [debug] [Thread-2 (]: Began executing node test.tpch_gold.unique_dim_orders_order_key.27ac18177b
+[0m00:45:14.265136 [debug] [Thread-2 (]: Writing runtime sql for node "test.tpch_gold.unique_dim_orders_order_key.27ac18177b"
+[0m00:45:14.266869 [debug] [Thread-2 (]: Using trino connection "test.tpch_gold.unique_dim_orders_order_key.27ac18177b"
+[0m00:45:14.267264 [debug] [Thread-2 (]: On test.tpch_gold.unique_dim_orders_order_key.27ac18177b: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "test.tpch_gold.unique_dim_orders_order_key.27ac18177b"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    order_key as unique_field,
+    count(*) as n_records
+
+from "iceberg"."gold"."dim_orders"
+where order_key is not null
+group by order_key
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m00:45:14.267602 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:45:14.398409 [debug] [Thread-2 (]: SQL status: SUCCESS in 0.131 seconds
+[0m00:45:14.401000 [debug] [Thread-2 (]: On test.tpch_gold.unique_dim_orders_order_key.27ac18177b: ROLLBACK
+[0m00:45:14.401592 [debug] [Thread-2 (]: On test.tpch_gold.unique_dim_orders_order_key.27ac18177b: Close
+[0m00:45:14.402614 [info ] [Thread-2 (]: 26 of 63 PASS unique_dim_orders_order_key ...................................... [[32mPASS[0m in 0.15s]
+[0m00:45:14.403569 [debug] [Thread-2 (]: Finished running node test.tpch_gold.unique_dim_orders_order_key.27ac18177b
+[0m00:45:14.404224 [debug] [Thread-2 (]: Began running node model.tpch_gold.dim_customer
+[0m00:45:14.404946 [info ] [Thread-2 (]: 27 of 63 START sql incremental model gold.dim_customer ......................... [RUN]
+[0m00:45:14.405438 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.tpch_gold.unique_dim_orders_order_key.27ac18177b, now model.tpch_gold.dim_customer)
+[0m00:45:14.405778 [debug] [Thread-2 (]: Began compiling node model.tpch_gold.dim_customer
+[0m00:45:14.408816 [debug] [Thread-2 (]: Writing injected SQL for node "model.tpch_gold.dim_customer"
+[0m00:45:14.409342 [debug] [Thread-2 (]: Began executing node model.tpch_gold.dim_customer
+[0m00:45:14.413004 [debug] [Thread-2 (]: Writing runtime sql for node "model.tpch_gold.dim_customer"
+[0m00:45:14.415083 [debug] [Thread-2 (]: Using trino connection "model.tpch_gold.dim_customer"
+[0m00:45:14.415451 [debug] [Thread-2 (]: On model.tpch_gold.dim_customer: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "model.tpch_gold.dim_customer"} */
+
+  
+    
+
+    create table "iceberg"."gold"."dim_customer"
+      
+      WITH (format = 'PARQUET',
+  format_version = 2,
+  compression_codec = 'ZSTD')
+    as (
+      
+
+select
+    cast(dbt_scd_id as varchar) as cust_fact_key,
+    cust_key,
+    cust_name,
+    address,
+    phone,
+    act_balance,
+    mkt_segment,
+    nation_name,
+    region_name,
+    cast(dbt_valid_from as date) as valid_from,
+    cast(dbt_valid_to as date) as valid_to,
+    dbt_valid_to is null as is_current
+from "iceberg"."gold_history"."snap_customer"
+
+    )
+[0m00:45:14.415767 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m00:45:14.900359 [debug] [Thread-1 (]: Trino adapter: Trino query id: 20261202_004408_00023_wg7wu
+[0m00:45:14.901093 [debug] [Thread-1 (]: Trino adapter: Trino error: TrinoQueryError(type=INTERNAL_ERROR, name=PAGE_TRANSPORT_TIMEOUT, message="Encountered too many errors talking to a worker node. The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (http://172.18.0.3:8080/v1/task/20261202_004408_00023_wg7wu.0.0.0/results/0/0 - 23 failures, failure duration 61.56s, total failed request time 66.34s)", query_id=20261202_004408_00023_wg7wu)
+[0m00:45:14.901836 [debug] [Thread-1 (]: On test.tpch_gold.not_null_dim_date_day_of_week.45321d6610: ROLLBACK
+[0m00:45:14.902403 [debug] [Thread-1 (]: On test.tpch_gold.not_null_dim_date_day_of_week.45321d6610: Close
+[0m00:45:14.906019 [debug] [Thread-1 (]: Database Error in test not_null_dim_date_day_of_week (models/marts/_models.yml)
+  TrinoQueryError(type=INTERNAL_ERROR, name=PAGE_TRANSPORT_TIMEOUT, message="Encountered too many errors talking to a worker node. The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (http://172.18.0.3:8080/v1/task/20261202_004408_00023_wg7wu.0.0.0/results/0/0 - 23 failures, failure duration 61.56s, total failed request time 66.34s)", query_id=20261202_004408_00023_wg7wu)
+  compiled code at target/run/tpch_gold/models/marts/_models.yml/not_null_dim_date_day_of_week.sql
+[0m00:45:14.906545 [error] [Thread-1 (]: 9 of 63 ERROR not_null_dim_date_day_of_week .................................... [[31mERROR[0m in 66.45s]
+[0m00:45:14.907255 [debug] [Thread-1 (]: Finished running node test.tpch_gold.not_null_dim_date_day_of_week.45321d6610
+[0m00:45:14.907647 [debug] [Thread-1 (]: Began running node model.tpch_gold.dim_part
+[0m00:45:14.908213 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_date_day_of_week.45321d6610' to be skipped because of status 'error'.  Reason: Database Error in test not_null_dim_date_day_of_week (models/marts/_models.yml)
+  TrinoQueryError(type=INTERNAL_ERROR, name=PAGE_TRANSPORT_TIMEOUT, message="Encountered too many errors talking to a worker node. The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (http://172.18.0.3:8080/v1/task/20261202_004408_00023_wg7wu.0.0.0/results/0/0 - 23 failures, failure duration 61.56s, total failed request time 66.34s)", query_id=20261202_004408_00023_wg7wu)
+  compiled code at target/run/tpch_gold/models/marts/_models.yml/not_null_dim_date_day_of_week.sql.
+[0m00:45:14.908802 [info ] [Thread-1 (]: 28 of 63 START sql incremental model gold.dim_part ............................. [RUN]
+[0m00:45:14.909725 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.tpch_gold.not_null_dim_date_day_of_week.45321d6610, now model.tpch_gold.dim_part)
+[0m00:45:14.910160 [debug] [Thread-1 (]: Began compiling node model.tpch_gold.dim_part
+[0m00:45:14.914179 [debug] [Thread-1 (]: Writing injected SQL for node "model.tpch_gold.dim_part"
+[0m00:45:14.914829 [debug] [Thread-1 (]: Began executing node model.tpch_gold.dim_part
+[0m00:45:14.920510 [debug] [Thread-1 (]: Writing runtime sql for node "model.tpch_gold.dim_part"
+[0m00:45:14.922894 [debug] [Thread-1 (]: Using trino connection "model.tpch_gold.dim_part"
+[0m00:45:14.923283 [debug] [Thread-1 (]: On model.tpch_gold.dim_part: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "tpch_gold", "target_name": "local", "node_id": "model.tpch_gold.dim_part"} */
+
+  
+    
+
+    create table "iceberg"."gold"."dim_part"
+      
+      WITH (format = 'PARQUET',
+  format_version = 2,
+  compression_codec = 'ZSTD')
+    as (
+      
+
+select
+    cast(dbt_scd_id as varchar) as part_fact_key,
+    part_key,
+    part_name,
+    manufacturer,
+    brand,
+    type,
+    size,
+    container,
+    retail_price,
+    cast(dbt_valid_from as date) as valid_from,
+    cast(dbt_valid_to as date) as valid_to,
+    dbt_valid_to is null as is_current
+from "iceberg"."gold_history"."snap_part"
+
+    )
+[0m00:45:14.923598 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m00:46:21.140495 [debug] [Thread-2 (]: Trino adapter: Trino query id: 20261202_004514_00041_wg7wu
+[0m00:46:21.141224 [debug] [Thread-2 (]: Trino adapter: Trino error: TrinoQueryError(type=INTERNAL_ERROR, name=PAGE_TRANSPORT_TIMEOUT, message="Encountered too many errors talking to a worker node. The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (http://172.18.0.11:8080/v1/task/20261202_004514_00041_wg7wu.1.0.0/results/0/6 - 18 failures, failure duration 63.36s, total failed request time 63.74s)", query_id=20261202_004514_00041_wg7wu)
+[0m00:46:21.142090 [debug] [Thread-2 (]: On model.tpch_gold.dim_customer: ROLLBACK
+[0m00:46:21.142481 [debug] [Thread-2 (]: On model.tpch_gold.dim_customer: Close
+[0m00:46:21.143960 [debug] [Thread-1 (]: Trino adapter: Trino query id: 20261202_004514_00042_wg7wu
+[0m00:46:21.144379 [debug] [Thread-1 (]: Trino adapter: Trino error: TrinoQueryError(type=INTERNAL_ERROR, name=PAGE_TRANSPORT_TIMEOUT, message="Encountered too many errors talking to a worker node. The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (http://172.18.0.11:8080/v1/task/20261202_004514_00042_wg7wu.1.0.0/results/0/6 - 18 failures, failure duration 63.36s, total failed request time 64.25s)", query_id=20261202_004514_00042_wg7wu)
+[0m00:46:21.144824 [debug] [Thread-1 (]: On model.tpch_gold.dim_part: ROLLBACK
+[0m00:46:21.145131 [debug] [Thread-1 (]: On model.tpch_gold.dim_part: Close
+[0m00:46:21.147815 [debug] [Thread-2 (]: Database Error in model dim_customer (models/marts/dim_customer.sql)
+  TrinoQueryError(type=INTERNAL_ERROR, name=PAGE_TRANSPORT_TIMEOUT, message="Encountered too many errors talking to a worker node. The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (http://172.18.0.11:8080/v1/task/20261202_004514_00041_wg7wu.1.0.0/results/0/6 - 18 failures, failure duration 63.36s, total failed request time 63.74s)", query_id=20261202_004514_00041_wg7wu)
+  compiled code at target/run/tpch_gold/models/marts/dim_customer.sql
+[0m00:46:21.148327 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '1f3693c6-62bd-4f76-a0a4-99aef6fc4205', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5e9e77baa0>]}
+[0m00:46:21.148964 [error] [Thread-2 (]: 27 of 63 ERROR creating sql incremental model gold.dim_customer ................ [[31mERROR[0m in 66.74s]
+[0m00:46:21.149965 [debug] [Thread-2 (]: Finished running node model.tpch_gold.dim_customer
+[0m00:46:21.150357 [debug] [Thread-2 (]: Began running node model.tpch_gold.dim_supplier
+[0m00:46:21.150955 [debug] [Thread-5 (]: Marking all children of 'model.tpch_gold.dim_customer' to be skipped because of status 'error'.  Reason: Database Error in model dim_customer (models/marts/dim_customer.sql)
+  TrinoQueryError(type=INTERNAL_ERROR, name=PAGE_TRANSPORT_TIMEOUT, message="Encountered too many errors talking to a worker node. The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (http://172.18.0.11:8080/v1/task/20261202_004514_00041_wg7wu.1.0.0/results/0/6 - 18 failures, failure duration 63.36s, total failed request time 63.74s)", query_id=20261202_004514_00041_wg7wu)
+  compiled code at target/run/tpch_gold/models/marts/dim_customer.sql.
+[0m00:46:21.152473 [debug] [Thread-1 (]: Database Error in model dim_part (models/marts/dim_part.sql)
+  TrinoQueryError(type=INTERNAL_ERROR, name=PAGE_TRANSPORT_TIMEOUT, message="Encountered too many errors talking to a worker node. The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (http://172.18.0.11:8080/v1/task/20261202_004514_00042_wg7wu.1.0.0/results/0/6 - 18 failures, failure duration 63.36s, total failed request time 64.25s)", query_id=20261202_004514_00042_wg7wu)
+  compiled code at target/run/tpch_gold/models/marts/dim_part.sql
+[0m00:46:21.152919 [info ] [Thread-2 (]: 29 of 63 SKIP relation gold.dim_supplier ....................................... [[33mSKIP[0m]
+[0m00:46:21.153879 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '1f3693c6-62bd-4f76-a0a4-99aef6fc4205', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5e9c496450>]}
+[0m00:46:21.154368 [debug] [Thread-2 (]: Finished running node model.tpch_gold.dim_supplier
+[0m00:46:21.154990 [error] [Thread-1 (]: 28 of 63 ERROR creating sql incremental model gold.dim_part .................... [[31mERROR[0m in 66.24s]
+[0m00:46:21.155510 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_customer_act_balance.bb04729daa
+[0m00:46:21.155870 [debug] [Thread-5 (]: Marking all children of 'model.tpch_gold.dim_supplier' to be skipped because of status 'skipped'. 
+[0m00:46:21.156417 [debug] [Thread-1 (]: Finished running node model.tpch_gold.dim_part
+[0m00:46:21.156843 [info ] [Thread-2 (]: 30 of 63 SKIP test not_null_dim_customer_act_balance ........................... [[33mSKIP[0m]
+[0m00:46:21.157679 [debug] [Thread-1 (]: Began running node test.tpch_gold.not_null_dim_customer_address.b4ce77ab69
+[0m00:46:21.158229 [debug] [Thread-5 (]: Marking all children of 'model.tpch_gold.dim_part' to be skipped because of status 'error'.  Reason: Database Error in model dim_part (models/marts/dim_part.sql)
+  TrinoQueryError(type=INTERNAL_ERROR, name=PAGE_TRANSPORT_TIMEOUT, message="Encountered too many errors talking to a worker node. The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (http://172.18.0.11:8080/v1/task/20261202_004514_00042_wg7wu.1.0.0/results/0/6 - 18 failures, failure duration 63.36s, total failed request time 64.25s)", query_id=20261202_004514_00042_wg7wu)
+  compiled code at target/run/tpch_gold/models/marts/dim_part.sql.
+[0m00:46:21.158633 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_customer_act_balance.bb04729daa
+[0m00:46:21.159034 [info ] [Thread-1 (]: 31 of 63 SKIP test not_null_dim_customer_address ............................... [[33mSKIP[0m]
+[0m00:46:21.159939 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_customer_cust_fact_key.150e206229
+[0m00:46:21.160316 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_customer_act_balance.bb04729daa' to be skipped because of status 'skipped'. 
+[0m00:46:21.160718 [debug] [Thread-1 (]: Finished running node test.tpch_gold.not_null_dim_customer_address.b4ce77ab69
+[0m00:46:21.161132 [info ] [Thread-2 (]: 32 of 63 SKIP test not_null_dim_customer_cust_fact_key ......................... [[33mSKIP[0m]
+[0m00:46:21.161772 [debug] [Thread-1 (]: Began running node test.tpch_gold.not_null_dim_customer_cust_key.1cc47b6faa
+[0m00:46:21.162092 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_customer_address.b4ce77ab69' to be skipped because of status 'skipped'. 
+[0m00:46:21.162512 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_customer_cust_fact_key.150e206229
+[0m00:46:21.162905 [info ] [Thread-1 (]: 33 of 63 SKIP test not_null_dim_customer_cust_key .............................. [[33mSKIP[0m]
+[0m00:46:21.163496 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_customer_cust_name.1460f11f5f
+[0m00:46:21.163826 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_customer_cust_fact_key.150e206229' to be skipped because of status 'skipped'. 
+[0m00:46:21.164276 [debug] [Thread-1 (]: Finished running node test.tpch_gold.not_null_dim_customer_cust_key.1cc47b6faa
+[0m00:46:21.164745 [info ] [Thread-2 (]: 34 of 63 SKIP test not_null_dim_customer_cust_name ............................. [[33mSKIP[0m]
+[0m00:46:21.165401 [debug] [Thread-1 (]: Began running node test.tpch_gold.not_null_dim_customer_is_current.28941150fe
+[0m00:46:21.165790 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_customer_cust_key.1cc47b6faa' to be skipped because of status 'skipped'. 
+[0m00:46:21.166341 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_customer_cust_name.1460f11f5f
+[0m00:46:21.166717 [info ] [Thread-1 (]: 35 of 63 SKIP test not_null_dim_customer_is_current ............................ [[33mSKIP[0m]
+[0m00:46:21.167422 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_customer_mkt_segment.64a66e4b50
+[0m00:46:21.167826 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_customer_cust_name.1460f11f5f' to be skipped because of status 'skipped'. 
+[0m00:46:21.168307 [debug] [Thread-1 (]: Finished running node test.tpch_gold.not_null_dim_customer_is_current.28941150fe
+[0m00:46:21.168703 [info ] [Thread-2 (]: 36 of 63 SKIP test not_null_dim_customer_mkt_segment ........................... [[33mSKIP[0m]
+[0m00:46:21.169333 [debug] [Thread-1 (]: Began running node test.tpch_gold.not_null_dim_customer_nation_name.14458d7ad6
+[0m00:46:21.169684 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_customer_is_current.28941150fe' to be skipped because of status 'skipped'. 
+[0m00:46:21.170075 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_customer_mkt_segment.64a66e4b50
+[0m00:46:21.170518 [info ] [Thread-1 (]: 37 of 63 SKIP test not_null_dim_customer_nation_name ........................... [[33mSKIP[0m]
+[0m00:46:21.171096 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_customer_phone.fbb0b9592d
+[0m00:46:21.171463 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_customer_mkt_segment.64a66e4b50' to be skipped because of status 'skipped'. 
+[0m00:46:21.171860 [debug] [Thread-1 (]: Finished running node test.tpch_gold.not_null_dim_customer_nation_name.14458d7ad6
+[0m00:46:21.172260 [info ] [Thread-2 (]: 38 of 63 SKIP test not_null_dim_customer_phone ................................. [[33mSKIP[0m]
+[0m00:46:21.172851 [debug] [Thread-1 (]: Began running node test.tpch_gold.not_null_dim_customer_region_name.fc6aeed689
+[0m00:46:21.173172 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_customer_nation_name.14458d7ad6' to be skipped because of status 'skipped'. 
+[0m00:46:21.173583 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_customer_phone.fbb0b9592d
+[0m00:46:21.174020 [info ] [Thread-1 (]: 39 of 63 SKIP test not_null_dim_customer_region_name ........................... [[33mSKIP[0m]
+[0m00:46:21.174663 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_customer_valid_from.b17a172dc1
+[0m00:46:21.175040 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_customer_phone.fbb0b9592d' to be skipped because of status 'skipped'. 
+[0m00:46:21.175480 [debug] [Thread-1 (]: Finished running node test.tpch_gold.not_null_dim_customer_region_name.fc6aeed689
+[0m00:46:21.175879 [info ] [Thread-2 (]: 40 of 63 SKIP test not_null_dim_customer_valid_from ............................ [[33mSKIP[0m]
+[0m00:46:21.176508 [debug] [Thread-1 (]: Began running node test.tpch_gold.unique_dim_customer_cust_fact_key.bf6ef01ae8
+[0m00:46:21.176837 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_customer_region_name.fc6aeed689' to be skipped because of status 'skipped'. 
+[0m00:46:21.177229 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_customer_valid_from.b17a172dc1
+[0m00:46:21.177636 [info ] [Thread-1 (]: 41 of 63 SKIP test unique_dim_customer_cust_fact_key ........................... [[33mSKIP[0m]
+[0m00:46:21.178287 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_supplier_act_balance.6662df5849
+[0m00:46:21.178623 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_customer_valid_from.b17a172dc1' to be skipped because of status 'skipped'. 
+[0m00:46:21.178995 [debug] [Thread-1 (]: Finished running node test.tpch_gold.unique_dim_customer_cust_fact_key.bf6ef01ae8
+[0m00:46:21.179375 [info ] [Thread-2 (]: 42 of 63 SKIP test not_null_dim_supplier_act_balance ........................... [[33mSKIP[0m]
+[0m00:46:21.179991 [debug] [Thread-1 (]: Began running node test.tpch_gold.not_null_dim_supplier_is_current.1c7e1f0aba
+[0m00:46:21.180353 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.unique_dim_customer_cust_fact_key.bf6ef01ae8' to be skipped because of status 'skipped'. 
+[0m00:46:21.180755 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_supplier_act_balance.6662df5849
+[0m00:46:21.181239 [info ] [Thread-1 (]: 43 of 63 SKIP test not_null_dim_supplier_is_current ............................ [[33mSKIP[0m]
+[0m00:46:21.181867 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_supplier_nation_name.499bf6d9ad
+[0m00:46:21.182219 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_supplier_act_balance.6662df5849' to be skipped because of status 'skipped'. 
+[0m00:46:21.182616 [debug] [Thread-1 (]: Finished running node test.tpch_gold.not_null_dim_supplier_is_current.1c7e1f0aba
+[0m00:46:21.182995 [info ] [Thread-2 (]: 44 of 63 SKIP test not_null_dim_supplier_nation_name ........................... [[33mSKIP[0m]
+[0m00:46:21.183580 [debug] [Thread-1 (]: Began running node test.tpch_gold.not_null_dim_supplier_phone.5929e0b366
+[0m00:46:21.183908 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_supplier_is_current.1c7e1f0aba' to be skipped because of status 'skipped'. 
+[0m00:46:21.184296 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_supplier_nation_name.499bf6d9ad
+[0m00:46:21.184708 [info ] [Thread-1 (]: 45 of 63 SKIP test not_null_dim_supplier_phone ................................. [[33mSKIP[0m]
+[0m00:46:21.185299 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_supplier_region_name.4622a3f4da
+[0m00:46:21.185626 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_supplier_nation_name.499bf6d9ad' to be skipped because of status 'skipped'. 
+[0m00:46:21.185984 [debug] [Thread-1 (]: Finished running node test.tpch_gold.not_null_dim_supplier_phone.5929e0b366
+[0m00:46:21.186352 [info ] [Thread-2 (]: 46 of 63 SKIP test not_null_dim_supplier_region_name ........................... [[33mSKIP[0m]
+[0m00:46:21.186935 [debug] [Thread-1 (]: Began running node test.tpch_gold.not_null_dim_supplier_supp_fact_key.a9258bfe5d
+[0m00:46:21.187281 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_supplier_phone.5929e0b366' to be skipped because of status 'skipped'. 
+[0m00:46:21.187652 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_supplier_region_name.4622a3f4da
+[0m00:46:21.188057 [info ] [Thread-1 (]: 47 of 63 SKIP test not_null_dim_supplier_supp_fact_key ......................... [[33mSKIP[0m]
+[0m00:46:21.188645 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_supplier_supp_key.467488707a
+[0m00:46:21.188967 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_supplier_region_name.4622a3f4da' to be skipped because of status 'skipped'. 
+[0m00:46:21.189347 [debug] [Thread-1 (]: Finished running node test.tpch_gold.not_null_dim_supplier_supp_fact_key.a9258bfe5d
+[0m00:46:21.189708 [info ] [Thread-2 (]: 48 of 63 SKIP test not_null_dim_supplier_supp_key .............................. [[33mSKIP[0m]
+[0m00:46:21.190320 [debug] [Thread-1 (]: Began running node test.tpch_gold.not_null_dim_supplier_supp_name.766f6709ad
+[0m00:46:21.190644 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_supplier_supp_fact_key.a9258bfe5d' to be skipped because of status 'skipped'. 
+[0m00:46:21.191007 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_supplier_supp_key.467488707a
+[0m00:46:21.191421 [info ] [Thread-1 (]: 49 of 63 SKIP test not_null_dim_supplier_supp_name ............................. [[33mSKIP[0m]
+[0m00:46:21.191986 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_supplier_valid_from.1a14d28df7
+[0m00:46:21.192318 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_supplier_supp_key.467488707a' to be skipped because of status 'skipped'. 
+[0m00:46:21.192665 [debug] [Thread-1 (]: Finished running node test.tpch_gold.not_null_dim_supplier_supp_name.766f6709ad
+[0m00:46:21.193043 [info ] [Thread-2 (]: 50 of 63 SKIP test not_null_dim_supplier_valid_from ............................ [[33mSKIP[0m]
+[0m00:46:21.193639 [debug] [Thread-1 (]: Began running node test.tpch_gold.unique_dim_supplier_supp_fact_key.ddb06bbbe8
+[0m00:46:21.193965 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_supplier_supp_name.766f6709ad' to be skipped because of status 'skipped'. 
+[0m00:46:21.194352 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_supplier_valid_from.1a14d28df7
+[0m00:46:21.194779 [info ] [Thread-1 (]: 51 of 63 SKIP test unique_dim_supplier_supp_fact_key ........................... [[33mSKIP[0m]
+[0m00:46:21.195385 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_part_brand.39153c7edc
+[0m00:46:21.195723 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_supplier_valid_from.1a14d28df7' to be skipped because of status 'skipped'. 
+[0m00:46:21.196138 [debug] [Thread-1 (]: Finished running node test.tpch_gold.unique_dim_supplier_supp_fact_key.ddb06bbbe8
+[0m00:46:21.196551 [info ] [Thread-2 (]: 52 of 63 SKIP test not_null_dim_part_brand ..................................... [[33mSKIP[0m]
+[0m00:46:21.197142 [debug] [Thread-1 (]: Began running node test.tpch_gold.not_null_dim_part_container.09c408fbdd
+[0m00:46:21.197498 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.unique_dim_supplier_supp_fact_key.ddb06bbbe8' to be skipped because of status 'skipped'. 
+[0m00:46:21.197866 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_part_brand.39153c7edc
+[0m00:46:21.198301 [info ] [Thread-1 (]: 53 of 63 SKIP test not_null_dim_part_container ................................. [[33mSKIP[0m]
+[0m00:46:21.198851 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_part_is_current.35bb967586
+[0m00:46:21.199155 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_part_brand.39153c7edc' to be skipped because of status 'skipped'. 
+[0m00:46:21.199534 [debug] [Thread-1 (]: Finished running node test.tpch_gold.not_null_dim_part_container.09c408fbdd
+[0m00:46:21.199939 [info ] [Thread-2 (]: 54 of 63 SKIP test not_null_dim_part_is_current ................................ [[33mSKIP[0m]
+[0m00:46:21.200516 [debug] [Thread-1 (]: Began running node test.tpch_gold.not_null_dim_part_manufacturer.70eb0f8289
+[0m00:46:21.200845 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_part_container.09c408fbdd' to be skipped because of status 'skipped'. 
+[0m00:46:21.201293 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_part_is_current.35bb967586
+[0m00:46:21.201705 [info ] [Thread-1 (]: 55 of 63 SKIP test not_null_dim_part_manufacturer .............................. [[33mSKIP[0m]
+[0m00:46:21.202368 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_part_part_fact_key.1cd68eddb2
+[0m00:46:21.202692 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_part_is_current.35bb967586' to be skipped because of status 'skipped'. 
+[0m00:46:21.203079 [debug] [Thread-1 (]: Finished running node test.tpch_gold.not_null_dim_part_manufacturer.70eb0f8289
+[0m00:46:21.203494 [info ] [Thread-2 (]: 56 of 63 SKIP test not_null_dim_part_part_fact_key ............................. [[33mSKIP[0m]
+[0m00:46:21.204123 [debug] [Thread-1 (]: Began running node test.tpch_gold.not_null_dim_part_part_key.eca7d6f732
+[0m00:46:21.204543 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_part_manufacturer.70eb0f8289' to be skipped because of status 'skipped'. 
+[0m00:46:21.204972 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_part_part_fact_key.1cd68eddb2
+[0m00:46:21.205501 [info ] [Thread-1 (]: 57 of 63 SKIP test not_null_dim_part_part_key .................................. [[33mSKIP[0m]
+[0m00:46:21.206134 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_part_part_name.305561f413
+[0m00:46:21.206526 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_part_part_fact_key.1cd68eddb2' to be skipped because of status 'skipped'. 
+[0m00:46:21.206918 [debug] [Thread-1 (]: Finished running node test.tpch_gold.not_null_dim_part_part_key.eca7d6f732
+[0m00:46:21.207368 [info ] [Thread-2 (]: 58 of 63 SKIP test not_null_dim_part_part_name ................................. [[33mSKIP[0m]
+[0m00:46:21.208040 [debug] [Thread-1 (]: Began running node test.tpch_gold.not_null_dim_part_retail_price.2c8094b51c
+[0m00:46:21.208451 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_part_part_key.eca7d6f732' to be skipped because of status 'skipped'. 
+[0m00:46:21.208820 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_part_part_name.305561f413
+[0m00:46:21.209272 [info ] [Thread-1 (]: 59 of 63 SKIP test not_null_dim_part_retail_price .............................. [[33mSKIP[0m]
+[0m00:46:21.209896 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_part_size.58d2900790
+[0m00:46:21.210242 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_part_part_name.305561f413' to be skipped because of status 'skipped'. 
+[0m00:46:21.210601 [debug] [Thread-1 (]: Finished running node test.tpch_gold.not_null_dim_part_retail_price.2c8094b51c
+[0m00:46:21.210984 [info ] [Thread-2 (]: 60 of 63 SKIP test not_null_dim_part_size ...................................... [[33mSKIP[0m]
+[0m00:46:21.211602 [debug] [Thread-1 (]: Began running node test.tpch_gold.not_null_dim_part_type.cc04e70a98
+[0m00:46:21.211932 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_part_retail_price.2c8094b51c' to be skipped because of status 'skipped'. 
+[0m00:46:21.212360 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_part_size.58d2900790
+[0m00:46:21.212730 [info ] [Thread-1 (]: 61 of 63 SKIP test not_null_dim_part_type ...................................... [[33mSKIP[0m]
+[0m00:46:21.213334 [debug] [Thread-2 (]: Began running node test.tpch_gold.not_null_dim_part_valid_from.78b4707850
+[0m00:46:21.213648 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_part_size.58d2900790' to be skipped because of status 'skipped'. 
+[0m00:46:21.214023 [debug] [Thread-1 (]: Finished running node test.tpch_gold.not_null_dim_part_type.cc04e70a98
+[0m00:46:21.214441 [info ] [Thread-2 (]: 62 of 63 SKIP test not_null_dim_part_valid_from ................................ [[33mSKIP[0m]
+[0m00:46:21.215093 [debug] [Thread-1 (]: Began running node test.tpch_gold.unique_dim_part_part_fact_key.fd9abec147
+[0m00:46:21.215453 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_part_type.cc04e70a98' to be skipped because of status 'skipped'. 
+[0m00:46:21.215827 [debug] [Thread-2 (]: Finished running node test.tpch_gold.not_null_dim_part_valid_from.78b4707850
+[0m00:46:21.216269 [info ] [Thread-1 (]: 63 of 63 SKIP test unique_dim_part_part_fact_key ............................... [[33mSKIP[0m]
+[0m00:46:21.216875 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.not_null_dim_part_valid_from.78b4707850' to be skipped because of status 'skipped'. 
+[0m00:46:21.217291 [debug] [Thread-1 (]: Finished running node test.tpch_gold.unique_dim_part_part_fact_key.fd9abec147
+[0m00:46:21.217722 [debug] [Thread-5 (]: Marking all children of 'test.tpch_gold.unique_dim_part_part_fact_key.fd9abec147' to be skipped because of status 'skipped'. 
+[0m00:46:21.219158 [debug] [MainThread]: On master: COMMIT
+[0m00:46:21.219631 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m00:46:21.219920 [debug] [MainThread]: Connection 'model.tpch_gold.dim_part' was properly closed.
+[0m00:46:21.220173 [debug] [MainThread]: Connection 'model.tpch_gold.dim_customer' was properly closed.
+[0m00:46:21.220584 [info ] [MainThread]: 
+[0m00:46:21.220922 [info ] [MainThread]: Finished running 4 incremental models, 3 snapshots, 1 table model, 55 data tests in 0 hours 2 minutes and 21.41 seconds (141.41s).
+[0m00:46:21.225693 [debug] [MainThread]: Command end result
+[0m00:46:21.279053 [debug] [MainThread]: Wrote artifact WritableManifest to /workspace/serving/tpch_gold/target/manifest.json
+[0m00:46:21.282087 [debug] [MainThread]: Wrote artifact SemanticManifest to /workspace/serving/tpch_gold/target/semantic_manifest.json
+[0m00:46:21.285023 [debug] [MainThread]: Wrote artifact OsiDocument to /workspace/serving/tpch_gold/target/osi_document.json
+[0m00:46:21.292629 [debug] [MainThread]: Wrote artifact RunExecutionResult to /workspace/serving/tpch_gold/target/run_results.json
+[0m00:46:21.292982 [info ] [MainThread]: 
+[0m00:46:21.293386 [info ] [MainThread]: [31mCompleted with 4 errors, 0 partial successes, and 0 warnings:[0m
+[0m00:46:21.293693 [info ] [MainThread]: 
+[0m00:46:21.294072 [error] [MainThread]: [[31mERROR[0m]: in snapshot snap_supplier (snapshots/snap_supplier.sql)
+[0m00:46:21.294461 [error] [MainThread]:   Database Error in snapshot snap_supplier (snapshots/snap_supplier.sql)
+  TrinoQueryError(type=INTERNAL_ERROR, name=PAGE_TRANSPORT_TIMEOUT, message="Encountered too many errors talking to a worker node. The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (http://172.18.0.3:8080/v1/task/20261202_004407_00019_wg7wu.1.0.0/results/0/0 - 23 failures, failure duration 63.54s, total failed request time 63.85s)", query_id=20261202_004407_00019_wg7wu)
+  compiled code at target/run/tpch_gold/snapshots/snap_supplier.sql/snap_supplier.sql
+[0m00:46:21.294753 [info ] [MainThread]: 
+[0m00:46:21.295096 [info ] [MainThread]:   compiled code at target/compiled/tpch_gold/snapshots/snap_supplier.sql/snap_supplier.sql
+[0m00:46:21.295406 [info ] [MainThread]: 
+[0m00:46:21.295756 [error] [MainThread]: [[31mERROR[0m]: in test not_null_dim_date_day_of_week (models/marts/_models.yml)
+[0m00:46:21.296098 [error] [MainThread]:   Database Error in test not_null_dim_date_day_of_week (models/marts/_models.yml)
+  TrinoQueryError(type=INTERNAL_ERROR, name=PAGE_TRANSPORT_TIMEOUT, message="Encountered too many errors talking to a worker node. The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (http://172.18.0.3:8080/v1/task/20261202_004408_00023_wg7wu.0.0.0/results/0/0 - 23 failures, failure duration 61.56s, total failed request time 66.34s)", query_id=20261202_004408_00023_wg7wu)
+  compiled code at target/run/tpch_gold/models/marts/_models.yml/not_null_dim_date_day_of_week.sql
+[0m00:46:21.296389 [info ] [MainThread]: 
+[0m00:46:21.296713 [info ] [MainThread]:   compiled code at target/compiled/tpch_gold/models/marts/_models.yml/not_null_dim_date_day_of_week.sql
+[0m00:46:21.296995 [info ] [MainThread]: 
+[0m00:46:21.297362 [error] [MainThread]: [[31mERROR[0m]: in model dim_customer (models/marts/dim_customer.sql)
+[0m00:46:21.297704 [error] [MainThread]:   Database Error in model dim_customer (models/marts/dim_customer.sql)
+  TrinoQueryError(type=INTERNAL_ERROR, name=PAGE_TRANSPORT_TIMEOUT, message="Encountered too many errors talking to a worker node. The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (http://172.18.0.11:8080/v1/task/20261202_004514_00041_wg7wu.1.0.0/results/0/6 - 18 failures, failure duration 63.36s, total failed request time 63.74s)", query_id=20261202_004514_00041_wg7wu)
+  compiled code at target/run/tpch_gold/models/marts/dim_customer.sql
+[0m00:46:21.297987 [info ] [MainThread]: 
+[0m00:46:21.298326 [info ] [MainThread]:   compiled code at target/compiled/tpch_gold/models/marts/dim_customer.sql
+[0m00:46:21.298585 [info ] [MainThread]: 
+[0m00:46:21.298917 [error] [MainThread]: [[31mERROR[0m]: in model dim_part (models/marts/dim_part.sql)
+[0m00:46:21.299278 [error] [MainThread]:   Database Error in model dim_part (models/marts/dim_part.sql)
+  TrinoQueryError(type=INTERNAL_ERROR, name=PAGE_TRANSPORT_TIMEOUT, message="Encountered too many errors talking to a worker node. The node may have crashed or be under too much load. This is probably a transient issue, so please retry your query in a few minutes. (http://172.18.0.11:8080/v1/task/20261202_004514_00042_wg7wu.1.0.0/results/0/6 - 18 failures, failure duration 63.36s, total failed request time 64.25s)", query_id=20261202_004514_00042_wg7wu)
+  compiled code at target/run/tpch_gold/models/marts/dim_part.sql
+[0m00:46:21.299580 [info ] [MainThread]: 
+[0m00:46:21.299948 [info ] [MainThread]:   compiled code at target/compiled/tpch_gold/models/marts/dim_part.sql
+[0m00:46:21.300265 [info ] [MainThread]: 
+[0m00:46:21.300563 [info ] [MainThread]: Done. PASS=24 WARN=0 ERROR=4 SKIP=35 NO-OP=0 REUSED=0 TOTAL=63
+[0m00:46:21.301495 [debug] [MainThread]: Resource report: {"command_name": "build", "command_success": false, "command_wall_clock_time": 144.71509, "process_in_blocks": "72", "process_kernel_time": 0.277162, "process_mem_max_rss": "148872", "process_out_blocks": "6088", "process_user_time": 6.266553}
+[0m00:46:21.301982 [debug] [MainThread]: Command `dbt build` failed at 00:46:21.301878 after 144.72 seconds
+[0m00:46:21.302359 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5e9ee48080>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5e9e7a05f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7e5e9deab890>]}
+[0m00:46:21.302709 [debug] [MainThread]: Flushing usage events
+[0m00:46:22.649409 [debug] [MainThread]: An error was encountered while trying to flush usage events

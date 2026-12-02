@@ -1,0 +1,38 @@
+{
+  "batch_date": "1995-01-01",
+  "status": "EXAMPLE_NOT_READY",
+  "tables": {
+    "region": {
+      "snapshot_id": 1,
+      "row_count": 1
+    },
+    "nation": {
+      "snapshot_id": 2,
+      "row_count": 1
+    },
+    "customer": {
+      "snapshot_id": 3,
+      "row_count": 1
+    },
+    "supplier": {
+      "snapshot_id": 4,
+      "row_count": 1
+    },
+    "part": {
+      "snapshot_id": 5,
+      "row_count": 1
+    },
+    "partsupp": {
+      "snapshot_id": 6,
+      "row_count": 1
+    },
+    "orders": {
+      "snapshot_id": 7,
+      "row_count": 0
+    },
+    "lineitem": {
+      "snapshot_id": 8,
+      "row_count": 0
+    }
+  }
+}

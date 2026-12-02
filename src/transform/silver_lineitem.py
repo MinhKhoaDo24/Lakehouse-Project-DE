@@ -57,7 +57,7 @@ def check_schema(
 
     Args:
         df: Spark DataFrame to validate.
-        expected: Contract as {column_name: spark_type}, e.g. {"o_orderkey": "decimal(38,0)"}.
+        expected: Contract as {column_name: spark_type}, e.g. {"o_orderkey": "double"}.
         step: Name of the check, used in log and error messages.
 
     Returns:
@@ -174,14 +174,14 @@ def overwrite_partition(
 
 
 BRONZE_LINEITEM_SCHEMA = {
-    "l_orderkey": "decimal(38,0)",
-    "l_partkey": "decimal(38,0)",
-    "l_suppkey": "decimal(38,0)",
-    "l_linenumber": "decimal(38,0)",
-    "l_quantity": "decimal(15,2)",
-    "l_extendedprice": "decimal(15,2)",
-    "l_discount": "decimal(15,2)",
-    "l_tax": "decimal(15,2)",
+    "l_orderkey": "bigint",
+    "l_partkey": "bigint",
+    "l_suppkey": "bigint",
+    "l_linenumber": "bigint",
+    "l_quantity": "double",
+    "l_extendedprice": "double",
+    "l_discount": "double",
+    "l_tax": "double",
     "l_returnflag": "string",
     "l_linestatus": "string",
     "l_shipdate": "date",
@@ -189,20 +189,19 @@ BRONZE_LINEITEM_SCHEMA = {
     "l_receiptdate": "date",
     "l_shipinstruct": "string",
     "l_shipmode": "string",
-    "l_comment": "string",
     "order_date": "date",
 }
 
 
 SILVER_LINEITEM_SCHEMA = {
-    "l_orderkey": "decimal(38,0)",
-    "l_partkey": "decimal(38,0)",
-    "l_suppkey": "decimal(38,0)",
-    "l_linenumber": "decimal(38,0)",
-    "l_quantity": "decimal(15,2)",
-    "l_extendedprice": "decimal(15,2)",
-    "l_discount": "decimal(15,2)",
-    "l_tax": "decimal(15,2)",
+    "l_orderkey": "bigint",
+    "l_partkey": "bigint",
+    "l_suppkey": "bigint",
+    "l_linenumber": "bigint",
+    "l_quantity": "double",
+    "l_extendedprice": "double",
+    "l_discount": "double",
+    "l_tax": "double",
     "l_returnflag": "string",
     "l_linestatus": "string",
     "l_shipdate": "date",

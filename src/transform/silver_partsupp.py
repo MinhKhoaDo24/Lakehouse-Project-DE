@@ -179,20 +179,20 @@ def overwrite_partition(
 
 
 BRONZE_PARTSUPP_SCHEMA = {
-    "ps_partkey": "decimal(38,0)",
-    "ps_suppkey": "decimal(38,0)",
-    "ps_availqty": "decimal(38,0)",
-    "ps_supplycost": "decimal(15,2)",
-    "ps_comment": "string",
+    "ps_partkey": "bigint",
+    "ps_suppkey": "bigint",
+    "ps_availqty": "bigint",
+    "ps_supplycost": "double",
+    #"ps_comment": "string",
     "ingest_date": "date",
 }
 
 
 SILVER_PARTSUPP_SCHEMA = {
-    "ps_partkey": "decimal(38,0)",
-    "ps_suppkey": "decimal(38,0)",
-    "ps_availqty": "decimal(38,0)",
-    "ps_supplycost": "decimal(15,2)",
+    "ps_partkey": "bigint",
+    "ps_suppkey": "bigint",
+    "ps_availqty": "bigint",
+    "ps_supplycost": "double",
     "ingest_date": "date",
 }
 
@@ -250,7 +250,7 @@ def transform_partsupp(
     # 7. Domain validation
     run_gx(silver_partsupp, [
         gxe.ExpectColumnValuesToBeBetween(column="ps_availqty", min_value=0),     # >= 0
-        gxe.ExpectColumnValuesToBeBetween(column="ps_supplycost", min_value=0),   # >= 0
+        gxe.ExpectColumnValuesToBeBetween(column="ps_supplycost", min_value=0, strict_min=True),   # > 0
     ], "partsupp - domain")
 
     # 8. Referential integrity

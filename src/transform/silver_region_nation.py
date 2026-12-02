@@ -190,30 +190,30 @@ def overwrite_full(
 
 
 BRONZE_REGION_SCHEMA = {
-    "r_regionkey": "decimal(38,0)",
+    "r_regionkey": "bigint",
     "r_name": "string",
-    "r_comment": "string",
+    #"r_comment": "string",
 }
 
 
 SILVER_REGION_SCHEMA = {
-    "r_regionkey": "decimal(38,0)",
+    "r_regionkey": "bigint",
     "r_name": "string",
 }
 
 
 BRONZE_NATION_SCHEMA = {
-    "n_nationkey": "decimal(38,0)",
+    "n_nationkey": "bigint",
     "n_name": "string",
-    "n_regionkey": "decimal(38,0)",
-    "n_comment": "string",
+    "n_regionkey": "bigint",
+    #"n_comment": "string",
 }
 
 
 SILVER_NATION_SCHEMA = {
-    "n_nationkey": "decimal(38,0)",
+    "n_nationkey": "bigint",
     "n_name": "string",
-    "n_regionkey": "decimal(38,0)",
+    "n_regionkey": "bigint",
 }
 
 

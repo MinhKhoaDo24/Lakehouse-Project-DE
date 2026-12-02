@@ -1,0 +1,16 @@
+tpch_gold:
+  target: local
+
+  outputs:
+    local:
+      type: trino
+      method: none
+      host: trino-coordinator
+      port: 8080
+      user: dbt
+      database: iceberg
+      schema: gold
+      http_scheme: http
+      threads: 1
+      timezone: UTC
+      retries: 1

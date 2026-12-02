@@ -1,0 +1,106 @@
+version: 2
+
+models:
+  - name: int_lineitem_enriched
+    columns:
+      - name: line_item_key
+        data_tests:
+          - not_null:
+              config: {tags: [fact_pre_gate]}
+          - unique:
+              config: {tags: [fact_pre_gate]}
+
+      - name: order_fact_key
+        data_tests:
+          - not_null:
+              config: {tags: [fact_pre_gate]}
+
+      - name: line_number
+        data_tests:
+          - not_null:
+              config: {tags: [fact_pre_gate]}
+
+      - name: cust_fact_key
+        data_tests:
+          - not_null:
+              config: {tags: [fact_pre_gate]}
+
+      - name: supp_fact_key
+        data_tests:
+          - not_null:
+              config: {tags: [fact_pre_gate]}
+
+      - name: part_fact_key
+        data_tests:
+          - not_null:
+              config: {tags: [fact_pre_gate]}
+
+      - name: order_date_key
+        data_tests:
+          - not_null:
+              config: {tags: [fact_pre_gate]}
+
+      - name: ship_date_key
+        data_tests:
+          - not_null:
+              config: {tags: [fact_pre_gate]}
+
+      - name: commit_date_key
+        data_tests:
+          - not_null:
+              config: {tags: [fact_pre_gate]}
+
+      - name: receipt_date_key
+        data_tests:
+          - not_null:
+              config: {tags: [fact_pre_gate]}
+
+      - name: quantity
+        data_tests:
+          - not_null:
+              config: {tags: [fact_pre_gate]}
+
+      - name: discount_rate
+        data_tests:
+          - not_null:
+              config: {tags: [fact_pre_gate]}
+
+      - name: tax_rate
+        data_tests:
+          - not_null:
+              config: {tags: [fact_pre_gate]}
+
+      - name: unit_supply_cost
+        data_tests:
+          - not_null:
+              config: {tags: [fact_pre_gate]}
+
+      - name: gross_revenue_amt
+        data_tests:
+          - not_null:
+              config: {tags: [fact_pre_gate]}
+
+      - name: discount_amt
+        data_tests:
+          - not_null:
+              config: {tags: [fact_pre_gate]}
+
+      - name: net_revenue_amt
+        data_tests:
+          - not_null:
+              config: {tags: [fact_pre_gate]}
+
+      - name: cogs_amt
+        data_tests:
+          - not_null:
+              config: {tags: [fact_pre_gate]}
+
+      - name: gross_profit_amt
+        data_tests:
+          - not_null:
+              config: {tags: [fact_pre_gate]}
+
+      - name: order_date
+        data_tests:
+          - not_null:
+              config: {tags: [fact_pre_gate]}
