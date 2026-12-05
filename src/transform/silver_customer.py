@@ -10,6 +10,13 @@ CATALOG = "lakehouse"
 BRONZE = f"{CATALOG}.bronze"
 SILVER = f"{CATALOG}.silver"
 
+SCHEMA_TYPE_SQL = {
+    "LongType": "bigint",
+    "StringType": "string",
+    "DoubleType": "double",
+    "DateType": "date",
+}
+
 
 def run_gx(
         df: DataFrame,
@@ -76,11 +83,14 @@ def check_schema(
         f.name: f.dataType.simpleString()
         for f in df.schema.fields}
 
+    expected_types = {
+        column: SCHEMA_TYPE_SQL[spark_type]
+        for column, spark_type in expected.items()}
     wrong = {c: {
-        "expected": t,
+        "expected": expected_types[c],
         "actual": actual[c]}
-        for c, t in expected.items()
-        if actual[c] != t}
+        for c in expected_types
+        if actual[c] != expected_types[c]}
     if wrong:
         raise ValueError(f"[{step}] wrong data types: {wrong}")
     print(f"[{step}] data types OK")
@@ -166,7 +176,7 @@ def create_silver_table(
     """
     spark.sql(f"CREATE NAMESPACE IF NOT EXISTS {SILVER}")
     cols = ",\n  ".join(
-        f"{c} {t} NOT NULL"
+        f"{c} {SCHEMA_TYPE_SQL[t]} NOT NULL"
         for c, t in schema.items())
     part = f"PARTITIONED BY (days({partition_col}))" if partition_col else ""
     spark.sql(f"CREATE TABLE IF NOT EXISTS {table} (\n  {cols}\n) USING iceberg {part}")
@@ -196,14 +206,14 @@ def overwrite_partition(
 
 
 BRONZE_CUSTOMER_SCHEMA = {
-    "c_custkey": "bigint",
-    "c_name": "string",
-    "c_address": "string",
-    "c_nationkey": "bigint",
-    "c_phone": "string",
-    "c_acctbal": "double",
-    "c_mktsegment": "string",
-    "ingest_date": "date",
+    "c_custkey": "LongType",
+    "c_name": "StringType",
+    "c_address": "StringType",
+    "c_nationkey": "LongType",
+    "c_phone": "StringType",
+    "c_acctbal": "DoubleType",
+    "c_mktsegment": "StringType",
+    "ingest_date": "DateType",
 }
 
 

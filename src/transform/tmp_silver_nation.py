@@ -1,0 +1,271 @@
+import logging
+from typing import List, Dict
+from great_expectations import expectations as ex
+import great_expectations as gx
+from pyspark.sql import SparkSession, DataFrame
+
+spark = (
+    SparkSession.builder
+    .appName("bronze-to-silver")
+    .master("spark://spark-master:7077")
+    .config("spark.executor.cores", "1")
+    .config("spark.executor.memory", "1g")
+    .config("spark.cores.max", "3")
+    .config("spark.driver.cores", "1")
+    .config("spark.driver.memory", "512m")
+    .getOrCreate()
+)
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S"
+)
+logger = logging.getLogger("nation_pipeline")
+
+bronze_nation_schema = {
+    "n_nationkey": "LongType",
+    "n_name": "StringType",
+    "n_regionkey": "LongType",
+}
+
+silver_nation_schema = {
+    "n_nationkey": "LongType",
+    "n_name": "StringType",
+    "n_regionkey": "LongType",
+}
+
+process_date = "1995-01-01"
+
+def validate(
+    dataframe: DataFrame,
+    expectations: List[ex.Expectation],
+    source_table: str,
+    raise_on_failure: bool = True) -> Dict:
+
+    logger.info("Starting Great Expectations validation")
+
+    context = gx.get_context(mode="ephemeral")
+
+    datasource = context.data_sources.add_spark("bronze")
+    data_asset = datasource.add_dataframe_asset(f"bronze.{source_table}")
+    batch_definition = data_asset.add_batch_definition_whole_dataframe(
+        f"bronze_{source_table}_batch_definition"
+    )
+
+    batch = batch_definition.get_batch(
+        batch_parameters={"dataframe": dataframe}
+    )
+
+    suite = gx.ExpectationSuite(
+        name=f"{source_table}_suite",
+        expectations=expectations
+    )
+
+    validator = context.get_validator(
+        batch=batch,
+        expectation_suite=suite
+    )
+
+    result = validator.validate()
+    result_dict = result.to_json_dict()
+
+    statistics = result_dict["statistics"]
+
+    logger.info(
+        "Validation completed | Success: %s | Evaluated: %s | Successful: %s | Failed: %s",
+        result_dict["success"],
+        statistics["evaluated_expectations"],
+        statistics["successful_expectations"],
+        statistics["unsuccessful_expectations"]
+    )
+
+    if not result_dict["success"]:
+        for expectation_result in result_dict["results"]:
+            if not expectation_result["success"]:
+                config = expectation_result["expectation_config"]
+                validation = expectation_result["result"]
+
+                logger.error(
+                    "Expectation failed | Type: %s | Column: %s | Result: %s",
+                    config["type"],
+                    config["kwargs"].get("column", "N/A"),
+                    validation
+                )
+
+        if raise_on_failure:
+            raise ValueError(
+                f"{source_table} data validation failed for {process_date}"
+            )
+    else:
+        logger.info("All data quality expectations passed")
+
+    return result_dict
+
+def combine_results(*results: Dict) -> Dict:
+    combined_result = {
+        "success": all(result["success"] for result in results),
+        "statistics": {
+            "evaluated_expectations": sum(
+                result["statistics"]["evaluated_expectations"]
+                for result in results
+            ),
+            "successful_expectations": sum(
+                result["statistics"]["successful_expectations"]
+                for result in results
+            ),
+            "unsuccessful_expectations": sum(
+                result["statistics"]["unsuccessful_expectations"]
+                for result in results
+            )
+        },
+        "results": [
+            item
+            for result in results
+            for item in result["results"]
+        ]
+    }
+
+    return combined_result
+
+logger.info("Starting Bronze to Silver pipeline | Process date: %s", process_date)
+
+logger.info("Reading Bronze supplier data")
+
+bronze_nation_df = spark.sql(
+    """
+    SELECT
+        n_nationkey,
+        TRIM(n_name) AS n_name,
+        n_regionkey
+    FROM lakehouse.bronze.nation;
+    """
+)
+
+bronze_nation_df.createOrReplaceTempView(
+    "bronze_nation"
+)
+
+silver_region_df = spark.sql(
+    """
+    SELECT
+        r_regionkey
+    FROM lakehouse.silver.region;
+    """
+)
+
+silver_region_df.createOrReplaceTempView(
+    "silver_region"
+)
+
+invalid_foreign_keys_df = (
+    spark.sql(
+        """
+        SELECT n.n_regionkey
+        FROM bronze_nation n
+        LEFT ANTI JOIN silver_region r
+        ON n.n_regionkey = r.r_regionkey
+        """
+    )
+)
+
+logger.info("Bronze nation data loaded")
+
+logger.info("Running data quality validation")
+
+null_value_expectations = [
+    ex.ExpectColumnValuesToNotBeNull(column=col)
+    for col, _ in silver_nation_schema.items()
+]
+
+data_type_expectations = [
+    ex.ExpectColumnValuesToBeOfType(
+        column=column,
+        type_=datatype
+    )
+    for column, datatype in silver_nation_schema.items()
+]
+
+unique_key_expectations = [
+    ex.ExpectColumnValuesToBeUnique(column="n_nationkey")
+]
+
+foreign_key_expectations = [
+    ex.ExpectTableRowCountToEqual(value=0)
+]
+
+expectations_list = (
+    null_value_expectations
+    + data_type_expectations
+    + unique_key_expectations
+)
+
+result1 = validate(
+    dataframe=bronze_nation_df,
+    expectations=expectations_list,
+    source_table="nation",
+    raise_on_failure=False
+)
+
+result2 = validate(
+    dataframe=invalid_foreign_keys_df,
+    expectations=foreign_key_expectations,
+    source_table="nation",
+    raise_on_failure=False
+)
+
+combined_result = combine_results(result1, result2)
+
+combined_result = combine_results(
+    result1,
+    result2
+)
+
+statistics = combined_result["statistics"]
+
+logger.info(
+    "Final validation | Success: %s | Evaluated: %s | Successful: %s | Failed: %s",
+    combined_result["success"],
+    statistics["evaluated_expectations"],
+    statistics["successful_expectations"],
+    statistics["unsuccessful_expectations"]
+)
+
+if not combined_result["success"]:
+    raise ValueError(
+        f"Supplier data validation failed for {process_date}"
+    )
+
+logger.info("Creating Silver namespace and table if not exists")
+
+spark.sql(
+    """
+    CREATE NAMESPACE IF NOT EXISTS lakehouse.silver
+    """
+)
+
+spark.sql(
+    """
+    CREATE TABLE IF NOT EXISTS lakehouse.silver.nation(
+        n_nationkey LONG,
+        n_name STRING,
+        n_regionkey LONG
+    )
+    USING iceberg;
+    """
+)
+
+spark.sql(
+    """
+    INSERT OVERWRITE lakehouse.silver.nation
+    SELECT
+        n_nationkey,
+        n_name,
+        n_regionkey
+    FROM bronze_nation;
+    """
+)
+
+logger.info(
+    "Bronze to Silver pipeline completed successfully | Process date: %s",
+    process_date
+)

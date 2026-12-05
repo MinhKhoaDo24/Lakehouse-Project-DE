@@ -11,6 +11,6 @@ tpch_gold:
       database: iceberg
       schema: gold
       http_scheme: http
-      threads: 1
+      threads: 5
       timezone: UTC
       retries: 1

@@ -43,13 +43,12 @@ bronze_supplier_table_schema = Schema(
     NestedField(4, "s_nationkey", LongType(), False),
     NestedField(5, "s_phone", StringType(), False),
     NestedField(6, "s_acctbal", DoubleType(), False),
-    NestedField(7, "s_comment", StringType(), False),
-    NestedField(8, "ingest_date", DateType(), False),
+    NestedField(7, "ingest_date", DateType(), False),
 )
 
 supplier_partition_spec = PartitionSpec(
     PartitionField(
-        source_id=8,
+        source_id=7,
         field_id=1000,
         transform=IdentityTransform(),
         name="ingest_date"
@@ -116,8 +115,7 @@ for obj in part_table_objects:
                     "s_address",
                     "s_nationkey",
                     "s_phone",
-                    "s_acctbal",
-                    "s_comment"
+                    "s_acctbal"
                 ]
             )
         )

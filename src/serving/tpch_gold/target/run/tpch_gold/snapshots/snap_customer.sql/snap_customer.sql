@@ -1,72 +1,20 @@
 
-      
-  
-    
+      merge into "iceberg"."gold_history"."snap_customer" as DBT_INTERNAL_DEST
+    using "iceberg"."gold_history"."snap_customer__dbt_tmp" as DBT_INTERNAL_SOURCE
+    on DBT_INTERNAL_SOURCE.dbt_scd_id = DBT_INTERNAL_DEST.dbt_scd_id
 
-    create table "iceberg"."gold_history"."snap_customer"
-      
-      WITH (format = 'PARQUET',
-  format_version = 2,
-  compression_codec = 'ZSTD')
-    as (
-      
-    
+    when matched
+     
+       and DBT_INTERNAL_DEST.dbt_valid_to is null
+     
+     and DBT_INTERNAL_SOURCE.dbt_change_type in ('update', 'delete')
+        then update
+        set dbt_valid_to = DBT_INTERNAL_SOURCE.dbt_valid_to
 
-    select *,
-        lower(to_hex(md5(to_utf8(concat(coalesce(cast(cust_key as varchar), ''), '|',coalesce(cast(batch_updated_at as varchar), '')))))) as dbt_scd_id,
-        batch_updated_at as dbt_updated_at,
-        batch_updated_at as dbt_valid_from,
-        
-  
-  coalesce(nullif(batch_updated_at, batch_updated_at), null)
-  as dbt_valid_to
-from (
-        
-
-with __dbt__cte__stg_customer as (
-with source_batch as (
-    select
-        c_custkey as cust_key,
-        c_name as cust_name,
-        c_address as address,
-        c_nationkey as nation_key,
-        c_phone as phone,
-        c_acctbal as act_balance,
-        c_mktsegment as mkt_segment,
-        ingest_date
-    from "iceberg"."silver"."customer"
-    where ingest_date = date '1995-01-01'
-)
-select * from source_batch
-),  __dbt__cte__stg_nation as (
-with source_batch as (
-    select
-        n_nationkey as nation_key,
-        n_name as nation_name,
-        n_regionkey as region_key
-    from "iceberg"."silver"."nation"
-)
-select * from source_batch
-),  __dbt__cte__stg_region as (
-with source_batch as (
-    select
-        r_regionkey as region_key,
-        r_name as region_name
-    from "iceberg"."silver"."region"
-)
-select * from source_batch
-) select
-    e.cust_key,
-    e.cust_name, e.address, e.phone, e.act_balance, e.mkt_segment, n.nation_name, r.region_name,
-    cast(e.ingest_date as timestamp(6)) as batch_updated_at
-from __dbt__cte__stg_customer e
-left join __dbt__cte__stg_nation n on e.nation_key = n.nation_key
-left join __dbt__cte__stg_region r on n.region_key = r.region_key
-    ) sbq
+    when not matched
+     and DBT_INTERNAL_SOURCE.dbt_change_type = 'insert'
+        then insert ("cust_key", "cust_name", "address", "phone", "act_balance", "mkt_segment", "nation_name", "region_name", "batch_updated_at", "dbt_updated_at", "dbt_valid_from", "dbt_valid_to", "dbt_scd_id")
+        values (DBT_INTERNAL_SOURCE."cust_key", DBT_INTERNAL_SOURCE."cust_name", DBT_INTERNAL_SOURCE."address", DBT_INTERNAL_SOURCE."phone", DBT_INTERNAL_SOURCE."act_balance", DBT_INTERNAL_SOURCE."mkt_segment", DBT_INTERNAL_SOURCE."nation_name", DBT_INTERNAL_SOURCE."region_name", DBT_INTERNAL_SOURCE."batch_updated_at", DBT_INTERNAL_SOURCE."dbt_updated_at", DBT_INTERNAL_SOURCE."dbt_valid_from", DBT_INTERNAL_SOURCE."dbt_valid_to", DBT_INTERNAL_SOURCE."dbt_scd_id")
 
 
-
-    );
-
-  
   

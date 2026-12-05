@@ -1,0 +1,11 @@
+
+    
+    
+
+
+
+select supp_fact_key
+from "iceberg"."gold"."fact_lineitem"
+where supp_fact_key is null
+
+

@@ -201,7 +201,6 @@ BRONZE_SUPPLIER_SCHEMA = {
     "s_nationkey": "bigint",
     "s_phone": "string",
     "s_acctbal": "double",
-    "s_comment": "string",
     "ingest_date": "date",
 }
 

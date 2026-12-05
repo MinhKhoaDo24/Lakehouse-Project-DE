@@ -1,52 +1,57 @@
 {
-    "path_count": 158,
-    "parsed_path_count": 158,
+    "path_count": 164,
+    "parsed_path_count": 164,
     "static_analysis_path_count": 15,
     "static_analysis_parsed_path_count": 4,
     "is_partial_parse_enabled": true,
     "is_static_analysis_enabled": true,
-    "read_files_elapsed": 0.02426732302410528,
-    "load_macros_elapsed": 0.7584230749635026,
-    "parse_project_elapsed": 1.5511892170179635,
-    "patch_sources_elapsed": 0.031275257002562284,
-    "process_manifest_elapsed": 0.04316001897677779,
-    "load_all_elapsed": 2.4842972779879346,
+    "read_files_elapsed": 0.032193989001825685,
+    "load_macros_elapsed": 0.9444669660006184,
+    "parse_project_elapsed": 2.288852390996908,
+    "patch_sources_elapsed": 0.04135524999946938,
+    "process_manifest_elapsed": 0.05997442899752059,
+    "load_all_elapsed": 3.7572923640000226,
     "projects": [
         {
             "project_name": "tpch_gold",
-            "elapsed": 1.5486555799725465,
+            "elapsed": 2.285703392000869,
             "parsers": [
                 {
                     "parser": "model",
-                    "elapsed": 0.40503653400810435,
+                    "elapsed": 0.4995650069977273,
                     "parsed_path_count": 15
                 },
                 {
                     "parser": "snapshot",
-                    "elapsed": 0.29422701202565804,
+                    "elapsed": 0.3765715599984105,
                     "parsed_path_count": 3
                 },
                 {
                     "parser": "test",
-                    "elapsed": 0.8482519710087217,
+                    "elapsed": 0.18569954600025085,
+                    "parsed_path_count": 6
+                },
+                {
+                    "parser": "test",
+                    "elapsed": 1.2225406580000708,
                     "parsed_path_count": 4
                 }
             ],
-            "parsed_path_count": 22
+            "parsed_path_count": 28
         },
         {
             "project_name": "dbt_trino",
-            "elapsed": 0.0011092719505541027,
+            "elapsed": 0.001281010001548566,
             "parsers": [],
             "parsed_path_count": 0
         },
         {
             "project_name": "dbt",
-            "elapsed": 0.001211729017086327,
+            "elapsed": 0.0014713810014654882,
             "parsers": [
                 {
                     "parser": "doc",
-                    "elapsed": 0.00019492796855047345,
+                    "elapsed": 0.000226759999350179,
                     "parsed_path_count": 1
                 }
             ],

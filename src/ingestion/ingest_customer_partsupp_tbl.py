@@ -72,7 +72,7 @@ def ensure_table(
 # ==========================================
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--ingest-date", 
+parser.add_argument("--ingest_date", 
                     type=date.fromisoformat)
 parser.add_argument("--table", 
                     type=str,

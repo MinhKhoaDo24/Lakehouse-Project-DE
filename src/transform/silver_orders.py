@@ -205,7 +205,6 @@ BRONZE_ORDERS_SCHEMA = {
     "o_orderpriority": "string",
     "o_clerk": "string",
     "o_shippriority": "bigint",
-    #"o_comment": "string",
     "order_date": "date",
 }
 

@@ -45,13 +45,12 @@ bronze_part_table_schema = Schema(
     NestedField(6, "p_size", LongType(), False),
     NestedField(7, "p_container", StringType(), False),
     NestedField(8, "p_retailprice", DoubleType(), False),
-    NestedField(9, "p_comment", StringType(), False),
-    NestedField(10, "ingest_date", DateType(), True)
+    NestedField(9, "ingest_date", DateType(), True)
 )
 
 part_partition_spec = PartitionSpec(
     PartitionField(
-        source_id=10,
+        source_id=9,
         field_id=1000,
         transform=IdentityTransform(),
         name="ingest_date"
@@ -120,8 +119,7 @@ for obj in part_table_objects:
                     "p_type",
                     "p_size",
                     "p_container",
-                    "p_retailprice",
-                    "p_comment"
+                    "p_retailprice"
                 ]
             )
         )

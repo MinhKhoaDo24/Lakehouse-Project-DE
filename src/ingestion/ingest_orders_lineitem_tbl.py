@@ -88,7 +88,6 @@ ORDERS_SOURCE = (
     ("o_orderpriority", StringType()),
     ("o_clerk", StringType()),
     ("o_shippriority", LongType()),
-    #("o_comment", StringType()),
 )
 LINEITEM_SOURCE = (
     ("l_orderkey", LongType()),
@@ -106,7 +105,7 @@ LINEITEM_SOURCE = (
     ("l_receiptdate", DateType()),
     ("l_shipinstruct", StringType()),
     ("l_shipmode", StringType()),
-    #("l_comment", StringType()),
+  
 )
 
 ORDERS_SCHEMA = make_schema(ORDERS_SOURCE)
@@ -135,7 +134,7 @@ LINEITEM_SQL = (
 # ARGUMENTS
 # ==========================================
 parser = argparse.ArgumentParser()
-parser.add_argument("--batch-date", 
+parser.add_argument("--batch_date", 
                     required=True, 
                     type=date.fromisoformat)
 parser.add_argument("--table", 

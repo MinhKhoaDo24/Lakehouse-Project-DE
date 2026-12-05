@@ -28,6 +28,7 @@ with DAG(
     catchup=False,
     params={"batch_date": "1995-01-01"},
     max_active_runs=1,
+    
 ) as dag:
     wait_for_part_csv_file_task = S3KeySensor(
         task_id="wait_for_part_csv_file_task",

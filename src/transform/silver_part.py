@@ -204,7 +204,6 @@ BRONZE_PART_SCHEMA = {
     "p_size": "bigint",
     "p_container": "string",
     "p_retailprice": "double",
-    "p_comment": "string",
     "ingest_date": "date",
 }
 

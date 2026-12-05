@@ -183,7 +183,6 @@ BRONZE_PARTSUPP_SCHEMA = {
     "ps_suppkey": "bigint",
     "ps_availqty": "bigint",
     "ps_supplycost": "double",
-    #"ps_comment": "string",
     "ingest_date": "date",
 }
 

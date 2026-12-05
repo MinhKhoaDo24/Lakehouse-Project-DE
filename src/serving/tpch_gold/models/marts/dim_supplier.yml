@@ -1,0 +1,86 @@
+version: 2
+models:
+
+- name: dim_supplier
+  description: 'SCD2: one row per natural key and validity interval [valid_from, valid_to).'
+  columns:
+  - name: supp_fact_key
+    description: supp fact key
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    - unique:
+        config:
+          tags:
+          - dimension_gate
+    data_type: varchar
+  - name: supp_key
+    description: supp key
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    data_type: decimal(38,0)
+  - name: supp_name
+    description: supp name
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    data_type: varchar
+  - name: phone
+    description: phone
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    data_type: varchar
+  - name: act_balance
+    description: act balance
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    data_type: decimal(15,2)
+  - name: nation_name
+    description: nation name
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    data_type: varchar
+  - name: region_name
+    description: region name
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    data_type: varchar
+  - name: valid_from
+    description: valid from
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    data_type: date
+  - name: valid_to
+    description: valid to
+    data_tests: []
+    data_type: date
+  - name: is_current
+    description: is current
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    data_type: boolean

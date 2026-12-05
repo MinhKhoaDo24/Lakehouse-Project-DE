@@ -6,7 +6,6 @@ select
     cast(dbt_scd_id as varchar) as cust_fact_key,
     cust_key,
     cust_name,
-    address,
     phone,
     act_balance,
     mkt_segment,
@@ -17,7 +16,7 @@ select
     dbt_valid_to is null as is_current
 from {{ ref('snap_customer') }}
 {% if is_incremental() %}
-#chỉ lấy những phiên bản Customer được tạo mới hoặc kết thúc hiệu lực trong ngày đang xử lý
+--chỉ lấy những phiên bản Customer được tạo mới hoặc kết thúc hiệu lực trong ngày đang xử lý
 where cast(dbt_valid_from as date) = date '{{ var("batch_date") }}'
    or cast(dbt_valid_to as date) = date '{{ var("batch_date") }}'
 {% endif %}

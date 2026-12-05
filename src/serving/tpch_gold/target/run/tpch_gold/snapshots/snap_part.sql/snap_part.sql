@@ -1,54 +1,20 @@
 
-      
-  
-    
+      merge into "iceberg"."gold_history"."snap_part" as DBT_INTERNAL_DEST
+    using "iceberg"."gold_history"."snap_part__dbt_tmp" as DBT_INTERNAL_SOURCE
+    on DBT_INTERNAL_SOURCE.dbt_scd_id = DBT_INTERNAL_DEST.dbt_scd_id
 
-    create table "iceberg"."gold_history"."snap_part"
-      
-      WITH (format = 'PARQUET',
-  format_version = 2,
-  compression_codec = 'ZSTD')
-    as (
-      
-    
+    when matched
+     
+       and DBT_INTERNAL_DEST.dbt_valid_to is null
+     
+     and DBT_INTERNAL_SOURCE.dbt_change_type in ('update', 'delete')
+        then update
+        set dbt_valid_to = DBT_INTERNAL_SOURCE.dbt_valid_to
 
-    select *,
-        lower(to_hex(md5(to_utf8(concat(coalesce(cast(part_key as varchar), ''), '|',coalesce(cast(batch_updated_at as varchar), '')))))) as dbt_scd_id,
-        batch_updated_at as dbt_updated_at,
-        batch_updated_at as dbt_valid_from,
-        
-  
-  coalesce(nullif(batch_updated_at, batch_updated_at), null)
-  as dbt_valid_to
-from (
-        
-
-with __dbt__cte__stg_part as (
-with source_batch as (
-    select
-        p_partkey as part_key,
-        p_name as part_name,
-        p_mfgr as manufacturer,
-        p_brand as brand,
-        p_type as type,
-        p_size as size,
-        p_container as container,
-        p_retailprice as retail_price,
-        ingest_date
-    from "iceberg"."silver"."part"
-    where ingest_date = date '1995-01-01'
-)
-select * from source_batch
-) select
-    e.part_key,
-    e.part_name, e.manufacturer, e.brand, e.type, e.size, e.container, e.retail_price,
-    cast(e.ingest_date as timestamp(6)) as batch_updated_at
-from __dbt__cte__stg_part e
-    ) sbq
+    when not matched
+     and DBT_INTERNAL_SOURCE.dbt_change_type = 'insert'
+        then insert ("part_key", "part_name", "manufacturer", "brand", "type", "size", "container", "retail_price", "batch_updated_at", "dbt_updated_at", "dbt_valid_from", "dbt_valid_to", "dbt_scd_id")
+        values (DBT_INTERNAL_SOURCE."part_key", DBT_INTERNAL_SOURCE."part_name", DBT_INTERNAL_SOURCE."manufacturer", DBT_INTERNAL_SOURCE."brand", DBT_INTERNAL_SOURCE."type", DBT_INTERNAL_SOURCE."size", DBT_INTERNAL_SOURCE."container", DBT_INTERNAL_SOURCE."retail_price", DBT_INTERNAL_SOURCE."batch_updated_at", DBT_INTERNAL_SOURCE."dbt_updated_at", DBT_INTERNAL_SOURCE."dbt_valid_from", DBT_INTERNAL_SOURCE."dbt_valid_to", DBT_INTERNAL_SOURCE."dbt_scd_id")
 
 
-
-    );
-
-  
   

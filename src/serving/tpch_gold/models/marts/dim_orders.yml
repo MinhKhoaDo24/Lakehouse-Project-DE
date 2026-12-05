@@ -1,0 +1,74 @@
+version: 2
+models:
+
+- name: dim_orders
+  description: 'SCD1: one row per order.'
+  columns:
+  - name: order_fact_key
+    description: order fact key
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    - unique:
+        config:
+          tags:
+          - dimension_gate
+    data_type: varchar
+  - name: order_key
+    description: order key
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    - unique:
+        config:
+          tags:
+          - dimension_gate
+    data_type: decimal(38,0)
+  - name: order_status
+    description: order status
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    - accepted_values:
+        arguments:
+          values:
+          - F
+          - O
+          - P
+        config:
+          tags:
+          - dimension_gate
+    data_type: varchar
+  - name: order_priority
+    description: order priority
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    - accepted_values:
+        arguments:
+          values:
+          - 1-URGENT
+          - 2-HIGH
+          - 3-MEDIUM
+          - 4-NOT SPECIFIED
+          - 5-LOW
+        config:
+          tags:
+          - dimension_gate
+    data_type: varchar
+  - name: ship_priority
+    description: ship priority
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    data_type: decimal(38,0)

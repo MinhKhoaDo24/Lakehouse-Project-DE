@@ -275,7 +275,6 @@ def transform_lineitem(
         gxe.ExpectColumnValuesToBeBetween(column="l_tax", min_value=0, max_value=1),               # [0, 1]
         gxe.ExpectColumnValuesToBeInSet(column="l_returnflag", value_set=["R", "A", "N"]),
         gxe.ExpectColumnValuesToBeInSet(column="l_linestatus", value_set=["O", "F"]),
-        # l_shipdate >= order_date ; l_receiptdate >= l_shipdate
         gxe.ExpectColumnPairValuesAToBeGreaterThanB(column_A="l_shipdate", column_B="order_date", or_equal=True),
         gxe.ExpectColumnPairValuesAToBeGreaterThanB(column_A="l_receiptdate", column_B="l_shipdate", or_equal=True),
     ], "lineitem - domain")

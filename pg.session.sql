@@ -14,3 +14,6 @@ ALTER SCHEMA public OWNER TO polaris;
 -- Configure Airflow database
 \connect airflow
 ALTER SCHEMA public OWNER TO airflow;
+
+ALTER ROLE airflow WITH LOGIN PASSWORD 'airflow';
+ALTER ROLE polaris WITH LOGIN PASSWORD 'polaris';

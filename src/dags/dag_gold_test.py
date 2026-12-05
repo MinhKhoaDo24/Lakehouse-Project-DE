@@ -11,6 +11,7 @@ with DAG(
     start_date=datetime(2025, 1, 1),
     schedule="@daily",
     catchup=False,
+    max_active_runs=1
 ) as dag:
 
     wait_for_s3_file = S3KeySensor(
@@ -18,10 +19,8 @@ with DAG(
         aws_conn_id="aws_default",
         bucket_name="landing",
         bucket_key="part/*.csv",
-        poke_interval=10,
-        timeout=3600,
         wildcard_match=True,
-        mode="reschedule"
+        deferrable=True
     )
 
     iceberg_task = BashOperator(

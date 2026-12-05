@@ -21,21 +21,34 @@ with joined as (
         l.order_date
     from {{ ref('stg_lineitem') }} l
     left join {{ ref('stg_orders') }} o
-        on l.order_key = o.order_key and l.order_date = o.order_date
+        on l.order_key = o.order_key 
+        and l.order_date = o.order_date 
     left join {{ ref('stg_partsupp') }} ps
-        on l.part_key = ps.part_key and l.supp_key = ps.supp_key
-        and ps.ingest_date = l.order_date
-    left join {{ ref('dim_orders') }} od on l.order_key = od.order_key
+        on l.part_key = ps.part_key 
+        and l.supp_key = ps.supp_key
+        and ps.ingest_date = l.order_date  
+    left join {{ ref('dim_orders') }} od 
+        on l.order_key = od.order_key
     left join {{ ref('dim_customer') }} c
-        on o.cust_key = c.cust_key and l.order_date >= c.valid_from and (c.valid_to is null or l.order_date < c.valid_to)
+        on o.cust_key = c.cust_key 
+        and l.order_date >= c.valid_from 
+        and (c.valid_to is null or l.order_date < c.valid_to)
     left join {{ ref('dim_supplier') }} s
-        on l.supp_key = s.supp_key and l.order_date >= s.valid_from and (s.valid_to is null or l.order_date < s.valid_to)
+        on l.supp_key = s.supp_key 
+        and l.order_date >= s.valid_from 
+        and (s.valid_to is null or l.order_date < s.valid_to)
     left join {{ ref('dim_part') }} p
-        on l.part_key = p.part_key and l.order_date >= p.valid_from and (p.valid_to is null or l.order_date < p.valid_to)
-    left join {{ ref('dim_date') }} d_order on l.order_date = d_order.full_date
-    left join {{ ref('dim_date') }} d_ship on l.ship_date = d_ship.full_date
-    left join {{ ref('dim_date') }} d_commit on l.commit_date = d_commit.full_date
-    left join {{ ref('dim_date') }} d_receipt on l.receipt_date = d_receipt.full_date
+        on l.part_key = p.part_key 
+        and l.order_date >= p.valid_from 
+        and (p.valid_to is null or l.order_date < p.valid_to)
+    left join {{ ref('dim_date') }} d_order 
+        on l.order_date = d_order.full_date
+    left join {{ ref('dim_date') }} d_ship 
+        on l.ship_date = d_ship.full_date
+    left join {{ ref('dim_date') }} d_commit 
+        on l.commit_date = d_commit.full_date
+    left join {{ ref('dim_date') }} d_receipt 
+        on l.receipt_date = d_receipt.full_date
 )
 select
     line_item_key, order_fact_key, line_number, cust_fact_key, supp_fact_key, part_fact_key,

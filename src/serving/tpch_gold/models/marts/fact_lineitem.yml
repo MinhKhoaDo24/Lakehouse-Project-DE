@@ -1,0 +1,205 @@
+version: 2
+models:
+
+- name: fact_lineitem
+  columns:
+  - name: line_item_key
+    data_type: varchar
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - fact_post_gate
+    - unique:
+        config:
+          tags:
+          - fact_post_gate
+  - name: order_fact_key
+    data_type: varchar
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - fact_post_gate
+    - relationships:
+        arguments:
+          to: ref('dim_orders')
+          field: order_fact_key
+        config:
+          tags:
+          - fact_post_gate
+  - name: line_number
+    data_type: decimal(38,0)
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - fact_post_gate
+  - name: cust_fact_key
+    data_type: varchar
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - fact_post_gate
+    - relationships:
+        arguments:
+          to: ref('dim_customer')
+          field: cust_fact_key
+        config:
+          tags:
+          - fact_post_gate
+  - name: supp_fact_key
+    data_type: varchar
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - fact_post_gate
+    - relationships:
+        arguments:
+          to: ref('dim_supplier')
+          field: supp_fact_key
+        config:
+          tags:
+          - fact_post_gate
+  - name: part_fact_key
+    data_type: varchar
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - fact_post_gate
+    - relationships:
+        arguments:
+          to: ref('dim_part')
+          field: part_fact_key
+        config:
+          tags:
+          - fact_post_gate
+  - name: order_date_key
+    data_type: integer
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - fact_post_gate
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+        config:
+          tags:
+          - fact_post_gate
+  - name: ship_date_key
+    data_type: integer
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - fact_post_gate
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+        config:
+          tags:
+          - fact_post_gate
+  - name: commit_date_key
+    data_type: integer
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - fact_post_gate
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+        config:
+          tags:
+          - fact_post_gate
+  - name: receipt_date_key
+    data_type: integer
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - fact_post_gate
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+        config:
+          tags:
+          - fact_post_gate
+  - name: quantity
+    data_type: decimal(15,2)
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - fact_post_gate
+  - name: discount_rate
+    data_type: decimal(15,2)
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - fact_post_gate
+  - name: tax_rate
+    data_type: decimal(15,2)
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - fact_post_gate
+  - name: unit_supply_cost
+    data_type: decimal(15,2)
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - fact_post_gate
+  - name: gross_revenue_amt
+    data_type: decimal(15,2)
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - fact_post_gate
+  - name: discount_amt
+    data_type: decimal(32,4)
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - fact_post_gate
+  - name: net_revenue_amt
+    data_type: decimal(32,4)
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - fact_post_gate
+  - name: cogs_amt
+    data_type: decimal(32,4)
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - fact_post_gate
+  - name: gross_profit_amt
+    data_type: decimal(32,4)
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - fact_post_gate
+  - name: order_date
+    data_type: date
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - fact_post_gate

@@ -1,0 +1,110 @@
+version: 2
+models:
+
+- name: dim_date
+  description: Static calendar; ISO weekday/week and week-year.
+  columns:
+  - name: date_key
+    description: date key
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    - unique:
+        config:
+          tags:
+          - dimension_gate
+    data_type: integer
+  - name: full_date
+    description: full date
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    - unique:
+        config:
+          tags:
+          - dimension_gate
+    data_type: date
+  - name: day_name
+    description: day name
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    data_type: varchar
+  - name: day_of_month
+    description: day of month
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    data_type: integer
+  - name: month
+    description: month
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    data_type: integer
+  - name: month_name
+    description: month name
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    data_type: varchar
+  - name: quarter
+    description: quarter
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    data_type: integer
+  - name: year
+    description: year
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    data_type: integer
+  - name: day_of_week
+    description: day of week
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    data_type: integer
+  - name: week_of_year
+    description: week of year
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    data_type: integer
+  - name: year_of_week
+    description: year of week
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    data_type: integer
+  - name: day_of_year
+    description: day of year
+    data_tests:
+    - not_null:
+        config:
+          tags:
+          - dimension_gate
+    data_type: integer

@@ -4,7 +4,7 @@ services:
     hostname: minio1
     image: loind31/minio:v0
     cpus: 1
-    mem_limit: 1g
+    mem_limit: 0.5g
     volumes:
       - minio1:/data
     command: /workspace/minio server http://minio{1...2}/data/{1...2} --console-address ":9001"
@@ -14,7 +14,7 @@ services:
     hostname: minio2
     image: loind31/minio:v0
     cpus: 1
-    mem_limit: 1g
+    mem_limit: 0.5g
     volumes:
       - minio2:/data
     command: /workspace/minio server http://minio{1...2}/data/{1...2} --console-address ":9001"
@@ -29,7 +29,7 @@ services:
       - "9000:9000"
       - "9001:9001"
     cpus: 1
-    mem_limit: 1g
+    mem_limit: 0.5g
     depends_on:
       - minio1
       - minio2
@@ -48,7 +48,7 @@ services:
       resources:
         limits:
           cpus: 1
-          memory: 2GB
+          memory: 0.5GB
     volumes:
       - pgdata:/var/lib/postgresql/data
 
@@ -82,14 +82,14 @@ services:
     volumes:
       - ./infra/trino/config/coordinator/config.properties:/workspace/trino/etc/config.properties
       - ./infra/trino/config/coordinator/node.properties:/workspace/trino/etc/node.properties
-      - ./infra/trino/config/common/jvm.config:/workspace/trino/etc/jvm.config
+      - ./infra/trino/config/coordinator/jvm.config:/workspace/trino/etc/jvm.config
       - ./infra/trino/config/catalog:/workspace/trino/etc/catalog
     command: ["launcher", "run"]
     deploy:
       resources:
         limits:
-          cpus: 1.0
-          memory: 2G
+          cpus: 1
+          memory: 1.5G
   trino-worker-1:
     image: loind31/trino:v0
     container_name: trino-worker-1
@@ -97,14 +97,14 @@ services:
     volumes:
       - ./infra/trino/config/worker/config.properties:/workspace/trino/etc/config.properties
       - ./infra/trino/config/worker/1/node.properties:/workspace/trino/etc/node.properties
-      - ./infra/trino/config/common/jvm.config:/workspace/trino/etc/jvm.config
+      - ./infra/trino/config/worker/1/jvm.config:/workspace/trino/etc/jvm.config
       - ./infra/trino/config/catalog:/workspace/trino/etc/catalog
     command: ["launcher", "run"]
     deploy:
       resources:
         limits:
-          cpus: 2.0
-          memory: 2G
+          cpus: 3
+          memory: 3.5G
   trino-worker-2:
     image: loind31/trino:v0
     container_name: trino-worker-2
@@ -112,14 +112,14 @@ services:
     volumes:
       - ./infra/trino/config/worker/config.properties:/workspace/trino/etc/config.properties
       - ./infra/trino/config/worker/2/node.properties:/workspace/trino/etc/node.properties
-      - ./infra/trino/config/common/jvm.config:/workspace/trino/etc/jvm.config
+      - ./infra/trino/config/worker/2/jvm.config:/workspace/trino/etc/jvm.config
       - ./infra/trino/config/catalog:/workspace/trino/etc/catalog
     command: ["launcher", "run"]
     deploy:
       resources:
         limits:
-          cpus: 2.0
-          memory: 2G
+          cpus: 3
+          memory: 3.5G
 
   spark-master:
     image: loind31/spark:v1
@@ -134,7 +134,7 @@ services:
       - "7077:7077"
       - "8079:8080"
     cpus: 1
-    mem_limit: 2g
+    mem_limit: 0.5g
 
   spark-worker-1:
     image: loind31/spark:v1
@@ -149,10 +149,10 @@ services:
     volumes:
       - ./infra/spark/spark-defaults.conf:/workspace/spark/conf/spark-defaults.conf
     environment:
-      SPARK_WORKER_CORES: 4
+      SPARK_WORKER_CORES: 3
       SPARK_WORKER_MEMORY: 3g
-    cpus: 4
-    mem_limit: 5g
+    cpus: 3
+    mem_limit: 3.5g
 
   spark-worker-2:
     image: loind31/spark:v1
@@ -167,17 +167,17 @@ services:
     volumes:
       - ./infra/spark/spark-defaults.conf:/workspace/spark/conf/spark-defaults.conf
     environment:
-      SPARK_WORKER_CORES: 4
+      SPARK_WORKER_CORES: 3
       SPARK_WORKER_MEMORY: 3g
-    cpus: 4
-    mem_limit: 5g
+    cpus: 3
+    mem_limit: 3.5g
   
   jupyter:
     image: loind31/jupyter-spark:v1
     container_name: jupyter
     hostname: jupyter
     cpus: 2
-    mem_limit: 3g
+    mem_limit: 5g
     ports:
       - 8888:8888
       - 4040:4040
@@ -205,7 +205,7 @@ services:
     hostname: airflow-master
     ports:
       - 8082:8080
-    cpus: 2
+    cpus: 1
     mem_limit: 2GB
     env_file:
       - ./env/airflow.env
@@ -222,8 +222,8 @@ services:
     image: loind31/airflow:v2
     container_name: airflow-celery-1
     hostname: airflow-celery-1
-    cpus: 3
-    mem_limit: 4GB
+    cpus: 2
+    mem_limit: 5GB
     env_file:
       - ./env/airflow.env
     command: ["bash", "/entrypoint.sh"]
@@ -240,8 +240,8 @@ services:
     container_name: airflow-celery-2
     hostname: airflow-celery-2
 
-    cpus: 3
-    mem_limit: 4GB
+    cpus: 2
+    mem_limit: 5GB
     env_file:
       - ./env/airflow.env
     command: ["bash", "/entrypoint.sh"]
@@ -275,7 +275,7 @@ services:
       - ./infra/airflow/scripts/redis-entrypoint.sh:/entrypoint.sh
     command: ["bash", "/entrypoint.sh"]
     cpus: 1
-    mem_limit: 2GB
+    mem_limit: 0.5GB
     
   oracle:
     image: container-registry.oracle.com/database/free:23.26.0.0
