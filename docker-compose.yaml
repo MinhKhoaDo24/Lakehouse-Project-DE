@@ -66,6 +66,9 @@ services:
       - ./infra/polaris/keys:/workspace/keys
       - ./infra/polaris/spark_user.yaml:/workspace/spark_user.yaml
       - ./infra/polaris/trino_user.yaml:/workspace/trino_user.yaml
+      - ./infra/polaris/test_pyiceberg_user.yaml:/workspace/test_pyiceberg_user.yaml
+      - ./infra/polaris/test_spark_user.yaml:/workspace/test_spark_user.yaml
+      - ./infra/polaris/test_trino_user.yaml:/workspace/test_trino_user.yaml
     command: ["/bin/bash", "-c", "/entrypoint.sh"]
     deploy:
       resources:
@@ -76,7 +79,7 @@ services:
   trino-coordinator:
     image: loind31/trino:v0
     container_name: trino-coordinator
-    hostname: coordinator
+    hostname: trino-coordinator
     ports:
       - 8080:8080
     volumes:
@@ -89,7 +92,7 @@ services:
       resources:
         limits:
           cpus: 1
-          memory: 1.5G
+          memory: 2G
   trino-worker-1:
     image: loind31/trino:v0
     container_name: trino-worker-1
@@ -104,7 +107,7 @@ services:
       resources:
         limits:
           cpus: 3
-          memory: 3.5G
+          memory: 4G
   trino-worker-2:
     image: loind31/trino:v0
     container_name: trino-worker-2
@@ -119,7 +122,7 @@ services:
       resources:
         limits:
           cpus: 3
-          memory: 3.5G
+          memory: 4G
 
   spark-master:
     image: loind31/spark:v1

@@ -1,9 +1,78 @@
 import argparse
 import logging
+import os
 from pyspark.sql import DataFrame, SparkSession
-from typing import List, Dict
+from typing import Any, Dict, List
 from great_expectations import expectations as ex
 import great_expectations as gx
+from slack.web.client import WebClient
+
+def build_data_quality_message(
+    table_name: str,
+    process_date: str,
+    combined_result: Dict[str, Any],
+) -> str:
+    """Build a Slack summary containing every evaluated expectation."""
+    statistics = combined_result["statistics"]
+    lines = [
+        f":bar_chart: *Data Quality Report — {table_name}*",
+        f"*Process date:* `{process_date}`",
+        (
+            f"*Summary:* {statistics['successful_expectations']}/"
+            f"{statistics['evaluated_expectations']} checks passed; "
+            f"{statistics['unsuccessful_expectations']} failed"
+        ),
+        "*Checks:*",
+    ]
+
+    for item in combined_result["results"]:
+        config = item.get("expectation_config") or {}
+        kwargs = config.get("kwargs") or {}
+        result = item.get("result") or {}
+
+        status = "PASS" if item.get("success") else "FAIL"
+        line = f"- {status}: {config.get('type', 'Unknown check')}"
+        column = kwargs.get("column")
+        if column:
+            line += f" | column: {column}"
+
+        unexpected_count = result.get("unexpected_count")
+        if unexpected_count is not None:
+            line += f" | unexpected rows: {unexpected_count}"
+
+        unexpected_percent = result.get("unexpected_percent")
+        if unexpected_percent is not None:
+            try:
+                line += f" ({float(unexpected_percent):.2f}%)"
+            except (TypeError, ValueError):
+                line += f" ({unexpected_percent}%)"
+
+        lines.append(line)
+
+    message = "\n".join(lines)
+    if len(message) > 2900:
+        message = message[:2870] + "\n... (report truncated)"
+    return message
+
+
+def send_data_quality_report(message: str) -> None:
+    """Send the report from this Spark driver directly to Slack."""
+    token = os.getenv("SLACK_TOKEN")
+    if not token:
+        logger.warning("SLACK_TOKEN is missing; skipping data quality Slack report")
+        return
+
+    channel = os.getenv("SLACK_CHANNEL", "#test_pp")
+    try:
+        WebClient(token=token).chat_postMessage(
+            channel=channel,
+            text=message,
+            mrkdwn=True,
+        )
+        logger.info("Data quality report sent to Slack channel %s", channel)
+    except Exception as exc:
+        logger.error("Failed to send data quality Slack report: %s", exc)
+
 
 parser = argparse.ArgumentParser()
 parser.add_argument(
@@ -18,6 +87,7 @@ spark = (
     SparkSession.builder
     .appName("bronze-to-silver")
     .master("spark://spark-master:7077")
+    .config("spark.sql.sources.partitionOverwriteMode", "dynamic")
     .config("spark.executor.cores", "1")
     .config("spark.executor.memory", "1g")
     .config("spark.cores.max", "3")
@@ -261,21 +331,21 @@ result1 = validate(
     dataframe=bronze_partsupp_df,
     expectations=expectations_list,
     source_table="partsupp",
-    raise_on_failure=True
+    raise_on_failure=False
 )
 
 result2 = validate(
     dataframe=invalid_part_foreign_keys_df,
     expectations=foreign_key_expectations,
     source_table="partsupp",
-    raise_on_failure=True
+    raise_on_failure=False
 )
 
 result3 = validate(
     dataframe=invalid_supplier_foreign_keys_df,
     expectations=foreign_key_expectations,
     source_table="partsupp",
-    raise_on_failure=True
+    raise_on_failure=False
 )
 
 combined_result = combine_results(
@@ -294,9 +364,13 @@ logger.info(
     statistics["unsuccessful_expectations"]
 )
 
+send_data_quality_report(
+    build_data_quality_message("partsupp", process_date, combined_result)
+)
+
 if not combined_result["success"]:
     raise ValueError(
-        f"partsupp data validation failed for {process_date}"
+        f"Partsupp data validation failed for {process_date}"
     )
 
 logger.info("Creating Silver namespace and table if not exists")

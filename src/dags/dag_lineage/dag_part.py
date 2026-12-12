@@ -8,15 +8,19 @@ from pathlib import Path
 from cosmos import DbtTaskGroup, ProjectConfig, ExecutionConfig, ProfileConfig, RenderConfig
 from cosmos.constants import ExecutionMode, TestBehavior
 from airflow.providers.standard.sensors.external_task import ExternalTaskSensor
+from utils.alert_slack import slack_notification_on_failure, slack_notification_on_success
 
+### Path ingest bảng part từ CSV sang Bronze
 ingest_part_csv_path = (
     "/workspace/ingestion/ingest_part_csv.py"
 )
 
+### Path transform bảng part từ Bronze sang Silver
 silver_part_path = (
     "/workspace/transform/tmp_silver_part.py"
 )
 
+### Cấu hình SparkSubmitOperator
 spark_submit_config = {
     "conn_id": "spark_default",
     "properties_file": "/workspace/spark/conf/spark-defaults.conf",
@@ -35,6 +39,7 @@ execution_config = ExecutionConfig(
     execution_mode=ExecutionMode.LOCAL,
 )
 
+### Hàm tạo DbtTaskGroup
 def create_dbt_group(group_id: str, select: list[str]) -> DbtTaskGroup:
     return DbtTaskGroup(
         group_id=group_id,
@@ -53,23 +58,26 @@ def create_dbt_group(group_id: str, select: list[str]) -> DbtTaskGroup:
         ),
         operator_args={
             "vars": {
-                "batch_date": "{{ params.batch_date }}",
+                "batch_date": "{{ dag_run.conf['batch_date'] }}",
             },
         },
     )
 
-
+### Cấu hình DAG
 with DAG(
     dag_id="dag_part",
-    ###start_date=datetime(2023, 1, 1),
-    ###schedule="@daily",
     catchup=False,
-    params={"batch_date": "1995-01-01",
-            "process_date": "1995-01-01"},
     max_active_runs=1,
     default_args={
             "owner": "admin",
-        }
+            "retries": 3,
+            "retry_delay": timedelta(minutes=2),
+            "retry_exponential_backoff": True,
+            "max_retry_delay": timedelta(minutes=10),
+            "execution_timeout": timedelta(minutes=20),
+            "on_failure_callback": slack_notification_on_failure
+        },
+    on_success_callback=slack_notification_on_success,
 ) as dag:
 
         wait_for_part_csv_file_task = S3KeySensor(
@@ -88,7 +96,7 @@ with DAG(
             task_id="bronze_part_ingest",
             bash_command=(
                 f"python {ingest_part_csv_path} "
-                "--ingest_date '{{ params.batch_date }}'"
+                "--ingest_date '{{ dag_run.conf[\"batch_date\"] }}'"
             ),
         )
 
@@ -96,7 +104,7 @@ with DAG(
         silver_part = SparkSubmitOperator(
             task_id="silver_part",
             application=silver_part_path,
-            application_args=["--process_date", "{{ params.process_date }}"],
+            application_args=["--process_date", "{{ dag_run.conf['process_date'] }}"],
             **spark_submit_config,
         )
 

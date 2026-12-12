@@ -1,0 +1,50 @@
+principals:
+  root:
+    type: service
+    roles:
+      - service_admin
+
+  test_pyiceberg_user:
+    type: service
+    roles:
+      - test_pyiceberg_role
+
+principal_roles:
+  - service_admin
+  - test_pyiceberg_role
+
+catalogs:
+  - name: test-polaris
+    type: internal
+    storage_type: s3
+
+    default_base_location: s3://test-polaris/
+
+    allowed_locations:
+      - s3://test-polaris/
+
+    # MinIO configuration
+    endpoint: http://minio:9000
+    endpoint_internal: http://minio:9000
+    region: us-east-1
+    path_style_access: true
+    sts_unavailable: false
+
+    roles:
+      test_pyiceberg_full_role:
+        assign_to:
+          - test_pyiceberg_role
+        privileges:
+          catalog:
+          - CATALOG_READ_PROPERTIES
+          
+          namespace: 
+            bronze:
+            - NAMESPACE_FULL_METADATA
+            - TABLE_FULL_METADATA
+            - TABLE_READ_DATA
+            - TABLE_WRITE_DATA
+    
+    namespaces:
+      bronze
+

@@ -1,9 +1,18 @@
-from datetime import timedelta
+from datetime import timedelta, datetime
 from airflow import DAG
 from airflow.providers.standard.operators.trigger_dagrun import (
     TriggerDagRunOperator,
 )
+from utils.alert_slack import slack_notification_on_success, slack_notification_on_trigger_failure
 
+##############################
+today = datetime.now()
+start_date = datetime.strptime("1995-02-08", "%Y-%m-%d")
+
+delta = today - start_date
+###############################
+
+### Thống kê DAG con cần kích hoạt theo thứ tự
 LINEAGE_DAG_IDS = [
     "dag_nation_region",
     "dag_customer",
@@ -14,13 +23,14 @@ LINEAGE_DAG_IDS = [
     "dag_lineitem",
 ]
 
+### Cấu hình DAG chính để kích hoạt các DAG con theo thứ tự
 with DAG(
     dag_id="dag_master",
     catchup=False,
-    schedule=None,
+    schedule="@daily", 
     params={
-        "batch_date": "1995-01-01",
-        "process_date": "1995-01-01",
+        "batch_date": f"{{{{ macros.ds_add(ds, -{delta.days}) }}}}",
+        "process_date": f"{{{{ macros.ds_add(ds, -{delta.days}) }}}}",
     },
     max_active_runs=1,
     max_active_tasks=7,
@@ -29,6 +39,7 @@ with DAG(
         "retries": 1,
         "retry_delay": timedelta(minutes=1),
     },
+    on_success_callback=slack_notification_on_success,
     tags=["master", "lakehouse"],
 ) as dag:
 
@@ -47,7 +58,8 @@ with DAG(
 
             # Truyền batch_date sang DAG con
             conf={
-                "batch_date": "{{ params.batch_date }}"
+                "batch_date": f"{{{{ macros.ds_add(ds, -{delta.days}) }}}}",
+                "process_date": f"{{{{ macros.ds_add(ds, -{delta.days}) }}}}",
             },
 
             # Chờ DAG con hoàn thành
@@ -62,6 +74,13 @@ with DAG(
 
             # Không chiếm worker khi chờ
             deferrable=True,
+
+            # Retry khi không trigger được DAG con
+            retries=3,
+            retry_delay=timedelta(minutes=1),
+
+            # Slack alert khi trigger task thất bại
+            on_failure_callback=slack_notification_on_trigger_failure,
         )
 
         trigger_tasks.append(trigger_task)

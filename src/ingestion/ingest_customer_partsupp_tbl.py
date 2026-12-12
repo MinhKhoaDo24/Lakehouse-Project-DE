@@ -1,8 +1,14 @@
 import argparse
 import logging
 import os
-from datetime import date
+from datetime import date, datetime, time
 from typing import List, Tuple
+import json
+import json
+import io
+
+from minio import Minio
+from minio.error import S3Error
 
 from oracledb import connect
 import pyarrow as pa
@@ -23,7 +29,9 @@ from pyiceberg.types import (
     LongType
     
 )
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logging.basicConfig(
+    level=logging.INFO, 
+    format="%(asctime)s %(levelname)s %(message)s")
 
 TABLE_PROPERTIES = {
     "format-version": "2",
@@ -85,6 +93,20 @@ args = parser.parse_args()
 # ==================================================
 # CONFIGURATION
 # ==================================================
+AIRFLOW_ACCESS_KEY = os.environ.get("AIRFLOW_ACCESS_KEY")
+AIRFLOW_SECRET_KEY = os.environ.get("AIRFLOW_SECRET_KEY")
+MINIO_ENDPOINT = os.environ.get("MINIO_ENDPOINT")
+ICEBERG_CATALOG = os.environ.get("ICEBERG_CATALOG")
+
+SCN_BUCKET = "landing"
+SCN_PREFIX = "_metadata/oracle_scn"
+
+client = Minio(
+    endpoint=MINIO_ENDPOINT,
+    access_key=AIRFLOW_ACCESS_KEY,
+    secret_key=AIRFLOW_SECRET_KEY,
+    secure=False
+)
 
 ORACLE_USER = os.environ.get("ORACLE_USER")
 ORACLE_PASSWORD = os.environ.get("ORACLE_PASSWORD")
@@ -121,11 +143,144 @@ PARTSUPP_SCHEMA = make_schema(PARTSUPP_SOURCE)
 CUSTOMER_SQL = (
     "SELECT " + ", ".join(name.upper() for name, _ in CUSTOMER_SOURCE)
     + f" FROM {ORACLE_CUSTOMER_TABLE}"
+    + " AS OF SCN :snapshot_scn"
 )
 PARTSUPP_SQL = (
     "SELECT " + ", ".join(name.upper() for name, _ in PARTSUPP_SOURCE)
     + f" FROM {ORACLE_PARTSUPP_TABLE}"
+    + " AS OF SCN :snapshot_scn"
 )
+
+# ==================================================
+# SCN MANAGEMENT
+# ==================================================
+def get_current_scn(conn: Connection) -> int:
+
+    with conn.cursor() as cursor:
+        cursor.execute(
+            """
+            SELECT DBMS_FLASHBACK.GET_SYSTEM_CHANGE_NUMBER
+            FROM DUAL
+            """
+        )
+
+        return int(cursor.fetchone()[0])
+
+def load_saved_scn(
+    logical_date: date
+) -> int | None:
+
+    object_name = (
+        f"{SCN_PREFIX}/{logical_date.isoformat()}.json"
+    )
+
+    objects = client.list_objects(
+        bucket_name=SCN_BUCKET,
+        prefix=object_name,
+        recursive=True
+    )
+
+    exists = any(
+        obj.object_name == object_name
+        for obj in objects
+    )
+
+    if not exists:
+
+        LOG.info(
+            "SCN metadata not found | object=%s",
+            object_name
+        )
+
+        return None
+
+    response = client.get_object(
+        bucket_name=SCN_BUCKET,
+        object_name=object_name
+    )
+
+    try:
+        metadata = json.loads(response.read())
+
+    finally:
+        response.close()
+        response.release_conn()
+
+    if metadata["logical_date"] != logical_date.isoformat():
+        raise ValueError("SCN metadata date mismatch")
+
+    snapshot_scn = int(metadata["snapshot_scn"])
+
+    if snapshot_scn <= 0:
+        raise ValueError("Invalid saved SCN")
+
+    return snapshot_scn
+
+def save_scn(
+    logical_date: date,
+    snapshot_scn: int
+) -> None:
+
+    object_name = (
+        f"{SCN_PREFIX}/{logical_date.isoformat()}.json"
+    )
+
+    metadata = {
+        "logical_date": logical_date.isoformat(),
+        "snapshot_scn": snapshot_scn
+    }
+
+    content = json.dumps(
+        metadata,
+        indent=4
+    ).encode("utf-8")
+
+    client.put_object(
+        bucket_name=SCN_BUCKET,
+        object_name=object_name,
+        data=io.BytesIO(content),
+        length=len(content),
+        content_type="application/json"
+    )
+
+    LOG.info(
+        "SAVED SCN | object=%s | scn=%d",
+        object_name,
+        snapshot_scn
+    )
+
+
+def resolve_snapshot_scn(
+    conn: Connection,
+    logical_date: date
+) -> int:
+
+    saved_scn = load_saved_scn(logical_date)
+
+    if saved_scn is not None:
+
+        LOG.info(
+            "REUSE SCN | logical_date=%s | scn=%d",
+            logical_date,
+            saved_scn
+        )
+
+        return saved_scn
+
+    snapshot_scn = get_current_scn(conn)
+
+    save_scn(
+        logical_date=logical_date,
+        snapshot_scn=snapshot_scn
+    )
+
+    LOG.info(
+        "NEW SCN | logical_date=%s | scn=%d",
+        logical_date,
+        snapshot_scn
+    )
+
+    return snapshot_scn
 
 # ==================================================
 # PROCESS
@@ -139,6 +294,7 @@ def ingest_table(
     columns: List[Tuple[str, PrimitiveType]],
     sql: str,
     ingest_date: date,
+    snapshot_scn: int,
     allow_empty: bool = False,
 ) -> None:
     target = schema.as_arrow()
@@ -171,6 +327,9 @@ def ingest_table(
 
         for odf in conn.fetch_df_batches(
             statement=sql,
+            parameters={
+                        "snapshot_scn": snapshot_scn
+                    },
             size=FETCH_ROWS,
             fetch_decimals=True,
             requested_schema=request_schema,
@@ -204,11 +363,11 @@ def ingest_table(
         if rows == 0:
             tx.delete(delete_filter=scope)
 
-        LOG.info("INGESTED %s: ingest_date=%s rows=%d", name, ingest_date, rows)
+        LOG.info("INGESTED %s: ingest_date=%s snapshot_scn=%d rows=%d", name, ingest_date, snapshot_scn, rows)
         
     LOG.info(
-        "COMMITTED %s: ingest_date=%s rows=%d",
-        name, ingest_date, rows
+        "COMMITTED %s: ingest_date=%s snapshot_scn=%d rows=%d",
+        name, ingest_date, snapshot_scn, rows
     )
 
 
@@ -219,8 +378,17 @@ with connect(
     user=ORACLE_USER, 
     password=ORACLE_PASSWORD,
     dsn=ORACLE_DSN) as conn:
+    snapshot_scn = resolve_snapshot_scn(
+    conn=conn,
+    logical_date=args.ingest_date,
+)
 
-    LOG.info("START ingest_date=%s", args.ingest_date)
+    LOG.info(
+        "START | ingest_date=%s | snapshot_scn=%d",
+        args.ingest_date,
+        snapshot_scn
+    )
+
 
     for name, schema, columns, sql in (
         ("customer", CUSTOMER_SCHEMA, CUSTOMER_SOURCE, CUSTOMER_SQL),
@@ -234,4 +402,4 @@ with connect(
             schema
         )
         ingest_table(conn, table, name, schema, columns, sql,
-                        args.ingest_date, args.allow_empty_replace)
+                        args.ingest_date, snapshot_scn, args.allow_empty_replace)

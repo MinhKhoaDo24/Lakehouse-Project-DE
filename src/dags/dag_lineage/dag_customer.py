@@ -7,15 +7,19 @@ from pathlib import Path
 from cosmos import DbtTaskGroup, ProjectConfig, ExecutionConfig, ProfileConfig, RenderConfig
 from cosmos.constants import ExecutionMode, TestBehavior
 from airflow.providers.standard.sensors.external_task import ExternalTaskSensor
+from utils.alert_slack import slack_notification_on_success, slack_notification_on_failure
 
+### Path ingest bảng customer từ Oracle sang Bronze 
 ingest_customer_partsupp_tbl_path = (
     "/workspace/ingestion/ingest_customer_partsupp_tbl.py"
 )
 
+### Path transform bảng customer từ Bronze sang Silver
 silver_customer_partsupp_tbl_path = (
     "/workspace/transform/tmp_silver_customer.py"
 )
 
+### Câu hình SparkSubmitOperator
 spark_submit_config = {
     "conn_id": "spark_default",
     "properties_file": "/workspace/spark/conf/spark-defaults.conf",
@@ -34,6 +38,7 @@ execution_config = ExecutionConfig(
     execution_mode=ExecutionMode.LOCAL,
 )
 
+#### Hàm tạo DbtTaskGroup
 def create_dbt_group(group_id: str, select: list[str]) -> DbtTaskGroup:
     return DbtTaskGroup(
         group_id=group_id,
@@ -52,23 +57,26 @@ def create_dbt_group(group_id: str, select: list[str]) -> DbtTaskGroup:
         ),
         operator_args={
             "vars": {
-                "batch_date": "{{ params.batch_date }}",
+                "batch_date": "{{ dag_run.conf['batch_date'] }}",
             },
         },
     )
 
-
+### Cấu hình DAG 
 with DAG(
     dag_id="dag_customer",
-    ###start_date=datetime(2023, 1, 1),
-    ###schedule="@daily",
     catchup=False,
-    params={"batch_date": "1995-01-01",
-            "process_date": "1995-01-01"},
     max_active_runs=1,
     default_args={
             "owner": "admin",
-        }
+            "retries": 3,
+            "retry_delay": timedelta(minutes=2),
+            "retry_exponential_backoff": True,
+            "max_retry_delay": timedelta(minutes=10),
+            "execution_timeout": timedelta(minutes=20),
+            "on_failure_callback": slack_notification_on_failure
+        },
+    on_success_callback=slack_notification_on_success,
 ) as dag:
 
         # Ingest Bảng Customer từ Oracle sang Bronze
@@ -77,10 +85,11 @@ with DAG(
             bash_command=(
                 f"python {ingest_customer_partsupp_tbl_path} "
                 "--table customer "
-                "--ingest_date '{{ params.batch_date }}'"
+                "--ingest_date '{{ dag_run.conf[\"batch_date\"] }}'"
             ),
         )
 
+        ### Tạo ExternalTaskSensor để chờ đợi DAG dag_nation_region hoàn thành trước khi tiếp tục
         wait_for_nation_region_task = ExternalTaskSensor(
             task_id="wait_for_nation_region_task",
             external_dag_id="dag_nation_region",
@@ -96,7 +105,7 @@ with DAG(
         silver_customer = SparkSubmitOperator(
             task_id="silver_customer",
             application=silver_customer_partsupp_tbl_path,
-            application_args=["--process_date", "{{ params.process_date }}"],
+            application_args=["--process_date", "{{ dag_run.conf['process_date'] }}"],
             **spark_submit_config,
         )
 

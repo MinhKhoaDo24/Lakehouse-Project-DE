@@ -8,15 +8,19 @@ from pathlib import Path
 from cosmos import DbtTaskGroup, ProjectConfig, ExecutionConfig, ProfileConfig, RenderConfig
 from cosmos.constants import ExecutionMode, TestBehavior
 from airflow.providers.standard.sensors.external_task import ExternalTaskSensor
+from utils.alert_slack import slack_notification_on_failure, slack_notification_on_success
 
+### Path ingest bảng lineitem từ Oracle sang Bronze
 ingest_lineitem_path = (
     "/workspace/ingestion/ingest_orders_lineitem_tbl.py"
 )
 
+### Path transform bảng lineitem từ Bronze sang Silver
 silver_lineitem_path = (
     "/workspace/transform/tmp_silver_lineitem.py"
 )
 
+### Câu hình SparkSubmitOperator
 spark_submit_config = {
     "conn_id": "spark_default",
     "properties_file": "/workspace/spark/conf/spark-defaults.conf",
@@ -35,6 +39,7 @@ execution_config = ExecutionConfig(
     execution_mode=ExecutionMode.LOCAL,
 )
 
+#### Hàm tạo DbtTaskGroup
 def create_dbt_group(group_id: str, select: list[str]) -> DbtTaskGroup:
     return DbtTaskGroup(
         group_id=group_id,
@@ -53,23 +58,26 @@ def create_dbt_group(group_id: str, select: list[str]) -> DbtTaskGroup:
         ),
         operator_args={
             "vars": {
-                "batch_date": "{{ params.batch_date }}",
+                "batch_date": "{{ dag_run.conf['batch_date'] }}",
             },
         },
     )
 
-
+### Cấu hình DAG
 with DAG(
     dag_id="dag_lineitem",
-    ###start_date=datetime(2023, 1, 1),
-    ###schedule="@daily",
     catchup=False,
-    params={"batch_date": "1995-01-01",
-            "process_date": "1995-01-01"},
     max_active_runs=1,
     default_args={
             "owner": "admin",
-        }
+            "retries": 3,
+            "retry_delay": timedelta(minutes=2),
+            "retry_exponential_backoff": True,
+            "max_retry_delay": timedelta(minutes=10),
+            "execution_timeout": timedelta(minutes=20),
+            "on_failure_callback": slack_notification_on_failure
+        },
+    on_success_callback=slack_notification_on_success,
 ) as dag:
         
         # Ingest Bảng Lineitem từ Oracle sang Bronze
@@ -77,10 +85,11 @@ with DAG(
             task_id="bronze_lineitem_ingest",
             bash_command=(
                 f"python {ingest_lineitem_path} "
-                "--batch_date '{{ params.batch_date }}' --table lineitem "
+                "--batch_date '{{ dag_run.conf[\"batch_date\"] }}' --table lineitem "
             ),
         )
 
+        ### Tạo ExternalTaskSensor để chờ đợi task silver trong dag_customer và dag_orders hoàn thành trước khi tiếp tục
         wait_for_customer_silver_task = ExternalTaskSensor(
             task_id="wait_for_customer_silver_task",
             external_dag_id="dag_customer",
@@ -88,7 +97,7 @@ with DAG(
             allowed_states=["success"], #Trạng thái của task bên ngoài mà sensor sẽ coi là thành công.
             failed_states=["failed", "upstream_failed"],
             mode="reschedule",
-            poke_interval=10,   #Khoảng cách giữa hai lần sensor kiểm tra trạng thái task bên ngoài.
+            poke_interval=30,   #Khoảng cách giữa hai lần sensor kiểm tra trạng thái task bên ngoài.
             timeout=3600,
         )
 
@@ -99,7 +108,18 @@ with DAG(
             allowed_states=["success"], #Trạng thái của task bên ngoài mà sensor sẽ coi là thành công.
             failed_states=["failed", "upstream_failed"],
             mode="reschedule",
-            poke_interval=10,   #Khoảng cách giữa hai lần sensor kiểm tra trạng thái task bên ngoài.
+            poke_interval=30,   #Khoảng cách giữa hai lần sensor kiểm tra trạng thái task bên ngoài.
+            timeout=3600,
+        )
+
+        wait_for_partsupp_silver_task = ExternalTaskSensor(
+            task_id="wait_for_partsupp_silver_task",
+            external_dag_id="dag_partsupp",
+            external_task_id="silver_partsupp",
+            allowed_states=["success"], #Trạng thái của task bên ngoài mà sensor sẽ coi là thành công.
+            failed_states=["failed", "upstream_failed"],
+            mode="reschedule",
+            poke_interval=30,   #Khoảng cách giữa hai lần sensor kiểm tra trạng thái task bên ngoài.
             timeout=3600,
         )
 
@@ -107,57 +127,14 @@ with DAG(
         silver_lineitem = SparkSubmitOperator(
             task_id="silver_lineitem",
             application=silver_lineitem_path,
-            application_args=["--process_date", "{{ params.process_date }}"],
+            application_args=["--process_date", "{{ dag_run.conf['process_date'] }}"],
             **spark_submit_config,
         )
 
+        # Bảng Date sang Gold dimension
         gold_dim_date = create_dbt_group(
             group_id="gold_dim_date",
             select=["dim_date"],
-        )
-
-        waiting_for_dim_customer = ExternalTaskSensor(
-            task_id="waiting_for_dim_customer",
-            external_dag_id="dag_customer",
-            external_task_id="gold_dim_customer_tasks.dim_customer",
-            allowed_states=["success"], #Trạng thái của task bên ngoài mà sensor sẽ coi là thành công.
-            failed_states=["failed", "upstream_failed"],
-            mode="reschedule",
-            poke_interval=30,   #Khoảng cách giữa hai lần sensor kiểm tra trạng thái task bên ngoài.
-            timeout=3600,
-        )
-
-        waiting_for_dim_orders = ExternalTaskSensor(
-            task_id="waiting_for_dim_orders",
-            external_dag_id="dag_orders",
-            external_task_id="gold_dim_orders_tasks.dim_orders",
-            allowed_states=["success"], #Trạng thái của task bên ngoài mà sensor sẽ coi là thành công.
-            failed_states=["failed", "upstream_failed"],
-            mode="reschedule",
-            poke_interval=30,   #Khoảng cách giữa hai lần sensor kiểm tra trạng thái task bên ngoài.
-            timeout=3600,
-        )
-
-        waiting_for_dim_supplier = ExternalTaskSensor(
-            task_id="waiting_for_dim_supplier",
-            external_dag_id="dag_supplier",
-            external_task_id="gold_dim_supplier_tasks.dim_supplier",
-            allowed_states=["success"], #Trạng thái của task bên ngoài mà sensor sẽ coi là thành công.
-            failed_states=["failed", "upstream_failed"],
-            mode="reschedule",
-            poke_interval=30,   #Khoảng cách giữa hai lần sensor kiểm tra trạng thái task bên ngoài.
-            timeout=3600,
-        )
-
-        waiting_for_dim_part = ExternalTaskSensor(
-            task_id="waiting_for_dim_part",
-            external_dag_id="dag_part",
-            external_task_id="gold_dim_part_tasks.dim_part",
-            allowed_states=["success"], #Trạng thái của task bên ngoài mà sensor sẽ coi là thành công.
-            failed_states=["failed", "upstream_failed"],
-            mode="reschedule",
-            poke_interval=30,   #Khoảng cách giữa hai lần sensor kiểm tra trạng thái task bên ngoài.
-            timeout=3600,
         )
 
         # Bảng Lineitem sang Gold stage
@@ -172,13 +149,13 @@ with DAG(
             select=["int_lineitem_enriched"],
         )
 
-        # Bảng Lineitem sang Gold dimension
+        # Bảng Lineitem sang Gold fact
         gold_fact_lineitem_tasks = create_dbt_group(
             group_id="gold_fact_lineitem",
             select=["fact_lineitem"],
         )
 
         # Thứ tự task
-        [bronze_lineitem_ingest, wait_for_customer_silver_task, wait_for_orders_silver_task] >> silver_lineitem >> gold_stag_lineitem_tasks >> gold_dim_date
-        gold_dim_date >> [waiting_for_dim_customer, waiting_for_dim_orders, waiting_for_dim_supplier, waiting_for_dim_part] >>  gold_enrich_lineitem_tasks >> gold_fact_lineitem_tasks
+        [bronze_lineitem_ingest, wait_for_customer_silver_task, wait_for_orders_silver_task, wait_for_partsupp_silver_task] >> silver_lineitem >> gold_stag_lineitem_tasks >> gold_dim_date
+        gold_dim_date >>  gold_enrich_lineitem_tasks >> gold_fact_lineitem_tasks
 
