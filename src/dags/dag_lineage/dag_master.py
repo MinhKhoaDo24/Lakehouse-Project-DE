@@ -7,7 +7,7 @@ from utils.alert_slack import slack_notification_on_success, slack_notification_
 
 ##############################
 today = datetime.now()
-start_date = datetime.strptime("1995-02-14", "%Y-%m-%d")
+start_date = datetime.strptime("1995-02-22", "%Y-%m-%d")
 
 delta = today - start_date
 ###############################

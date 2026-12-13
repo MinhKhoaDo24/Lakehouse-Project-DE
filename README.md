@@ -82,7 +82,7 @@ Coordinator lập kế hoạch truy vấn và phân công công việc cho các 
 
 ### Data Lineage 
 
-![alt text](./imgs/data-linage.png)
+![data lineage](./imgs/data-lineage.png)
 
 
 
@@ -292,3 +292,124 @@ Dùng `docker compose logs --tail=100 <service>` để xem log container. Dùng 
 [quality]: test_data_quality/
 [imgs]: imgs/
 [environment]: env/
+
+# Airflow with dbt using Astronomer Cosmos
+
+> Phạm vi: dbt Core 1., 
+> Airflow 3., 
+> Astronomer Cosmos 1.. 
+
+
+## 1. Vì sao cần orchestration cho dbt?
+
+
+**dbt (data build tool)** cho phép định nghĩa các dbt model để biến đổi dữ liệu, được viết bằng SQL và Jinja. 
+
+Các khả năng chính:
+
+- Quản lý dependency graph và lineage dựa trên của các dbt models
+- Materialization: view, table, incremental, ephemeral
+- Data tests, snapshots, seeds, macros, packages.
+
+dbt Core có thể tự chạy được graph, quản lý dependencies và thực thi models song song mà không cần tới Airflow. Ví dụ `dbt build` thực thi models, tests, snapshots và seeds theo dependency graph. Vấn đề không phải dbt thiếu dependency graph, mà là Airflow không trực tiếp nhìn thấy và quản lý graph đó ở cấp độ từng task
+
+
+## 2. Trước khi có Cosmos
+
+Không có Cosmos, dbt vẫn hoạt động được với BashOperator (phổ biến)
+
+### 2.1. Airflow BashOperator: cả dbt project là một task 
+
+```python
+from airflow import DAG
+from airflow.operators.bash import BashOperator
+from datetime import datetime
+
+with DAG("dbt_build", schedule="0 6 * * *", start_date=datetime(2025, 1, 1)) as dag:
+    BashOperator(
+        task_id="dbt_build",
+        bash_command="dbt build --project-dir /path/to/dbt_project",
+    )
+```
+Khi chạy `dbt build`, dbt vẫn hiểu dependency, test và có thể chạy song song theo threads. Nhưng đối với Airflow, toàn bộ kết quả chỉ thuộc về một task.
+
+Nếu dbt project quản lý vài chục model trong 1 project, nhưng nếu 1 model gặp lỗi
+
+- Airflow đánh dấu task `dbt_build` là failed; không thể retry model đó, không xem được model nào lỗi trên Airflow UI, phải mở log hoặc xem `run_results.json` để biết model nào lỗi, không thể hiện được dependencies giữa các dbt model và các task Airflow
+- Airflow retry mặc định gọi lại nguyên command, thực hiện lại từ đầu và nhiều resources.
+
+Đơn giản nên còn nhiều hạn chế 
+
+
+## 3. Astronomer Cosmos giải quyết vấn đề 
+
+**Astronomer Cosmos** là Python package mã nguồn mở, phát triển bởi Astronomer theo Apache License 2.0. Cài package `astronomer-cosmos`, import dưới tên `cosmos`. Mục đích là biến dbt graph thành Airflow DAG hoặc TaskGroup tự động và thực thi dbt theo cấu hình.
+
+
+### 3.1. Trước và Sau khi dùng Cosmos
+
+![Cosmos Architecture](./imgs/cosmos_before_after.png)
+
+Trước khi sử dụng Cosmos, một cách phổ biến để tích hợp dbt với Apache Airflow là dùng BashOperator để thực thi các lệnh như dbt run hoặc dbt build
+
+Mặc dù bên trong dbt project có nhiều models, seeds, snapshots, tests và các mối quan hệ phụ thuộc phức tạp, Airflow chỉ nhìn thấy chúng dưới dạng một task duy nhất ( như trong hình là dbt model)
+
+Cosmos giải quyết vấn đề bằng cách tự động chuyển đổi dependency graph của dbt project thành các Airflow tasks và Task Groups
+
+tách các dbt models thành những tasks có thể được quan sát và quản lý trực tiếp trong Airflow
+
+
+
+
+
+## 4. Kiến trúc và cơ chế hoạt động
+
+Astronomer Cosmos hoạt động như một **lớp tích hợp (Integration Layer) giữa dbt và Apache Airflow**. Cosmos sử dụng metadata của dbt project để tự động xây dựng Airflow DAG hoặc TaskGroup.
+
+Về cơ bản, Cosmos thực hiện bốn chức năng chính:
+
+1. **Parsing:** Phân tích dbt project để xác định các resource và dependencies.
+
+2. **Rendering** Sau khi thu thập metadata, Cosmos xây dựng dependency graph nội bộ và chuyển đổi các dbt resources thành những Airflow tasks và thiết lập quan hệ phụ thuộc.
+
+3. **Authentication:** Cấu hình kết nối giữa dbt và data warehouse. Sau khi xác định những dbt tasks cần thực thi, Cosmos cần biết dbt sẽ kết nối đến data warehouse nào, sử dụng credentials và target nào
+
+4. **Execution:** Thực thi các lệnh dbt. Sau khi DAG được render, Airflow Scheduler chịu trách nhiệm xác định task nào đủ điều kiện thực thi dựa trên schedule, dependencies, task state
+
+| Thành phần | Trách nhiệm |
+|---|---|
+| dbt | Định nghĩa logic transformation và dependencies. |
+| Cosmos | Map dbt graph sang Airflow tasks, tích hợp dbt execution. |
+| Airflow | Orchestration, scheduling, retries, monitoring. |
+| Warehouse | Thực thi SQL transformations do adapter gửi đến. |
+
+### DbtDag vs DbtTaskGroup
+
+| | `DbtDag` | `DbtTaskGroup` |
+|---|---|---|
+| Output | Một DAG Airflow | Một TaskGroup trong DAG  |
+| Khi dùng | Workflow chủ yếu là dbt | Pipeline ELT gồm ingestion, transformation, publish,.. |
+| Schedule | Cấu hình ngay tại DbtDag | Cấu hình trên DAG cha |
+
+
+
+### Core Configuration Components
+
+Astronomer Cosmos cung cấp bốn thành phần cấu hình cốt lõi để kiểm soát quá trình phân tích, chuyển đổi, kết nối và thực thi dbt project trong Apache Airflow.
+
+| Configuration | Trách nhiệm |
+|---|---|
+| `ProjectConfig` | Xác định dbt project và các artifacts liên quan. |
+| `RenderConfig` | Điều khiển quá trình parsing, resource selection và rendering dbt project thành Airflow DAG hoặc TaskGroup. |
+| `ProfileConfig` | Quản lý cấu hình kết nối và thông tin xác thực giữa dbt và data warehouse. |
+| `ExecutionConfig` | Xác định môi trường và phương thức thực thi các dbt commands. |
+
+Trong đó:
+
+- **ProjectConfig:** dbt project nào sẽ được sử dụng.
+- **RenderConfig:** dbt project được phân tích và chuyển đổi thành Airflow DAG như thế nào.
+- **ProfileConfig:** dbt sẽ kết nối đến data warehouse nào.
+- **ExecutionConfig:** dbt commands sẽ được thực thi ở đâu và bằng phương thức nào.
+
+## 5. Ứng dụng Airflow with dbt using Cosmos vào dự án
+---

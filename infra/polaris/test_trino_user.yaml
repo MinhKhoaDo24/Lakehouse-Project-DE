@@ -5,24 +5,24 @@ principals:
     roles:
       - service_admin
 
-  test_trino_user:
+  trino_user:
     type: service
     roles:
-      - test_trino_role
+      - data_analytics_role
 
 principal_roles:
   - service_admin
-  - test_trino_role
+  - data_analytics_role
 
 catalogs:
-  - name: test-polaris
+  - name: lakehouse
     type: internal
     storage_type: s3
 
-    default_base_location: s3://test-polaris/
+    default_base_location: s3://lakehouse/
 
     allowed_locations:
-      - s3://test-polaris/
+      - s3://lakehouse/
 
     # MinIO configuration
     endpoint: http://minio:9000
@@ -33,9 +33,9 @@ catalogs:
 
     # Catalog roles and privileges
     roles:
-      test_trino_full_role:
+      trino_full_role:
         assign_to:
-          - test_trino_role
+          - data_analytics_role
 
         privileges:
           catalog:
